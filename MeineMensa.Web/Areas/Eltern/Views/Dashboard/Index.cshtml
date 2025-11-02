@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Guardian Dashboard";
+
+    // Cast ViewBag data to IEnumerable<dynamic>
+    var topMeals = ViewBag.TopMeals as IEnumerable<dynamic>;
+    var topDrinks = ViewBag.TopDrinks as IEnumerable<dynamic>;
+}
+
+<div class="container-fluid mt-4">
+    <div class="row g-4">
+        <!-- Total Students Card -->
+        <div class="col-md-3">
+            <div class="card text-white bg-primary shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total Students</h5>
+                    <p class="card-text display-6">@ViewBag.StudentCount</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Balance Card -->
+        <div class="col-md-3">
+            <div class="card text-white bg-success shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total Balance</h5>
+                    <p class="card-text display-6">@ViewBag.TotalBalance €</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Orders Card -->
+        <div class="col-md-3">
+            <div class="card text-white bg-warning shadow-sm hover-card">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total Orders</h5>
+                    <p class="card-text display-6">@ViewBag.TotalOrders</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Meals Section -->
+    <div class="mt-5">
+        <h3>Top 3 Meals</h3>
+        <div class="row g-3">
+            @if (topMeals != null && topMeals.Any())
+            {
+                @foreach (var meal in topMeals)
+                {
+                    <div class="col-md-4">
+                        <div class="card shadow-sm hover-card h-100">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">@meal.MealName</h5>
+                                <p class="card-text">@meal.Count orders</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No meals found.</p>
+            }
+        </div>
+    </div>
+
+    <!-- Top Drinks Section -->
+    <div class="mt-5">
+        <h3>Top 3 Drinks</h3>
+        <div class="row g-3">
+            @if (topDrinks != null && topDrinks.Any())
+            {
+                @foreach (var drink in topDrinks)
+                {
+                    <div class="col-md-4">
+                        <div class="card shadow-sm hover-card h-100">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">@drink.DrinkName</h5>
+                                <p class="card-text">@drink.Count orders</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No drinks found.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Optional hover effect -->
+<style>
+    .hover-card {
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+</style>

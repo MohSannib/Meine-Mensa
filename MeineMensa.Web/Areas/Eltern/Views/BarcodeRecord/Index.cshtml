@@ -1,0 +1,80 @@
+﻿@model IEnumerable<MeineMensa.Entities.Models.BarcodeRecord>
+
+@{
+    ViewData["Title"] = "My Students' QR-Codes";
+}
+
+<!-- CSS -->
+<link rel="stylesheet" href="~/css/barcode-style.css" />
+
+<div class="page-header d-flex justify-content-between align-items-center mb-3">
+<h2>@ViewData["Title"]</h2>
+
+    <a asp-action="Create" class="btn btn-success">Generate New Barcode</a>
+</div>
+
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Student Name</th>
+            <th>Student Image</th>
+            <th>QR-Code</th>
+            <th>Allow Credit</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var record in Model)
+        {
+            <tr>
+                <td>@record.Student.FirstName @record.Student.LastName</td>
+
+                <td>
+                    <div class="img-container square-img">
+                        @if (!string.IsNullOrEmpty(record.StudentImagePath))
+                        {
+                            <img src="@record.StudentImagePath" alt="Student Image" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Image</span>
+                        }
+                    </div>
+                </td>
+
+                <td>
+                    <div class="img-container square-img">
+                        <img src="@record.BarcodeImagePath" alt="Barcode" />
+                    </div>
+                </td>
+
+                <td>
+                    @if (record.AllowCredit)
+                    {
+                        <span class="badge bg-success">Allowed</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Not Allowed</span>
+                    }
+                </td>
+
+                <td>@record.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+
+                <td>
+                    <a asp-action="Print" asp-route-id="@record.Id" class="btn btn-primary btn-sm mb-1">Print</a>
+                    <div class="text-muted small">Allow Credit</div>
+                    <form asp-action="ToggleCredit" asp-route-id="@record.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <label class="switch" title="@(record.AllowCredit ? "Disable credit for this student" : "Enable credit for this student")">
+                            <input type="checkbox" onchange="this.form.submit()" @(record.AllowCredit ? "checked" : "") />
+                            <span class="slider round"></span>
+                        </label>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

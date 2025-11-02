@@ -1,0 +1,67 @@
+﻿@model IEnumerable<MeineMensa.Entities.ViewModels.StudentVM>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-3">
+<h2>@ViewData["Title"]</h2>
+
+    <a asp-action="Create" class="btn btn-primary">Add New Student</a>
+</div>
+
+<div class="table-wrapper table-responsive-custom">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Grade</th>
+                <th>School</th>
+                <th>Address</th>
+                <th>Logo</th>
+                <th>Email</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in Model)
+            {
+                var birthDate = student.DateOfBirth;
+                var today = DateTime.Today;
+                int age = today.Year - birthDate.Year;
+                if (birthDate.Date > today.AddYears(-age)) age--;
+
+                <tr>
+                    <td>@student.FirstName</td>
+                    <td>@student.LastName</td>
+                    <td>@age</td>
+                    <td>@student.Grade</td>
+                    <td>@student.SchoolName</td>
+                    <td>@student.SchoolAddress</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(student.SchoolLogo))
+                        {
+                            <img src="@student.SchoolLogo" class="img-thumb" />
+                        }
+                        else
+                        {
+                            <span class="img-placeholder">No Image</span>
+                        }
+                    </td>
+                    <td>@student.UserEmail</td>
+                    <td>
+                        <div class="table-actions">
+                            <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-info btn-sm">Details</a>
+                            <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-warning btn-sm">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+

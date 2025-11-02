@@ -1,0 +1,48 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MeineMensa.Entities
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Home - MeineMensa";
+}
+
+<div class="container mt-5 text-center">
+
+    <!-- Banner / Project Logo -->
+    <div class="mb-4" style="width: 100%; height: 35vh; max-height: 250px; min-height: 180px; overflow: hidden;">
+        <img src="~/images/Logo/MeineMensa.png" alt="MeineMensa Banner"
+             style="width: 100%; height: 100%; object-fit: cover;" />
+    </div>
+
+    <!-- Welcome Title -->
+    <h1 class="display-5 mb-3">Welcome to Meine Mensa</h1>
+    <p class="lead mb-4">School canteen management system for all users.</p>
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <!-- Greeting for signed-in users -->
+        <p class="fw-bold mb-4">Hello, <strong>@User.Identity?.Name</strong>!</p>
+
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <!-- Button to redirect based on role -->
+            <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="GoToArea">Go to My Page</a>
+
+            <!-- Profile link -->
+            <a class="btn btn-secondary btn-lg" asp-area="Identity" asp-page="/Account/Manage/Index">Profile</a>
+
+            <!-- Logout button -->
+            <form method="post" asp-area="Identity" asp-page="/Account/Logout" class="d-inline">
+                <button type="submit" class="btn btn-danger btn-lg">Logout</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <!-- Buttons for guests -->
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a class="btn btn-success btn-lg" asp-area="Identity" asp-page="/Account/Login">Login</a>
+            <a class="btn btn-outline-secondary btn-lg" asp-area="Identity" asp-page="/Account/Register">Register</a>
+        </div>
+    }
+</div>

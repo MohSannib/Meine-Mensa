@@ -1,0 +1,80 @@
+﻿@model MeineMensa.Entities.Models.BarcodeRecord
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Generate QR Code";
+}
+
+<div class="page-header">
+    <h2>Generate QR Code for My Child</h2>
+</div>
+
+<div class="card-admin w-100">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <!-- Validation Summary -->
+        <div asp-validation-summary="All" class="text-danger mb-3 validation-summary"></div>
+
+        <!-- Select Student -->
+        <div class="mb-3">
+            <label asp-for="StudentId" class="form-label">Select Student</label>
+            <select asp-for="StudentId" class="form-select">
+                @foreach (var student in ViewBag.Students as List<MeineMensa.Entities.Models.Student>)
+                {
+                    <option value="@student.Id">@student.FirstName @student.LastName</option>
+                }
+            </select>
+            <span asp-validation-for="StudentId" class="text-danger"></span>
+        </div>
+
+        <!-- Allow Credit -->
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" asp-for="AllowCredit" />
+            <label class="form-check-label" asp-for="AllowCredit">Allow Credit</label>
+        </div>
+
+        <!-- Upload Image -->
+        <div class="mb-3">
+            <label for="studentImage" class="form-label">Upload Student Image (optional)</label>
+            <input type="file" name="studentImageFile" class="form-control" onchange="previewImage(event);" />
+        </div>
+
+        <!-- Image Preview -->
+        <div class="preview-wrapper">
+            <img id="imagePreview"
+                 src="~/images/students/placeholder.png"
+                 class="img-thumb"
+                 alt="Student Image" />
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-qr-code me-1"></i> Generate QR Code
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-x-circle me-1"></i> Back
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewImage(event) {
+            const output = document.getElementById('imagePreview');
+            if (event.target.files && event.target.files[0]) {
+                output.src = URL.createObjectURL(event.target.files[0]);
+            } else {
+                output.src = '@Url.Content("~/images/students/placeholder.png")';
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const summary = document.querySelector(".validation-summary");
+            if (summary && summary.innerText.trim() === "") {
+                summary.style.display = "none";
+            }
+        });
+    </script>
+}

@@ -1,0 +1,44 @@
+﻿@model MeineMensa.Entities.ViewModels.GuardianReportVM
+
+<h2>Generate Guardian Report</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- Display summary errors -->
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    <!-- Student selection -->
+    <div class="mb-3">
+        <label asp-for="StudentId" class="form-label">Student</label>
+        <select asp-for="StudentId" asp-items="Model.StudentsSelectList" class="form-select">
+            <option value="">-- Select Student --</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+
+    <!-- Period selection -->
+    <div class="mb-3">
+        <label asp-for="PeriodType" class="form-label">Period</label>
+        <select asp-for="PeriodType" asp-items="Model.PeriodTypesSelectList" class="form-select">
+            <option value="">-- Select Period --</option>
+        </select>
+        <span asp-validation-for="PeriodType" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Generate Report</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

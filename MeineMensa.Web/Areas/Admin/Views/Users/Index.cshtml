@@ -1,0 +1,93 @@
+﻿@model IEnumerable<MeineMensa.Entities.Models.ApplicationUser>
+@using MeineMensa.Utilities
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Users";
+    var currentUserId = UserManager.GetUserId(User); // Get logged-in user id
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <h2>@ViewData["Title"]</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Create New User
+    </a>
+</div>
+
+<!-- Search Box -->
+<div class="header-actions mb-3">
+    <input type="text" class="table-search-input form-control" style="max-width:300px;" placeholder="Search by name or email..." />
+    <button type="button" class="btn btn-primary btn-sm search-btn mt-1">Search</button>
+</div>
+
+<!-- Users Table -->
+<div class="table-wrapper table-responsive-custom">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>City</th>
+                <th>Status</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var user in Model.Take(10))
+                {
+                    if (user.Id == currentUserId)
+                    {
+                        continue; // Skip current logged-in user
+                    }
+
+                    var role = user.Role ?? "N/A";
+                    var isLocked = user.LockoutEnd.HasValue && user.LockoutEnd > DateTimeOffset.UtcNow;
+                    <tr>
+                        <td>@user.Email</td>
+                        <td>@($"{user.FirstName} {user.LastName}")</td>
+                        <td>@role</td>
+                        <td>@user.City</td>
+                        <td>@(isLocked ? "Locked" : "Active")</td>
+                        <td>
+                            <div class="table-actions d-flex gap-1">
+                                @if (!isLocked)
+                                {
+                                    <form asp-action="Lock" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button class="btn btn-warning btn-sm">Lock</button>
+                                    </form>
+                                }
+                                @if (isLocked)
+                                {
+                                    <form asp-action="Unlock" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button class="btn btn-success btn-sm">Unlock</button>
+                                    </form>
+                                }
+                                <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger btn-sm">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No users found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="table-pagination mt-2"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/general-script.js"></script>
+}

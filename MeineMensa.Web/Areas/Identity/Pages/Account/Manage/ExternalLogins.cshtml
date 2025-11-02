@@ -1,0 +1,93 @@
+﻿@page
+@model ExternalLoginsModel
+@{
+    ViewData["Title"] = "Manage External Logins";
+    ViewData["ActivePage"] = ManageNavPages.ExternalLogins;
+}
+
+<div class="container mt-4">
+    <h3 class="text-primary fw-bold mb-4">
+        <i class="bi bi-box-arrow-in-right me-2"></i>@ViewData["Title"]
+    </h3>
+
+    <partial name="_StatusMessage" for="StatusMessage" />
+
+    @if (Model.CurrentLogins?.Count > 0)
+    {
+        <div class="card shadow-sm rounded-4 mb-4">
+            <div class="card-body">
+                <h5 class="mb-3 text-secondary"><i class="bi bi-link-45deg me-1"></i>Registered Logins</h5>
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Provider</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var login in Model.CurrentLogins)
+                        {
+                            <tr>
+                                <td id="@($"login-provider-{login.LoginProvider}")" class="fw-medium">
+                                    <i class="bi bi-shield-check text-success me-1"></i>@login.ProviderDisplayName
+                                </td>
+                                <td class="text-end">
+                                    @if (Model.ShowRemoveButton)
+                                    {
+                                        <form id="@($"remove-login-{login.LoginProvider}")"
+                                              asp-page-handler="RemoveLogin" method="post" class="d-inline">
+                                            <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
+                                            <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm"
+                                                    title="Remove this @login.ProviderDisplayName login">
+                                                <i class="bi bi-x-circle me-1"></i>Remove
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    @if (Model.OtherLogins?.Count > 0)
+    {
+        <div class="card shadow-sm rounded-4">
+            <div class="card-body">
+                <h5 class="mb-3 text-secondary">
+                    <i class="bi bi-person-plus-fill me-1"></i>Add another login service
+                </h5>
+                <p class="text-muted mb-3">
+                    Link another external account for faster login access.
+                </p>
+
+                <form id="link-login-form" asp-page-handler="LinkLogin" method="post" class="form-horizontal">
+                    <div id="socialLoginList" class="d-flex flex-wrap gap-2">
+                        @foreach (var provider in Model.OtherLogins)
+                        {
+                            <button id="@($"link-login-button-{provider.Name}")"
+                                    type="submit"
+                                    class="btn btn-outline-primary d-flex align-items-center gap-2"
+                                    name="provider"
+                                    value="@provider.Name"
+                                    title="Log in using your @provider.DisplayName account">
+                                <i class="bi bi-box-arrow-in-up-right"></i>@provider.DisplayName
+                            </button>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

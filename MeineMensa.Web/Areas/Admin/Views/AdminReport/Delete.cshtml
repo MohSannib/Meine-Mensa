@@ -1,0 +1,56 @@
+﻿@model MeineMensa.Entities.ViewModels.ReportVM
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Delete Report";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-danger mb-0">
+        <i class="bi bi-trash3-fill me-2"></i> @ViewData["Title"]
+    </h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-body">
+        <h4 class="text-danger mb-3">
+            <i class="bi bi-exclamation-triangle me-1"></i> Are you sure you want to delete this report?
+        </h4>
+
+        <dl class="row mb-4">
+            <dt class="col-sm-3 fw-semibold">Report Date</dt>
+            <dd class="col-sm-9">@Model.ReportDate.ToString("dd.MM.yyyy")</dd>
+
+            <dt class="col-sm-3 fw-semibold">Report Type</dt>
+            <dd class="col-sm-9">@Model.ReportType</dd>
+
+            <dt class="col-sm-3 fw-semibold">Total Orders</dt>
+            <dd class="col-sm-9">@Model.TotalOrders</dd>
+
+            <dt class="col-sm-3 fw-semibold">Total Revenue</dt>
+            <dd class="col-sm-9">@Model.TotalRevenue.ToString("C")</dd>
+
+            <dt class="col-sm-3 fw-semibold">Total Students</dt>
+            <dd class="col-sm-9">@Model.TotalStudents</dd>
+
+            <dt class="col-sm-3 fw-semibold">Low Stock Items</dt>
+            <dd class="col-sm-9">@Model.LowStockItems</dd>
+
+            <dt class="col-sm-3 fw-semibold">Notes</dt>
+            <dd class="col-sm-9">@Model.Notes</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash3 me-1"></i> Delete
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-x-circle me-1"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>

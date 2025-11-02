@@ -1,0 +1,27 @@
+﻿@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "Register Confirmation";
+}
+
+<div class="text-center" style="margin-top: 5vh;">
+    <h1 class="display-5 mb-3">@ViewData["Title"]</h1>
+
+    @if (Model.DisplayConfirmAccountLink)
+    {
+        <p class="lead text-info">
+            This app does not currently have a real email sender registered.
+            See <a href="https://aka.ms/aspaccountconf" target="_blank">these docs</a> to configure a real email sender.
+        </p>
+        <p>
+            Normally, a confirmation email would be sent. You can confirm your account manually here:
+            <a id="confirm-link" href="@Model.EmailConfirmationUrl" class="btn btn-sm btn-primary">Confirm Account</a>
+        </p>
+    }
+    else
+    {
+        <p class="lead text-muted">
+            Please check your email to confirm your account.
+        </p>
+    }
+</div>

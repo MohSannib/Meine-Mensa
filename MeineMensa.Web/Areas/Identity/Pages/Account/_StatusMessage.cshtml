@@ -1,0 +1,10 @@
+﻿@model string
+
+@if (!string.IsNullOrWhiteSpace(Model))
+{
+    var alertClass = Model.StartsWith("Error", StringComparison.OrdinalIgnoreCase) ? "danger" : "success";
+    <div class="alert alert-@alertClass alert-dismissible fade show" role="alert">
+        @Model
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}

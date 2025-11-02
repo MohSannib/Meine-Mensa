@@ -1,0 +1,134 @@
+﻿@model MeineMensa.Entities.Models.Order
+@inject MeineMensa.Web.Services.MitarbeiterOrderService OrderService
+
+@{
+    Layout = "_MitarbeiterLayout";
+    ViewData["Title"] = "Order Details";
+}
+
+@section Styles {
+    <link href="~/css/order-details.css" rel="stylesheet" />
+}
+
+<div class="order-details-container">
+    <h2 class="page-title">Order Details</h2>
+
+    <!-- Order Info -->
+    <div class="card mb-3">
+        <div class="card-header bg-primary">Order Info</div>
+        <div class="card-body">
+            <p><strong>Order ID:</strong> @Model.Id</p>
+            <p><strong>Order Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+            <p><strong>Status:</strong> @Model.Status</p>
+            <p><strong>Kitchen Staff:</strong> @(Model.KitchenStaff != null ? Model.KitchenStaff.Name : "Not Assigned")</p>
+        </div>
+    </div>
+
+    <!-- Student Info -->
+    <div class="card mb-3">
+        <div class="card-header bg-success">Student Info</div>
+        <div class="card-body">
+            <p><strong>Name:</strong> @(Model.Student != null ? $"{Model.Student.FirstName} {Model.Student.LastName}" : "N/A")</p>
+            <p><strong>Grade:</strong> @(Model.Student?.Grade ?? "N/A")</p>
+            <p><strong>School:</strong> @(Model.Student?.School?.Name ?? "N/A")</p>
+        </div>
+    </div>
+
+    <!-- Barcode Info -->
+    <div class="card mb-3">
+        <div class="card-header bg-warning">Barcode Info</div>
+        <div class="card-body">
+            @{
+                var barcodeRecord = Model.Student != null
+                ? OrderService.GetStudentBarcodeRecord(Model.Student.Id)
+                : null;
+            }
+            @if (barcodeRecord != null)
+            {
+                <div class="barcode-images">
+                    @if (!string.IsNullOrEmpty(barcodeRecord.StudentImagePath))
+                    {
+                        <img src="@barcodeRecord.StudentImagePath" class="student-img" alt="Student Image" />
+                    }
+                    @if (!string.IsNullOrEmpty(barcodeRecord.BarcodeImagePath))
+                    {
+                        <img src="@barcodeRecord.BarcodeImagePath" class="barcode-img" alt="Barcode Image" />
+                    }
+                </div>
+                <p class="mt-2"><strong>Barcode:</strong> @barcodeRecord.Barcode</p>
+                <p><strong>Allow Credit:</strong> @(barcodeRecord.AllowCredit ? "Yes" : "No")</p>
+            }
+            else
+            {
+                <p>No barcode record found.</p>
+            }
+        </div>
+    </div>
+
+    <!-- Order Items (Meals + Drinks) -->
+    <div class="card mb-3">
+        <div class="card-header bg-info text-white">Order Items</div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Item</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var meal in Model.OrderMeals)
+                    {
+                        <tr>
+                            <td>@(meal.Meal?.Name ?? "N/A")</td>
+                            <td>Meal</td>
+                            <td>@meal.Quantity</td>
+                            <td>@meal.Price.ToString("C")</td>
+                        </tr>
+                    }
+                    @foreach (var drink in Model.OrderDrinks)
+                    {
+                        <tr>
+                            <td>@(drink.Drink?.Name ?? "N/A")</td>
+                            <td>Drink</td>
+                            <td>@drink.Quantity</td>
+                            <td>@drink.Price.ToString("C")</td>
+                        </tr>
+                    }
+
+                    
+                    @{
+                        decimal total = 0;
+                        if (Model.OrderMeals != null)
+                            total += Model.OrderMeals.Sum(m => m.Price * m.Quantity);
+                        if (Model.OrderDrinks != null)
+                            total += Model.OrderDrinks.Sum(d => d.Price * d.Quantity);
+                    }
+                    <tr class="table-info">
+                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                        <td><strong>@total.ToString("C")</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <!-- Actions -->
+    <div class="mb-3 actions">
+        <a asp-action="Index" class="btn btn-secondary">Back to Orders</a>
+
+        @* Show Handover button only if order is not completed and not cancelled *@
+        @if (Model.Status != MeineMensa.Entities.Models.OrderStatus.Abgeschlossen
+                && Model.Status != MeineMensa.Entities.Models.OrderStatus.Abgebrochen)
+        {
+            <form asp-action="CompleteOrder" method="post" class="d-inline ms-2">
+                <input type="hidden" name="orderId" value="@Model.Id" />
+                <button type="submit" class="btn btn-success">Handover</button>
+            </form>
+        }
+    </div>
+
+</div>

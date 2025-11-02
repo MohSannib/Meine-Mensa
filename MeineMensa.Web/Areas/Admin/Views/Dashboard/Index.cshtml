@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-cards-wrapper">
+    <div class="dashboard-card total-meals">
+        <h3>@ViewBag.TotalMeals</h3>
+        <p>Total Meals</p>
+    </div>
+    <div class="dashboard-card total-users">
+        <h3>@ViewBag.TotalUsers</h3>
+        <p>Total Users</p>
+    </div>
+    <div class="dashboard-card total-schools">
+        <h3>@ViewBag.TotalSchools</h3>
+        <p>Total Schools</p>
+    </div>
+    <div class="dashboard-card low-inventory">
+        <h3>@ViewBag.LowInventory</h3>
+        <p>Low Inventory Items</p>
+    </div>
+</div>
+
+<div class="charts-wrapper">
+    <div class="chart-container">
+        <h5>Meal Types Distribution</h5>
+        <canvas id="mealTypesChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+        <h5>Monthly Inventory Usage</h5>
+        <canvas id="inventoryChart"></canvas>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Meal Types Distribution Chart
+        const mealCtx = document.getElementById('mealTypesChart').getContext('2d');
+        const mealTypesChart = new Chart(mealCtx, {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.MealTypesLabels)),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(ViewBag.MealTypesData)),
+                    backgroundColor: ['#0d6efd','#198754','#ffc107','#dc3545','#6f42c1','#fd7e14'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // Monthly Inventory Usage Chart
+        const inventoryCtx = document.getElementById('inventoryChart').getContext('2d');
+        const inventoryChart = new Chart(inventoryCtx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.InventoryMonths)),
+                datasets: [{
+                    label: 'Quantity Used (g)',
+                    data: @Html.Raw(Json.Serialize(ViewBag.InventoryQuantities)),
+                    backgroundColor: '#0d6efd'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+}

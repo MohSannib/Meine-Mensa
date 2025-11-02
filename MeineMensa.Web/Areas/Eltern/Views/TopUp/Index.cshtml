@@ -1,0 +1,60 @@
+﻿@model IEnumerable<MeineMensa.Entities.Models.Student>
+
+@{
+    ViewBag.Title = "TopUp Balance";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-3">
+    <h2>Your Children</h2>
+</div>
+
+<div class="table-wrapper table-responsive-custom">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>Child</th>
+                <th>Current Balance</th>
+                <th>Last Payment Status</th>
+                <th style="width:180px;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var child in Model)
+            {
+                var lastTopUp = child.TopUps.OrderByDescending(t => t.Date).FirstOrDefault();
+                var lastPayment = lastTopUp?.PaymentTransactions.OrderByDescending(p => p.CreatedAt).FirstOrDefault();
+
+                <tr>
+                    <td>@child.FirstName @child.LastName</td>
+                    <td>@child.TopUps.Sum(t => t.Amount) €</td>
+                    <td>
+                        @if (lastPayment != null)
+                        {
+                            <span class="@(
+                                  lastPayment.Status switch
+                                  {
+                                      MeineMensa.Entities.Models.PaymentStatus.Offen => "text-secondary",
+                                      MeineMensa.Entities.Models.PaymentStatus.Bezahlt => "text-success",
+                                      MeineMensa.Entities.Models.PaymentStatus.Fehlgeschlagen => "text-danger",
+                                      _ => "text-dark"
+                                  })">
+                        @lastPayment.Status
+                    </span>
+                                        }
+                        else
+                        {
+                            <span class="text-muted">No payments</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <a asp-action="Create" asp-route-studentId="@child.Id" class="btn btn-primary btn-sm">
+                                Add Balance
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

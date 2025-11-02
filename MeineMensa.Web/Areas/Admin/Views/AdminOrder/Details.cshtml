@@ -1,0 +1,139 @@
+﻿@model MeineMensa.Entities.Models.Order
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Order Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary mb-0">
+        Order Details <span class="text-secondary">#@Model.Id</span>
+    </h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Orders</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<!-- Order info -->
+<div class="card mb-3 shadow-sm border-primary">
+    <div class="card-header bg-primary text-white fw-semibold">Order Information</div>
+    <div class="card-body">
+        <p><strong>Order Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd")</p>
+
+        <!-- Change status -->
+        <form asp-action="UpdateStatus" method="post" class="form-inline d-flex align-items-center gap-2">
+            <input type="hidden" name="orderId" value="@Model.Id" />
+            <label class="me-2 mb-0" for="newStatus">Change Status:</label>
+            <select id="newStatus" name="newStatus" class="form-select form-select-sm me-2" onchange="this.form.submit()">
+                @foreach (var status in new Dictionary<MeineMensa.Entities.Models.OrderStatus, string>
+                                {
+                                { MeineMensa.Entities.Models.OrderStatus.Offen, "Open" },
+                                { MeineMensa.Entities.Models.OrderStatus.Bezahlt, "Paid" },
+                                { MeineMensa.Entities.Models.OrderStatus.Abgeschlossen, "Completed" },
+                                { MeineMensa.Entities.Models.OrderStatus.Abgebrochen, "Cancelled" }
+                                })
+                {
+                    <option value="@status.Key" selected="@(Model.Status == status.Key ? "selected" : null)">
+                        @status.Value
+                    </option>
+                }
+            </select>
+        </form>
+
+        <!-- Cancel order button -->
+        @if (Model.Status != MeineMensa.Entities.Models.OrderStatus.Abgebrochen)
+        {
+            <div class="d-flex justify-content-end mt-2">
+                <form asp-action="CancelOrder" method="post">
+                    <input type="hidden" name="orderId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Are you sure you want to cancel this order? Funds will be refunded.');">
+                        Cancel Order & Refund
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+</div>
+<!-- Student info -->
+<div class="card mb-3 shadow-sm border-success">
+    <div class="card-header bg-success text-white fw-semibold">Student Information</div>
+    <div class="card-body">
+        <p><strong>Name:</strong> @Model.Student.FirstName @Model.Student.LastName</p>
+        <p><strong>Grade:</strong> @Model.Student.Grade</p>
+        <p><strong>School:</strong> @Model.Student.School.Name</p>
+    </div>
+</div>
+
+<!-- Guardian info -->
+<div class="card mb-3 shadow-sm border-info">
+    <div class="card-header bg-info text-white fw-semibold">Guardian Information</div>
+    <div class="card-body">
+        <p><strong>Name:</strong> @Model.Student.Guardian.User.FirstName @Model.Student.Guardian.User.LastName</p>
+        <p><strong>Email:</strong> @Model.Student.Guardian.User.Email</p>
+    </div>
+</div>
+
+<!-- Meals -->
+<div class="card mb-3 shadow-sm border-warning">
+    <div class="card-header bg-danger text-white fw-semibold">Meals</div>
+    <div class="card-body p-0 bg-white">
+        @if (Model.OrderMeals.Any())
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var meal in Model.OrderMeals)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-white text-dark">
+                        @meal.Meal.Name
+                        <span class="badge bg-primary rounded-pill">@meal.Price €</span>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted mb-0 ps-3 pt-2">No meals in this order.</p>
+        }
+    </div>
+</div>
+
+<!-- Drinks -->
+<div class="card mb-3 shadow-sm border-danger">
+    <div class="card-header bg-danger text-white fw-semibold">Drinks</div>
+    <div class="card-body p-0 bg-white">
+        @if (Model.OrderDrinks.Any())
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var drink in Model.OrderDrinks)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-white text-dark">
+                        @drink.Drink.Name
+                        <span class="badge bg-primary rounded-pill">@drink.Price €</span>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted mb-0 ps-3 pt-2">No drinks in this order.</p>
+        }
+    </div>
+</div>
+
+<!-- Total Price -->
+<div class="card mb-3 shadow-sm border-dark">
+    <div class="card-header bg-dark text-white fw-semibold">Total Price</div>
+    <div class="card-body d-flex justify-content-between align-items-center px-3 bg-light">
+        @{
+            decimal totalPrice = Model.OrderMeals.Sum(m => m.Price) + Model.OrderDrinks.Sum(d => d.Price);
+        }
+        <h5 class="mb-0">Total Price:</h5>
+        <span class="badge bg-primary rounded-pill fs-5">@totalPrice €</span>
+    </div>
+</div>

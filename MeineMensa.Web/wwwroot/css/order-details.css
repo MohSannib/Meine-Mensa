@@ -1,0 +1,152 @@
+﻿/* ================================
+   Container & Page Title
+================================ */
+.order-details-container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #004085;
+    font-weight: bold;
+    border-bottom: 3px solid #007bff;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* ================================
+   Cards
+================================ */
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+}
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+/* Card headers */
+.card-header {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    padding: 10px 15px;
+}
+
+.bg-primary {
+    background-color: #007bff;
+}
+
+.bg-success {
+    background-color: #28a745;
+}
+
+.bg-warning {
+    background-color: #ffc107;
+}
+
+.bg-info {
+    background-color: #17a2b8;
+}
+
+/* Card body */
+.card-body {
+    background-color: #fdfdfd;
+    border-radius: 0 0 10px 10px;
+    padding: 15px;
+}
+
+/* ================================
+   Tables
+================================ */
+.table th, .table td {
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.table-info {
+    background-color: #e7f3ff;
+}
+
+.text-end {
+    text-align: right;
+}
+
+/* ================================
+   Images
+================================ */
+.barcode-images {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.student-img {
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    width: 100px;
+    height: auto;
+    transition: transform 0.2s ease-in-out;
+}
+
+.barcode-img {
+    border: 2px solid #28a745;
+    border-radius: 8px;
+    width: 100px;
+    height: auto;
+    transition: transform 0.2s ease-in-out;
+}
+
+    .student-img:hover,
+    .barcode-img:hover {
+        transform: scale(1.1);
+    }
+
+/* ================================
+   Buttons
+================================ */
+.actions .btn {
+    min-width: 150px;
+    transition: transform 0.2s ease;
+}
+
+    .actions .btn:hover {
+        transform: scale(1.05);
+    }
+
+/* ================================
+   Fade-in Animation
+================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================
+   Responsive adjustments
+================================ */
+@media (max-width: 768px) {
+    .barcode-images {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

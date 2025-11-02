@@ -1,0 +1,78 @@
+﻿@model IEnumerable<MeineMensa.Entities.ViewModels.MenuPlanVM>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Menu Plans";
+}
+
+<div class="page-header">
+    <h2>@ViewData["Title"]</h2>
+    <div class="header-buttons">
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Create New Menu Plan
+        </a>
+    </div>
+</div>
+
+<!-- Search Box -->
+<div class="header-actions mb-3">
+    <input type="text" class="table-search-input" placeholder="Search by meal, type, or notes..." />
+    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+</div>
+
+<!-- Menu Plans Table -->
+<div class="table-wrapper table-responsive-custom">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Meal</th>
+                <th>Type</th>
+                <th>Notes</th>
+                <th>Quantity</th>
+                <th>Active</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var plan in Model)
+                {
+                    <tr>
+                        <td>@plan.Date.ToString("ddd, dd.MM.yyyy", new System.Globalization.CultureInfo("de-DE"))</td>
+                        <td>@plan.MealName</td>
+                        <td>@plan.MealType</td>
+                        <td>@plan.Notes</td>
+                        <td>@plan.AvailableQuantity</td>
+                        <td>
+                            <span class="badge @(plan.IsActive ? "bg-success" : "bg-secondary")">
+                                @(plan.IsActive ? "Yes" : "No")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <a asp-action="Details" asp-route-id="@plan.Id" class="btn btn-info btn-sm">Details</a>
+                                <a asp-action="Edit" asp-route-id="@plan.Id" class="btn btn-warning btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@plan.Id" class="btn btn-danger btn-sm">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No menu plans found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="table-pagination mt-2"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/general-script.js"></script>
+}

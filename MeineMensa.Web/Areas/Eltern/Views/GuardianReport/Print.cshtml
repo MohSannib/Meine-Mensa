@@ -1,0 +1,103 @@
+﻿@model MeineMensa.Entities.ViewModels.GuardianReportVM
+
+@{
+    ViewBag.Title = "Print Report";
+}
+
+<link rel="stylesheet" href="~/css/print.css" />
+
+<div class="report-card p-4">
+    <h2 class="text-center mb-4">Report for @Model.StudentName</h2>
+
+    <div class="report-info mb-4">
+        <p><strong>Period:</strong> @Model.PeriodType</p>
+        <p><strong>Report Date:</strong> @Model.ReportDate.ToString("dd.MM.yyyy")</p>
+        <hr />
+        <p><strong>Total Orders:</strong> @Model.TotalOrders</p>
+        <p><strong>Total Spent:</strong> @Model.TotalSpent.ToString("C")</p>
+        <p><strong>Total Students:</strong> @Model.TotalStudents</p>
+        <p><strong>Favorite Meal:</strong> @Model.FavoriteMeal</p>
+        <p><strong>Notes:</strong> @Model.Notes</p>
+    </div>
+
+    <h4>Meals Ordered</h4>
+    <table class="table table-bordered mb-4">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Meal Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.OrderMeals != null && Model.OrderMeals.Any())
+            {
+                int i = 1;
+                foreach (var meal in Model.OrderMeals)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>@meal.MealName</td>
+                        <td>@meal.Quantity</td>
+                        <td>@meal.Price.ToString("C")</td>
+                        <td>@meal.SubTotal.ToString("C")</td>
+                    </tr>
+                    i++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">No meals ordered</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>Drinks Ordered</h4>
+    <table class="table table-bordered mb-4">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Drink Name</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.OrderDrinks != null && Model.OrderDrinks.Any())
+            {
+                int j = 1;
+                foreach (var drink in Model.OrderDrinks)
+                {
+                    <tr>
+                        <td>@j</td>
+                        <td>@drink.DrinkName</td>
+                        <td>@drink.Quantity</td>
+                        <td>@drink.Price.ToString("C")</td>
+                        <td>@drink.SubTotal.ToString("C")</td>
+                    </tr>
+                    j++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">No drinks ordered</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="report-buttons d-flex justify-content-between mt-4">
+        <button class="btn btn-primary" onclick="window.print()">
+            <i class="bi bi-printer"></i> Print
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </div>
+</div>

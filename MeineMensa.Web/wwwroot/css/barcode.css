@@ -1,0 +1,68 @@
+﻿/* ID Card Styling */
+.id-card {
+    width: 350px;
+    height: 200px;
+    border: 1px solid #333;
+    padding: 10px;
+    margin: 0 auto;
+    display: flex;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+}
+
+.left-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.student-photo {
+    width: 100px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #555;
+}
+
+.right-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-left: 10px;
+}
+
+.student-info p {
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+.barcode-image {
+    width: 220px;
+    height: 100px;
+    object-fit: contain;
+    margin-top: 10px;
+}
+
+/* Print Styling */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .id-card, .id-card * {
+        visibility: visible;
+    }
+
+    .id-card {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: 350px;
+        height: 200px;
+        border: 2px solid #000;
+        background-color: #fff;
+        box-shadow: none;
+    }
+}

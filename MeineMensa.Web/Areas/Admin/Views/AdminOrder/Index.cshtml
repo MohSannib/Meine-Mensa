@@ -1,0 +1,87 @@
+﻿@model IEnumerable<MeineMensa.Entities.Models.Order>
+@inject MeineMensa.Web.Services.MitarbeiterOrderService OrderService
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Orders Management";
+}
+
+
+<!-- Search Box Under Header -->
+<div class="header-actions" style="margin-bottom: 1rem;">
+    <input type="text" class="table-search-input" placeholder="Search by student name..." />
+    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+</div>
+
+<div class="table-wrapper table-responsive-custom">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Student</th>
+                <th>Guardian</th>
+                <th>Order Date</th>
+                <th>Meals</th>
+                <th>Drinks</th>
+                <th>Status</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.Student.FirstName @order.Student.LastName</td>
+                    <td>@order.Student.Guardian.User.FirstName @order.Student.Guardian.User.LastName</td>
+                    <td>@order.OrderDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @foreach (var meal in order.OrderMeals)
+                        {
+                            <div>@meal.Meal.Name (@meal.Price €)</div>
+                        }
+                    </td>
+                    <td>
+                        @foreach (var drink in order.OrderDrinks)
+                        {
+                            <div>@drink.Drink.Name (@drink.Price €)</div>
+                        }
+                    </td>
+                    <td>@order.Status</td>
+                    <td>
+                        <div class="table-actions">
+                            <form asp-action="UpdateStatus" method="post" style="display:inline-block">
+                                <input type="hidden" name="orderId" value="@order.Id" />
+                                <select name="newStatus" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    @{
+                                        var statuses = new Dictionary<MeineMensa.Entities.Models.OrderStatus, string>
+                                                                {
+                                                                { MeineMensa.Entities.Models.OrderStatus.Offen, "Open" },
+                                                                { MeineMensa.Entities.Models.OrderStatus.Bezahlt, "Paid" },
+                                                                { MeineMensa.Entities.Models.OrderStatus.Abgeschlossen, "Completed" },
+                                                                { MeineMensa.Entities.Models.OrderStatus.Abgebrochen, "Cancelled" }
+                                                                };
+                                    }
+                                    @foreach (var status in statuses)
+                                    {
+                                        <option value="@status.Key" selected="@(order.Status == status.Key ? "selected" : null)">
+                                            @status.Value
+                                        </option>
+                                    }
+                                </select>
+                            </form>
+                            <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-info btn-sm">Details</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination Container -->
+    <div class="table-pagination mt-2"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/general-script.js"></script>
+}

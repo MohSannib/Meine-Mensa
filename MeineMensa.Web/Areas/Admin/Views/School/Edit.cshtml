@@ -1,0 +1,78 @@
+﻿@model MeineMensa.Entities.ViewModels.SchoolVM
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit School";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <h2>Edit School</h2>
+    <a asp-action="Index" asp-controller="School" asp-area="Admin" class="btn btn-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm mt-3">
+    <div class="card-body">
+        <form asp-action="Edit" asp-controller="School" asp-area="Admin" method="post" enctype="multipart/form-data" class="form-custom">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="All" class="text-danger mb-3 validation-summary"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-semibold"></label>
+                <input asp-for="Name" class="form-control" placeholder="Enter school name" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Address" class="form-label fw-semibold"></label>
+                <input asp-for="Address" class="form-control" placeholder="Enter school address" />
+                <span asp-validation-for="Address" class="text-danger small"></span>
+            </div>
+
+            <!-- School Logo Upload -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">School Logo</label>
+                <input type="file" name="file" class="form-control" onchange="previewLogo(event);" />
+            </div>
+
+            <!-- Logo Preview with current or default image -->
+            <div class="preview-wrapper mb-3">
+                <img id="logoPreview" src="@(!string.IsNullOrEmpty(Model.SchoolLogo) ? Model.SchoolLogo : Url.Content("~/images/schools/placeholder.png"))"
+                     class="img-thumb img-thumbnail" style="max-width:200px; max-height:200px;" />
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-save me-1"></i> Save
+                </button>
+                <a asp-action="Index" asp-controller="School" asp-area="Admin" class="btn btn-secondary">
+                    <i class="bi bi-x-circle me-1"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewLogo(event) {
+            const output = document.getElementById('logoPreview');
+            if (event.target.files && event.target.files[0]) {
+                output.src = URL.createObjectURL(event.target.files[0]);
+            } else {
+                output.src = '@Url.Content("~/images/schools/placeholder.png")';
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const summary = document.querySelector(".validation-summary");
+            if (summary && summary.innerText.trim() === "") {
+                summary.style.display = "none";
+            }
+        });
+    </script>
+}

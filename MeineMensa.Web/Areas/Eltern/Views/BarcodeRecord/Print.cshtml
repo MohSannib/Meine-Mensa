@@ -1,0 +1,35 @@
+﻿@model MeineMensa.Entities.Models.BarcodeRecord
+@{
+    ViewBag.Title = "Print Student QR Code";
+    var birthDate = Model.Student.DateOfBirth;
+    var today = DateTime.Today;
+    int age = today.Year - birthDate.Year;
+    if (birthDate.Date > today.AddYears(-age)) age--;
+}
+
+<link rel="stylesheet" href="~/css/barcode.css" />
+
+<h2 class="text-center mb-3">Student ID Card</h2>
+
+<div class="id-card">
+    <div class="left-side">
+        @if (!string.IsNullOrEmpty(Model.StudentImagePath))
+        {
+            <img src="@Url.Content(Model.StudentImagePath)" alt="Student Image" class="student-photo" />
+        }
+    </div>
+
+    <div class="right-side">
+        <div class="student-info">
+            <p><strong>@Model.Student.FirstName @Model.Student.LastName</strong></p>
+            <p>Grade: @Model.Student.Grade</p>
+            <p>Age: @age</p>
+        </div>
+        <img src="@Url.Content(Model.BarcodeImagePath)" alt="QR Code" class="barcode-image" />
+    </div>
+</div>
+
+<div class="id-card-buttons mt-2 text-center">
+    <button class="btn btn-primary" onclick="window.print()">Print</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</div>

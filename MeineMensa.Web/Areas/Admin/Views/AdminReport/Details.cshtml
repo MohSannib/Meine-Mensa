@@ -1,0 +1,43 @@
+﻿@model MeineMensa.Entities.ViewModels.ReportVM
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Report Details";
+}
+
+<div class="card shadow-sm p-4 w-100 mt-4">
+    <h3 class="text-center mb-4">@Model.ReportType</h3>
+
+    <dl class="row mb-3">
+        <dt class="col-sm-3 fw-semibold">Report Date:</dt>
+        <dd class="col-sm-9">@Model.ReportDate.ToString("dd.MM.yyyy")</dd>
+
+        <dt class="col-sm-3 fw-semibold">Total Orders:</dt>
+        <dd class="col-sm-9">@Model.TotalOrders</dd>
+
+        <dt class="col-sm-3 fw-semibold">Total Revenue:</dt>
+        <dd class="col-sm-9">@Model.TotalRevenue.ToString("C")</dd>
+
+        <dt class="col-sm-3 fw-semibold">Total Students:</dt>
+        <dd class="col-sm-9">@Model.TotalStudents</dd>
+
+        <dt class="col-sm-3 fw-semibold">Low Stock Items:</dt>
+        <dd class="col-sm-9">@Model.LowStockItems</dd>
+
+        @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+            <dt class="col-sm-3 fw-semibold">Notes:</dt>
+            <dd class="col-sm-9">@Model.Notes</dd>
+        }
+    </dl>
+
+    <!-- أزرار الإجراءات أسفل البطاقة -->
+    <div class="d-flex justify-content-end mt-4">
+        <a asp-action="Print" asp-route-id="@Model.Id" class="btn btn-primary me-2" target="_blank">
+            <i class="bi bi-printer me-1"></i> Print
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left-circle me-1"></i> Back
+        </a>
+    </div>
+</div>

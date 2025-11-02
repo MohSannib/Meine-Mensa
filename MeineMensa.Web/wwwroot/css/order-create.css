@@ -1,0 +1,162 @@
+﻿/* =======================
+   Container & Page Title
+   ======================= */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #004085;
+    font-weight: bold;
+    border-bottom: 3px solid #007bff;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* =======================
+   Cards
+   ======================= */
+.card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+.card-header {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    padding: 12px 15px;
+    background: linear-gradient(90deg, #007bff, #0056b3);
+}
+
+.card-body {
+    background-color: #fdfdfd;
+    border-radius: 0 0 12px 12px;
+    padding: 20px;
+}
+
+/* =======================
+   Form Fields
+   ======================= */
+.form-label {
+    font-weight: 500;
+}
+
+.form-select, .form-control {
+    border-radius: 8px;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.2s ease;
+}
+
+    .form-select:focus, .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    }
+
+/* =======================
+   Buttons
+   ======================= */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 8px 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+    .btn-success:hover {
+        background-color: #218838;
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+/* =======================
+   Total Price Display
+   ======================= */
+#totalPrice {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #007bff;
+}
+
+/* =======================
+   Current Balance Card
+   ======================= */
+.card-title {
+    font-weight: 600;
+}
+
+.display-6 {
+    font-size: 2rem;
+    color: #28a745;
+}
+
+/* =======================
+   Form Switch
+   ======================= */
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-label {
+    font-weight: 500;
+}
+
+/* =======================
+   Animations
+   ======================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =======================
+   Responsive Adjustments
+   ======================= */
+@media (max-width: 576px) {
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .d-flex.justify-content-start {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,166 @@
+﻿@model MeineMensa.Entities.Models.Student
+
+@{
+    ViewBag.Title = "Create Order";
+}
+
+@section Styles {
+    <link href="~/css/order-create.css" rel="stylesheet" />
+}
+
+
+<div class="container mt-4">
+    <h2 class="mb-4">Create Order for @Model.FirstName @Model.LastName</h2>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Current Balance</h5>
+            <p class="card-text display-6"><span id="currentBalance">@ViewBag.CurrentBalance €</span></p>
+        </div>
+    </div>
+
+    <form asp-area="Eltern" asp-controller="Order" asp-action="Create" method="post" id="orderForm">
+        <input type="hidden" name="studentId" value="@Model.Id" />
+
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label for="orderDate" class="form-label">Select Date</label>
+                    <input type="date" id="orderDate" name="orderDate" class="form-control"
+                           value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Meal</label>
+                    <select name="mealId" id="mealSelect" class="form-select" required>
+                        <option value="">-- Select a Meal --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Drink</label>
+                    <select name="drinkId" id="drinkSelect" class="form-select" required>
+                        <option value="">-- Select a Drink --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <p><strong>Total Price: </strong> <span id="totalPrice">0 €</span></p>
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" name="allowDebt" id="allowDebt">
+                    <label class="form-check-label" for="allowDebt">Allow Debt if balance insufficient</label>
+                </div>
+
+                <div class="d-flex justify-content-start gap-2 actions">
+                    <button type="submit" class="btn btn-success">Place Order</button>
+                    <a asp-area="Eltern" asp-controller="Order" asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var studentId = @Model.Id;
+
+            // --- Set minimum selectable date to today ---
+            var today = new Date().toISOString().split('T')[0];
+            $('#orderDate').attr('min', today);
+
+            // --- Load available meals for the selected date ---
+            function loadMeals(date) {
+                $.ajax({
+                    url: '@Url.Action("GetMealsForDate", "Order", new { area = "Eltern" })',
+                    type: 'GET',
+                    data: { studentId: studentId, date: date },
+                    success: function (data) {
+                        var mealSelect = $('#mealSelect');
+                        mealSelect.empty();
+                        mealSelect.append('<option value="">-- Select a Meal --</option>');
+
+                        if (!data || data.length === 0) {
+                            mealSelect.append('<option disabled>No meals available</option>');
+                        } else {
+                            $.each(data, function (i, meal) {
+                                mealSelect.append('<option value="' + meal.id + '" data-price="' + meal.price.toFixed(2) + '">'
+                                    + meal.name + ' (' + meal.price.toFixed(2) + ' €)</option>');
+                            });
+                        }
+                        updateTotal();
+                    },
+                    error: function () {
+                        alert('Failed to load meals for the selected date.');
+                    }
+                });
+            }
+
+            // --- Load available drinks without 12-hour restriction ---
+            function loadDrinks() {
+                $.ajax({
+                    url: '@Url.Action("GetDrinksForStudent", "Order", new { area = "Eltern" })',
+                    type: 'GET',
+                    data: { studentId: studentId },
+                    success: function (data) {
+                        var drinkSelect = $('#drinkSelect');
+                        drinkSelect.empty();
+                        drinkSelect.append('<option value="">-- Select a Drink --</option>');
+
+                        if (!data || data.length === 0) {
+                            drinkSelect.append('<option disabled>No drinks available</option>');
+                        } else {
+                            $.each(data, function (i, drink) {
+                                drinkSelect.append('<option value="' + drink.id + '" data-price="' + drink.price.toFixed(2) + '">'
+                                    + drink.name + ' (' + drink.price.toFixed(2) + ' €)</option>');
+                            });
+                        }
+                        updateTotal();
+                    },
+                    error: function () {
+                        alert('Failed to load drinks.');
+                    }
+                });
+            }
+
+            // --- Calculate total price dynamically ---
+            function updateTotal() {
+                var mealPrice = parseFloat($('#mealSelect option:selected').data('price') || 0);
+                var drinkPrice = parseFloat($('#drinkSelect option:selected').data('price') || 0);
+                var total = mealPrice + drinkPrice;
+                $('#totalPrice').text(total.toFixed(2) + ' €');
+            }
+
+            // --- Initial load ---
+            loadMeals($('#orderDate').val());
+            loadDrinks();
+
+            // --- Reload meals when date changes ---
+            $('#orderDate').change(function () {
+                var selectedDate = $(this).val();
+                if (selectedDate < today) {
+                    alert("You cannot select a past date for ordering.");
+                    $(this).val(today);
+                    return;
+                }
+                loadMeals(selectedDate);
+            });
+
+            // --- Update total when meal or drink changes ---
+            $('#mealSelect, #drinkSelect').change(function () {
+                updateTotal();
+            });
+
+            // --- Validate form before submit ---
+            $('#orderForm').submit(function (e) {
+                if (!$('#mealSelect').val() || !$('#drinkSelect').val()) {
+                    e.preventDefault();
+                    alert('Please select both a meal and a drink before placing an order.');
+                }
+            });
+        });
+    </script>
+}

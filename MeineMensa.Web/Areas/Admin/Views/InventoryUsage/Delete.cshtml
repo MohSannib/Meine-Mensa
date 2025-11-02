@@ -1,0 +1,44 @@
+﻿@model MeineMensa.Entities.ViewModels.InventoryUsageVM
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Delete Inventory Consumption";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-danger mb-0">
+        <i class="bi bi-trash3-fill me-2"></i> @ViewData["Title"]
+    </h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to List
+    </a>
+</div>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-body">
+        <h4 class="text-danger mb-3">
+            <i class="bi bi-exclamation-triangle me-1"></i> Do you really want to delete this entry?
+        </h4>
+
+        <dl class="row mb-4">
+            <dt class="col-sm-3 fw-semibold">Inventory</dt>
+            <dd class="col-sm-9">@Model.InventoryName</dd>
+
+            <dt class="col-sm-3 fw-semibold">Date</dt>
+            <dd class="col-sm-9">@Model.UsageDate.ToString("yyyy-MM-dd")</dd>
+
+            <dt class="col-sm-3 fw-semibold">Quantity Used</dt>
+            <dd class="col-sm-9">@Model.QuantityUsed</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash3 me-1"></i> Delete
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-x-circle me-1"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>

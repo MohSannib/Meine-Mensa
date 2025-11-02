@@ -1,0 +1,91 @@
+﻿@model IEnumerable<MeineMensa.Entities.ViewModels.InventoryVM>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Inventory List";
+}
+
+<div class="page-header">
+    <h2>@ViewData["Title"]</h2>
+    <div class="header-buttons">
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> Add New Inventory
+        </a>
+
+        <form asp-action="UpdateCurrentQuantities" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-arrow-repeat me-1"></i> Update Quantities
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Search Box -->
+<div class="header-actions" style="margin-bottom: 1rem;">
+    <input type="text" class="table-search-input" placeholder="Search by name or supplier..." />
+    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+</div>
+
+<!-- Inventory Table -->
+<div class="table-wrapper table-responsive-custom">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Unit</th>
+                <th>Unit Factor (g/unit)</th>
+                <th>Price per Unit</th>
+                <th>Supplier</th>
+                <th>Current Quantity (g)</th>
+                <th>Remaining Units</th>
+                <th style="width:200px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Unit</td>
+                        <td>@item.UnitToGramFactor</td>
+                        <td>@item.PricePerUnit.ToString("C")</td>
+                        <td>@item.SupplierName</td>
+                        <td>@item.RemainingQuantity.ToString("N2")</td>
+                        <td>
+                            @if (item.UnitToGramFactor > 0)
+                            {
+                                <small class="text-muted">(≈ @item.RemainingUnits @item.Unit)</small>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center text-muted">No inventory items found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="table-pagination mt-2"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/general-script.js"></script>
+}

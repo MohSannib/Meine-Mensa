@@ -1,0 +1,88 @@
+﻿@model MeineMensa.Entities.ViewModels.InventoryPurchaseVM
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Inventory Purchase";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary mb-0">@ViewData["Title"]</h2>
+    <a class="btn btn-secondary" asp-action="Index">Back to Purchases</a>
+</div>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="InventoryId" class="form-label">Inventory</label>
+                <select asp-for="InventoryId" class="form-control"
+                        asp-items="@(new SelectList(ViewBag.Inventories, "Id", "Name"))"
+                        onchange="updateSupplier(this)">
+                    <option value="">-- Select Inventory --</option>
+                </select>
+                <span asp-validation-for="InventoryId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Supplier</label>
+                <input asp-for="SupplierName" class="form-control" id="SupplierName" readonly />
+                <input type="hidden" asp-for="SupplierId" id="SupplierId" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="QuantityAdded" class="form-label"></label>
+                <input asp-for="QuantityAdded" class="form-control" />
+                <span asp-validation-for="QuantityAdded" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PurchasePricePerUnit" class="form-label"></label>
+                <input asp-for="PurchasePricePerUnit" class="form-control" />
+                <span asp-validation-for="PurchasePricePerUnit" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PurchaseDate" class="form-label"></label>
+                <input asp-for="PurchaseDate" type="date" class="form-control" />
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        var inventories = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Inventories));
+
+        function updateSupplier(select) {
+            var selectedId = select.value;
+            var supplierName = "";
+            var supplierId = "";
+
+            if (selectedId) {
+                var inventory = inventories.find(i => i.Id == parseInt(selectedId));
+                if (inventory) {
+                    supplierName = inventory.SupplierName || "";
+                    supplierId = inventory.SupplierId || "";
+                }
+            }
+
+            document.getElementById("SupplierName").value = supplierName;
+            document.getElementById("SupplierId").value = supplierId;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var select = document.querySelector("select[name='InventoryId']");
+            if (select && select.value)
+                updateSupplier(select);
+        });
+    </script>
+}

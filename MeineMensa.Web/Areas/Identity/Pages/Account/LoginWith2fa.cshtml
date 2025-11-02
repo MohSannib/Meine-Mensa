@@ -1,0 +1,50 @@
+﻿@page
+@model LoginWith2faModel
+@{
+    ViewData["Title"] = "Two-Factor Authentication";
+}
+
+<div class="text-center" style="margin-top: 5vh;">
+    <h1 class="display-5 mb-3">@ViewData["Title"]</h1>
+    <p class="lead text-muted mb-4">
+        Your login is protected with an authenticator app. Enter your authenticator code below.
+    </p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+                <input asp-for="RememberMe" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                <!-- Authenticator Code -->
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.TwoFactorCode" class="form-control" autocomplete="off" placeholder="Enter code" />
+                    <label asp-for="Input.TwoFactorCode">Authenticator Code</label>
+                    <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
+                </div>
+
+                <!-- Remember this machine -->
+                <div class="form-check mb-3">
+                    <input asp-for="Input.RememberMachine" class="form-check-input" id="rememberMachine" />
+                    <label class="form-check-label" for="rememberMachine">
+                        @Html.DisplayNameFor(m => m.Input.RememberMachine)
+                    </label>
+                </div>
+
+                <button type="submit" class="w-100 btn btn-lg btn-primary mb-3">Log in</button>
+            </form>
+
+            <p class="text-center text-muted">
+                Don't have access to your authenticator device?
+                <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">
+                    Log in with a recovery code
+                </a>.
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,80 @@
+﻿@model IEnumerable<MeineMensa.Entities.ViewModels.MealVM>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Meals Management";
+}
+
+<div class="page-header">
+    <h2>Meals Management</h2>
+    <a asp-action="Create" asp-controller="Meal" asp-area="Admin" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Create New Meal
+    </a>
+</div>
+
+<!-- Search Box Under Header -->
+<div class="header-actions" style="margin-bottom: 1rem;">
+    <input type="text" class="table-search-input" placeholder="Search by name..." />
+    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+</div>
+
+<div class="table-wrapper table-responsive-custom">
+    <table class="table-custom">
+        <thead>
+            <tr>
+                <th style="width:100px;">Image</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th style="width:100px;">Price</th>
+                <th style="width:100px;">Available</th>
+                <th style="width:100px;">Quantity</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var meal in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(meal.ImageUrl))
+                        {
+                            <img src="@meal.ImageUrl" alt="@meal.Name" class="img-thumb" />
+                        }
+                        else
+                        {
+                            <span class="img-placeholder">No Image</span>
+                        }
+                    </td>
+                    <td>@meal.Name</td>
+                    <td>@meal.Description</td>
+                    <td>@meal.Price.ToString("C")</td>
+                    <td>
+                        @if (meal.IsAvailable)
+                        {
+                            <span class="badge-status badge-yes">Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge-status badge-no">No</span>
+                        }
+                    </td>
+                    <td>@meal.AvailableQuantity</td>
+                    <td>
+                        <div class="table-actions">
+                            <a asp-action="Details" asp-route-id="@meal.Id" class="btn btn-info btn-sm">Details</a>
+                            <a asp-action="Edit" asp-route-id="@meal.Id" class="btn btn-warning btn-sm">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@meal.Id" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination Container -->
+    <div class="table-pagination mt-2"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/general-script.js"></script>
+}

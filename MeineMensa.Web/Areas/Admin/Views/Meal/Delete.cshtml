@@ -1,0 +1,48 @@
+﻿@model MeineMensa.Entities.ViewModels.MealVM
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Delete Meal";
+}
+
+<div class="page-header">
+    <h2>Delete Meal</h2>
+</div>
+
+<div class="card-admin text-center p-4 mb-3">
+
+    <div class="mb-3">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.Name" class="img-thumb" style="width:150px; height:150px;" />
+        }
+        else
+        {
+            <span class="img-placeholder" style="width:150px; height:150px;">No Image</span>
+        }
+    </div>
+
+    <h4 class="mb-2">@Model.Name</h4>
+    <p class="text-muted-2 mb-3">@Model.Description</p>
+
+    <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
+        <div class="badge-status badge-yes">Price: @Model.Price.ToString("C")</div>
+        <div class="badge-status @(Model.IsAvailable ? "badge-yes" : "badge-no")">Available: @(Model.IsAvailable ? "Yes" : "No")</div>
+        <div class="badge-status badge-yes">Quantity: @Model.AvailableQuantity</div>
+    </div>
+
+    <div class="alert alert-danger">
+        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+        Are you sure you want to delete this meal? This action cannot be undone.
+    </div>
+
+    <form asp-action="Delete" method="post" class="d-flex justify-content-center gap-2 mt-2">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger btn-sm">
+            <i class="bi bi-trash-fill"></i> Delete
+        </button>
+        <a asp-action="Index" class="btn btn-secondary btn-sm">
+            <i class="bi bi-arrow-left-circle"></i> Cancel
+        </a>
+    </form>
+</div>

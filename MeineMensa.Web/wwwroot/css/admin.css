@@ -1,0 +1,150 @@
+﻿/* Body and wrapper */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+#wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+/* Sidebar styling */
+#sidebar-wrapper {
+    min-width: 250px;
+    max-width: 250px;
+    background-color: #212529;
+    color: white;
+    transition: all 0.3s ease;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: -250px;
+}
+
+/* Sidebar links */
+.list-group-item {
+    border: none;
+    padding: 15px 20px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background-color: #212529;
+    color: white;
+}
+
+    .list-group-item:hover {
+        background-color: #0d6efd;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+/* Page content wrapper */
+#page-content-wrapper {
+    width: 100%;
+    margin-left: 250px;
+    transition: all 0.3s ease;
+}
+
+#wrapper.toggled #page-content-wrapper {
+    margin-left: 0;
+}
+
+/* Dashboard cards wrapper */
+.dashboard-cards-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* Dashboard cards */
+.dashboard-card {
+    flex: 1 1 200px; /* responsive width */
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+    .dashboard-card h3 {
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+
+    .dashboard-card p {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    /* Hover effect */
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Different colors for each card type */
+    .dashboard-card.total-meals {
+        background-color: #0d6efd;
+    }
+
+    .dashboard-card.total-users {
+        background-color: #198754;
+    }
+
+    .dashboard-card.total-schools {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .dashboard-card.low-inventory {
+        background-color: #dc3545;
+    }
+
+/* Charts wrapper */
+.charts-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* Chart containers */
+.chart-container {
+    flex: 1 1 45%;
+    max-width: 500px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px 15px 30px 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+    .chart-container:hover {
+        transform: translateY(-3px);
+    }
+
+    .chart-container h5 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .chart-container canvas {
+        width: 100% !important;
+        height: 300px !important;
+    }
+
+/* Optional: smaller labels & tooltips */
+.chartjs-label, .chartjs-tooltip {
+    font-size: 0.8rem !important;
+}

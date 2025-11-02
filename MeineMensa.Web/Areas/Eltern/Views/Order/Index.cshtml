@@ -1,0 +1,137 @@
+﻿@model IEnumerable<MeineMensa.Entities.Models.Student>
+
+@{
+    Layout = "_ElternLayout";
+    ViewBag.Title = "Your Children";
+    int pageSize = 10;
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-3">
+    <h2>@ViewBag.Title</h2>
+</div>
+
+<div class="cards-wrapper">
+    @foreach (var child in Model)
+    {
+        <div class="card mb-4 shadow-sm card-item">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><strong>@child.FirstName @child.LastName</strong></span>
+                <a asp-action="Create" asp-route-studentId="@child.Id" class="btn btn-primary btn-sm">Add Order</a>
+            </div>
+            <div class="card-body">
+                <p><strong>Remaining Balance:</strong> @child.TopUps.Sum(t => t.Amount) €</p>
+
+                <!-- Search Box for this child's orders -->
+                <div class="header-actions mb-3 d-flex gap-2 align-items-center">
+                    <input type="text" class="table-search-input form-control" style="max-width: 300px;" placeholder="Search orders..." />
+                    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+                </div>
+
+                @* Orders Table *@
+                @{
+                    int currentPage = 1;
+                    var pageKey = $"page_student_{child.Id}";
+                    if (!string.IsNullOrEmpty(Context.Request.Query[pageKey]))
+                    {
+                        int.TryParse(Context.Request.Query[pageKey], out currentPage);
+                        currentPage = Math.Max(1, currentPage);
+                    }
+
+                    var ordersPaged = child.Orders
+                    .OrderByDescending(o => o.OrderDate)
+                    .Skip((currentPage - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
+
+                    var totalPages = (int)Math.Ceiling((double)child.Orders.Count() / pageSize);
+                }
+
+                <table class="table table-bordered table-striped mt-3 table-custom">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Order Date</th>
+                            <th>Meals</th>
+                            <th>Drinks</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in ordersPaged)
+                        {
+                            var mealTotal = order.OrderMeals.Sum(om => om.Price * om.Quantity);
+                            var drinkTotal = order.OrderDrinks.Sum(od => od.Price * od.Quantity);
+                            var orderTotal = mealTotal + drinkTotal;
+
+                            <tr>
+                                <td>@order.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                <td>
+                                    @foreach (var om in order.OrderMeals)
+                                    {
+                                        <div>@om.Meal.Name (@om.Quantity x @om.Price €)</div>
+                                    }
+                                </td>
+                                <td>
+                                    @foreach (var od in order.OrderDrinks)
+                                    {
+                                        <div>@od.Drink.Name (@od.Quantity x @od.Price €)</div>
+                                    }
+                                </td>
+                                <td>@orderTotal €</td>
+                                <td>@order.Status.ToString()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <!-- Pagination for this child -->
+                @if (totalPages > 1)
+                {
+                    <nav>
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                <a class="page-link" href="?@pageKey=@(currentPage - 1)">«</a>
+                            </li>
+                            @for (int p = 1; p <= totalPages; p++)
+                            {
+                                <li class="page-item @(p == currentPage ? "active" : "")">
+                                    <a class="page-link" href="?@pageKey=@p">@p</a>
+                                </li>
+                            }
+                            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                <a class="page-link" href="?@pageKey=@(currentPage + 1)">»</a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Apply search for each student's card independently
+            document.querySelectorAll('.card-item').forEach(card => {
+                const table = card.querySelector('table.table-custom');
+                const rows = Array.from(table.querySelectorAll('tbody tr'));
+                const searchInput = card.querySelector('.table-search-input');
+                const searchBtn = card.querySelector('.search-btn');
+
+                const applySearch = () => {
+                    const query = searchInput.value.toLowerCase().trim();
+                    rows.forEach(row => {
+                        const rowText = row.innerText.toLowerCase();
+                        row.style.display = rowText.includes(query) ? '' : 'none';
+                    });
+                };
+
+                if (searchInput) searchInput.addEventListener('input', applySearch);
+                if (searchBtn) searchBtn.addEventListener('click', applySearch);
+            });
+
+        });
+    </script>
+}

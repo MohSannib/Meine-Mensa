@@ -1,0 +1,53 @@
+﻿@page
+@model DeletePersonalDataModel
+@{
+    ViewData["Title"] = "Delete Personal Data";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-danger">@ViewData["Title"]</h2>
+        <p class="text-muted">Permanently remove your account and associated data.</p>
+    </div>
+
+    <div class="alert alert-warning shadow-sm rounded-4" role="alert">
+        <h5 class="fw-bold">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Warning!
+        </h5>
+        <p class="mb-0">
+            Deleting your personal data will <strong>permanently remove your account</strong> and all associated information.
+            This action <u>cannot</u> be undone.
+        </p>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <form id="delete-user" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                        @if (Model.RequirePassword)
+                        {
+                            <div class="form-floating mb-4">
+                                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="Enter your password" />
+                                <label asp-for="Input.Password">Confirm with Password</label>
+                                <span asp-validation-for="Input.Password" class="text-danger"></span>
+                            </div>
+                        }
+
+                        <button class="btn btn-danger w-100 py-2 fw-bold" type="submit">
+                            <i class="bi bi-trash-fill me-2"></i> Delete Data and Close My Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
