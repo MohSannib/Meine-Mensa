@@ -193,5 +193,19 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
             return Json(drinks);
         }
 
+        public IActionResult TestMenuPlans()
+        {
+            // جلب جميع الخطط (MenuPlans) مع الوجبات المرتبطة بها
+            var plans = _unitOfWork.MenuPlans.GetAll(null, "Meal").ToList();
+
+            // تحويلها إلى نص بسيط لعرضه في الصفحة
+            var output = string.Join("<br/>", plans.Select(p =>
+                $"ID: {p.Id} | Date: {p.Date:yyyy-MM-dd} | Meal: {p.Meal?.Name ?? "No Meal"} | Price: {p.Meal?.Price ?? 0} €"
+            ));
+
+            return Content(output, "text/html");
+        }
+
+
     }
 }

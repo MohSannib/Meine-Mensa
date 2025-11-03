@@ -41,7 +41,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                     IsActive = mp.IsActive,
                     AvailableQuantity = mp.Meal != null ? mp.Meal.AvailableQuantity : 0
                 })
-                .OrderBy(mp => mp.Date)
+                .OrderByDescending(mp => mp.Date)
                 .ThenBy(mp => mp.MealType)
                 .ToList();
 
