@@ -1,7 +1,10 @@
 ﻿@page
 @model EnableAuthenticatorModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Configure Authenticator App";
+    ViewData["Title"] = Localizer["Configure Authenticator App"];
     ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
 }
 
@@ -15,23 +18,23 @@
     <div class="card border-0 shadow-sm rounded-4 mb-4">
         <div class="card-body p-4">
             <p class="mb-3">
-                To use an authenticator app, follow these simple steps:
+                @Localizer["To use an authenticator app, follow these simple steps:"]
             </p>
 
             <ol class="list-group list-group-numbered">
                 <li class="list-group-item border-0">
                     <p>
-                        Download a two-factor authenticator app such as
-                        <strong>Microsoft Authenticator</strong> or <strong>Google Authenticator</strong>:
+                        @Localizer["Download a two-factor authenticator app such as"]
+                        <strong>Microsoft Authenticator</strong> @Localizer["or"] <strong>Google Authenticator</strong>:
                     </p>
                     <ul class="mb-2">
                         <li>
-                            Microsoft Authenticator:
+                            @Localizer["Microsoft Authenticator:"]
                             <a href="https://go.microsoft.com/fwlink/?Linkid=825072" target="_blank">Android</a> |
                             <a href="https://go.microsoft.com/fwlink/?Linkid=825073" target="_blank">iOS</a>
                         </li>
                         <li>
-                            Google Authenticator:
+                            @Localizer["Google Authenticator:"]
                             <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en" target="_blank">Android</a> |
                             <a href="https://itunes.apple.com/us/app/google-authenticator/id388497605?mt=8" target="_blank">iOS</a>
                         </li>
@@ -40,13 +43,13 @@
 
                 <li class="list-group-item border-0">
                     <p>
-                        Scan the QR code below or manually enter this key into your app:
+                        @Localizer["Scan the QR code below or manually enter this key into your app:"]
                         <kbd class="bg-light border px-2 py-1">@Model.SharedKey</kbd>
                     </p>
 
                     <div class="alert alert-info small">
                         <i class="bi bi-info-circle-fill me-1"></i>
-                        Learn how to <a href="https://go.microsoft.com/fwlink/?Linkid=852423" class="text-decoration-underline">enable QR code generation</a>.
+                        @Localizer["Learn how to"] <a href="https://go.microsoft.com/fwlink/?Linkid=852423" class="text-decoration-underline">@Localizer["enable QR code generation"]</a>.
                     </div>
 
                     <div class="d-flex flex-column align-items-center my-3">
@@ -57,8 +60,7 @@
 
                 <li class="list-group-item border-0">
                     <p>
-                        After scanning or entering the key, your app will generate a unique verification code.
-                        Please enter it below to confirm setup.
+                        @Localizer["After scanning or entering the key, your app will generate a unique verification code. Please enter it below to confirm setup."]
                     </p>
 
                     <div class="row">
@@ -67,13 +69,13 @@
                                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
                                 <div class="form-floating mb-3">
-                                    <input asp-for="Input.Code" class="form-control" autocomplete="off" placeholder="Enter verification code" />
-                                    <label asp-for="Input.Code" class="form-label">Verification Code</label>
+                                    <input asp-for="Input.Code" class="form-control" autocomplete="off" placeholder="@Localizer["Enter verification code"]" />
+                                    <label asp-for="Input.Code" class="form-label">@Localizer["Verification Code"]</label>
                                     <span asp-validation-for="Input.Code" class="text-danger"></span>
                                 </div>
 
                                 <button type="submit" class="w-100 btn btn-lg btn-primary">
-                                    <i class="bi bi-check2-circle me-2"></i>Verify and Enable 2FA
+                                    <i class="bi bi-check2-circle me-2"></i> @Localizer["Verify and Enable 2FA"]
                                 </button>
                             </form>
                         </div>

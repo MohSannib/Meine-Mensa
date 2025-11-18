@@ -1,8 +1,10 @@
 ﻿using MeineMensa.Entities.Models;
 using MeineMensa.Entities.Repositories;
 using MeineMensa.Utilities;
+using MeineMensa.Web.Areas.Admin.Controllers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using QRCoder.Core;
 using System.Drawing.Imaging;
 using System.Security.Claims;
@@ -15,11 +17,17 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IWebHostEnvironment _env;
+        private readonly IStringLocalizer<BarcodeRecordController> _localizer;
 
-        public BarcodeRecordController(IUnitOfWork unitOfWork, IWebHostEnvironment env)
+        public BarcodeRecordController(
+        IUnitOfWork unitOfWork,
+        IWebHostEnvironment env,
+        IStringLocalizer<BarcodeRecordController> localizer)
+        
         {
             _unitOfWork = unitOfWork;
             _env = env;
+            _localizer = localizer;
         }
 
         // GET: Display all barcodes of logged-in guardian's students

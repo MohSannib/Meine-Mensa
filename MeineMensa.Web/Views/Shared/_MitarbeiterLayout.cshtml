@@ -1,10 +1,13 @@
-﻿@using System.Security.Claims
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Security.Claims
+@inject IViewLocalizer Localizer
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Mitarbeiter Panel</title>
+    <title>@Localizer["Mitarbeiter Panel"] - Mitarbeiter Panel</title>
 
     <!-- Bootstrap CSS -->
     <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -19,12 +22,12 @@
         <!-- Sidebar -->
         <div id="sidebar-wrapper" class="bg-primary text-white position-fixed h-100" style="width:250px;">
             <div class="sidebar-heading text-center py-4 fw-bold border-bottom">
-                <i class="bi bi-person-gear me-2"></i> Mitarbeiter Panel
+                <i class="bi bi-person-gear me-2"></i> @Localizer["Mitarbeiter Panel"]
             </div>
             <div class="list-group list-group-flush my-3">
                 <a asp-area="Mitarbeiter" asp-controller="MitarbeiterOrder" asp-action="Index"
                    class="list-group-item list-group-item-action bg-primary text-white hover-item">
-                    <i class="bi bi-basket me-2"></i> Bestellungen
+                    <i class="bi bi-basket me-2"></i> @Localizer["Orders"]
                 </a>
             </div>
         </div>
@@ -39,20 +42,25 @@
                     </button>
 
                     <div class="ms-auto d-flex align-items-center">
+                        <!-- Language Selector -->
+                        <div class="me-3">
+                            @Html.Partial("_LanguageSelector")
+                        </div>
+
                         @if (User.Identity.IsAuthenticated)
                         {
-                            <span class="me-3 text-muted">Hallo, <strong>@User.Identity.Name</strong></span>
+                            <span class="me-3 text-muted">@Localizer["Hello"], <strong>@User.Identity.Name</strong></span>
 
                             <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" class="d-inline">
                                 <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                    <i class="bi bi-box-arrow-right"></i> @Localizer["Logout"]
                                 </button>
                             </form>
                         }
                         else
                         {
                             <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-sm">
-                                <i class="bi bi-box-arrow-in-right"></i> Login
+                                <i class="bi bi-box-arrow-in-right"></i> @Localizer["Login"]
                             </a>
                         }
                     </div>
@@ -71,8 +79,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Sidebar toggle script -->
     <script src="~/js/sidebar-toggle.js"></script>
-    <!-- Optional Scripts from Views -->
     @RenderSection("Scripts", required: false)
-
 </body>
 </html>

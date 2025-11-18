@@ -1,28 +1,29 @@
-﻿@model IEnumerable<MeineMensa.Entities.Models.BarcodeRecord>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.Models.BarcodeRecord>
+@inject IViewLocalizer Localizer
 
 @{
-    ViewData["Title"] = "My Students' QR-Codes";
+    ViewData["Title"] = Localizer["My Students' QR-Codes"];
 }
 
 <!-- CSS -->
 <link rel="stylesheet" href="~/css/barcode-style.css" />
 
 <div class="page-header d-flex justify-content-between align-items-center mb-3">
-<h2>@ViewData["Title"]</h2>
+    <h2>@ViewData["Title"]</h2>
 
-    <a asp-action="Create" class="btn btn-success">Generate New Barcode</a>
+    <a asp-action="Create" class="btn btn-success">@Localizer["Generate New Barcode"]</a>
 </div>
-
 
 <table class="table table-bordered table-striped">
     <thead class="thead-dark">
         <tr>
-            <th>Student Name</th>
-            <th>Student Image</th>
-            <th>QR-Code</th>
-            <th>Allow Credit</th>
-            <th>Created At</th>
-            <th>Actions</th>
+            <th>@Localizer["Student Name"]</th>
+            <th>@Localizer["Student Image"]</th>
+            <th>@Localizer["QR-Code"]</th>
+            <th>@Localizer["Allow Credit"]</th>
+            <th>@Localizer["Created At"]</th>
+            <th>@Localizer["Actions"]</th>
         </tr>
     </thead>
     <tbody>
@@ -35,40 +36,40 @@
                     <div class="img-container square-img">
                         @if (!string.IsNullOrEmpty(record.StudentImagePath))
                         {
-                            <img src="@record.StudentImagePath" alt="Student Image" />
+                            <img src="@record.StudentImagePath" alt="@Localizer["Student Image"]" />
                         }
                         else
                         {
-                            <span class="text-muted">No Image</span>
+                            <span class="text-muted">@Localizer["No Image"]</span>
                         }
                     </div>
                 </td>
 
                 <td>
                     <div class="img-container square-img">
-                        <img src="@record.BarcodeImagePath" alt="Barcode" />
+                        <img src="@record.BarcodeImagePath" alt="@Localizer["Barcode"]" />
                     </div>
                 </td>
 
                 <td>
                     @if (record.AllowCredit)
                     {
-                        <span class="badge bg-success">Allowed</span>
+                        <span class="badge bg-success">@Localizer["Allowed"]</span>
                     }
                     else
                     {
-                        <span class="badge bg-danger">Not Allowed</span>
+                        <span class="badge bg-danger">@Localizer["Not Allowed"]</span>
                     }
                 </td>
 
                 <td>@record.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
 
                 <td>
-                    <a asp-action="Print" asp-route-id="@record.Id" class="btn btn-primary btn-sm mb-1">Print</a>
-                    <div class="text-muted small">Allow Credit</div>
+                    <a asp-action="Print" asp-route-id="@record.Id" class="btn btn-primary btn-sm mb-1">@Localizer["Print"]</a>
+                    <div class="text-muted small">@Localizer["Allow Credit"]</div>
                     <form asp-action="ToggleCredit" asp-route-id="@record.Id" method="post" class="d-inline">
                         @Html.AntiForgeryToken()
-                        <label class="switch" title="@(record.AllowCredit ? "Disable credit for this student" : "Enable credit for this student")">
+                        <label class="switch" title="@(record.AllowCredit? Localizer["Disable credit for this student"] : Localizer["Enable credit for this student"])">
                             <input type="checkbox" onchange="this.form.submit()" @(record.AllowCredit ? "checked" : "") />
                             <span class="slider round"></span>
                         </label>

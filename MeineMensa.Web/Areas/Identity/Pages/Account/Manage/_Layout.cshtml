@@ -1,4 +1,7 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
     if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout != null)
     {
         Layout = parentLayout.ToString();
@@ -12,8 +15,8 @@
 <div class="container my-5">
    
     <div class="text-center mb-5">
-        <h1 class="fw-bold text-primary mb-2">Manage Your Account</h1>
-        <p class="text-muted fs-5">Change your personal information, security settings, and preferences.</p>
+        <h1 class="fw-bold text-primary mb-2">@Localizer["Manage Your Account"]</h1>
+        <p class="text-muted fs-5">@Localizer["Change your personal information, security settings, and preferences."]</p>
     </div>
 
     <div class="card shadow-lg rounded-4 border-0">

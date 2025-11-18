@@ -1,21 +1,24 @@
 ﻿@page
 @model LockoutModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Account Locked";
+    ViewData["Title"] = Localizer["Account Locked"];
 }
 
 <div class="text-center" style="margin-top: 10vh;">
-    
+
     <div class="mb-4">
         <i class="bi bi-lock-fill" style="font-size: 5rem; color: #dc3545;"></i>
     </div>
 
     <h1 class="display-5 text-danger mb-3">@ViewData["Title"]</h1>
     <p class="lead text-muted">
-        This account has been temporarily locked. Please try again later or contact support if you need assistance.
+        @Localizer["This account has been temporarily locked. Please try again later or contact support if you need assistance."]
     </p>
 
     <div class="mt-4">
-        <a asp-page="/Account/Login" class="btn btn-primary btn-lg">Back to Login</a>
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">@Localizer["Back to Login"]</a>
     </div>
 </div>

@@ -1,10 +1,13 @@
-﻿@using System.Security.Claims
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Security.Claims
+@inject IViewLocalizer Localizer
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Eltern Panel</title>
+    <title>@Localizer["Eltern Panel"] - Eltern Panel</title>
 
     <!-- Bootstrap CSS -->
     <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -20,38 +23,38 @@
         <!-- Sidebar -->
         <div id="sidebar-wrapper" class="bg-success text-white position-fixed h-100">
             <div class="sidebar-heading fw-bold py-4 text-center border-bottom">
-                <i class="bi bi-person-lines-fill me-2"></i> Eltern Panel
+                <i class="bi bi-person-lines-fill me-2"></i> @Localizer["Eltern Panel"]
             </div>
 
             <div class="list-group list-group-flush">
                 <a asp-area="Eltern" asp-controller="Dashboard" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
-                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    <i class="bi bi-speedometer2 me-2"></i> @Localizer["Dashboard"]
                 </a>
                 <a asp-area="Eltern" asp-controller="Student" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
-                    <i class="bi bi-people me-2"></i> Children overview
+                    <i class="bi bi-people me-2"></i> @Localizer["Children overview"]
                 </a>
-                
+
                 <a asp-area="Eltern" asp-controller="TopUp" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
-                    <i class="bi bi-cash-stack me-2"></i> Recharge credit
+                    <i class="bi bi-cash-stack me-2"></i> @Localizer["Recharge credit"]
                 </a>
                 <a asp-area="Eltern" asp-controller="Order" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
-                    <i class="bi bi-basket me-2"></i> Orders
+                    <i class="bi bi-basket me-2"></i> @Localizer["Orders"]
                 </a>
                 <a asp-area="Eltern" asp-controller="BlockedItem" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
-                    <i class="bi bi-slash-circle me-2"></i> Blocked items
+                    <i class="bi bi-slash-circle me-2"></i> @Localizer["Blocked items"]
                 </a>
                 <a asp-area="Eltern" asp-controller="BarcodeRecord" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
-                    <i class="bi bi-upc-scan me-2"></i> Barcode management
+                    <i class="bi bi-upc-scan me-2"></i> @Localizer["Barcode management"]
                 </a>
                 <a asp-area="Eltern" asp-controller="GuardianReport" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
-                    <i class="bi bi-bar-chart-line me-2"></i> Report
+                    <i class="bi bi-bar-chart-line me-2"></i> @Localizer["Report"]
                 </a>
             </div>
         </div>
@@ -67,20 +70,25 @@
                     </button>
 
                     <div class="ms-auto d-flex align-items-center">
+                        <!-- Language Selector -->
+                        <div class="me-3">
+                            @Html.Partial("_LanguageSelector")
+                        </div>
+
                         @if (User.Identity.IsAuthenticated)
                         {
-                            <span class="me-3 text-muted">Hallo, <strong>@User.Identity.Name</strong></span>
+                            <span class="me-3 text-muted">@Localizer["Hello"], <strong>@User.Identity.Name</strong></span>
 
                             <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" class="d-inline">
                                 <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                    <i class="bi bi-box-arrow-right"></i> @Localizer["Logout"]
                                 </button>
                             </form>
                         }
                         else
                         {
                             <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-sm">
-                                <i class="bi bi-box-arrow-in-right"></i> Login
+                                <i class="bi bi-box-arrow-in-right"></i> @Localizer["Login"]
                             </a>
                         }
                     </div>
@@ -100,8 +108,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Sidebar toggle script -->
     <script src="~/js/sidebar-toggle.js"></script>
-    <!-- Optional Scripts from Views -->
     @RenderSection("Scripts", required: false)
-
 </body>
 </html>

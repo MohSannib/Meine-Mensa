@@ -6,6 +6,7 @@ using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -14,10 +15,13 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     public class MenuPlanController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<MenuPlanController> _localizer;
 
-        public MenuPlanController(IUnitOfWork unitOfWork)
+        public MenuPlanController(IUnitOfWork unitOfWork, IStringLocalizer<MenuPlanController> localizer)
+        
         {
             _unitOfWork = unitOfWork;
+            _localizer = localizer;
         }
 
         // Helper to load available meals into ViewBag

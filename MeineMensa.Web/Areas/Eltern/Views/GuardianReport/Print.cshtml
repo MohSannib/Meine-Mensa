@@ -1,34 +1,36 @@
-﻿@model MeineMensa.Entities.ViewModels.GuardianReportVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.GuardianReportVM
+@inject IViewLocalizer Localizer
 
 @{
-    ViewBag.Title = "Print Report";
+    ViewBag.Title = Localizer["Print Report"];
 }
 
 <link rel="stylesheet" href="~/css/print.css" />
 
 <div class="report-card p-4">
-    <h2 class="text-center mb-4">Report for @Model.StudentName</h2>
+    <h2 class="text-center mb-4">@Localizer["Report for"] @Model.StudentName</h2>
 
     <div class="report-info mb-4">
-        <p><strong>Period:</strong> @Model.PeriodType</p>
-        <p><strong>Report Date:</strong> @Model.ReportDate.ToString("dd.MM.yyyy")</p>
+        <p><strong>@Localizer["Period"]:</strong> @Model.PeriodType</p>
+        <p><strong>@Localizer["Report Date"]:</strong> @Model.ReportDate.ToString("dd.MM.yyyy")</p>
         <hr />
-        <p><strong>Total Orders:</strong> @Model.TotalOrders</p>
-        <p><strong>Total Spent:</strong> @Model.TotalSpent.ToString("C")</p>
-        <p><strong>Total Students:</strong> @Model.TotalStudents</p>
-        <p><strong>Favorite Meal:</strong> @Model.FavoriteMeal</p>
-        <p><strong>Notes:</strong> @Model.Notes</p>
+        <p><strong>@Localizer["Total Orders"]:</strong> @Model.TotalOrders</p>
+        <p><strong>@Localizer["Total Spent"]:</strong> @Model.TotalSpent.ToString("N2") €</p>
+        <p><strong>@Localizer["Total Students"]:</strong> @Model.TotalStudents</p>
+        <p><strong>@Localizer["Favorite Meal"]:</strong> @Model.FavoriteMeal</p>
+        <p><strong>@Localizer["Notes"]:</strong> @Model.Notes</p>
     </div>
 
-    <h4>Meals Ordered</h4>
+    <h4>@Localizer["Meals Ordered"]</h4>
     <table class="table table-bordered mb-4">
         <thead>
             <tr>
                 <th>#</th>
-                <th>Meal Name</th>
-                <th>Quantity</th>
-                <th>Price</th>
-                <th>Subtotal</th>
+                <th>@Localizer["Meal Name"]</th>
+                <th>@Localizer["Quantity"]</th>
+                <th>@Localizer["Price"]</th>
+                <th>@Localizer["Subtotal"]</th>
             </tr>
         </thead>
         <tbody>
@@ -41,8 +43,8 @@
                         <td>@i</td>
                         <td>@meal.MealName</td>
                         <td>@meal.Quantity</td>
-                        <td>@meal.Price.ToString("C")</td>
-                        <td>@meal.SubTotal.ToString("C")</td>
+                        <td>@meal.Price.ToString("N2") €</td>
+                        <td>@meal.SubTotal.ToString("N2") €</td>
                     </tr>
                     i++;
                 }
@@ -50,21 +52,21 @@
             else
             {
                 <tr>
-                    <td colspan="5" class="text-center">No meals ordered</td>
+                    <td colspan="5" class="text-center">@Localizer["No meals ordered"]</td>
                 </tr>
             }
         </tbody>
     </table>
 
-    <h4>Drinks Ordered</h4>
+    <h4>@Localizer["Drinks Ordered"]</h4>
     <table class="table table-bordered mb-4">
         <thead>
             <tr>
                 <th>#</th>
-                <th>Drink Name</th>
-                <th>Quantity</th>
-                <th>Price</th>
-                <th>Subtotal</th>
+                <th>@Localizer["Drink Name"]</th>
+                <th>@Localizer["Quantity"]</th>
+                <th>@Localizer["Price"]</th>
+                <th>@Localizer["Subtotal"]</th>
             </tr>
         </thead>
         <tbody>
@@ -77,8 +79,8 @@
                         <td>@j</td>
                         <td>@drink.DrinkName</td>
                         <td>@drink.Quantity</td>
-                        <td>@drink.Price.ToString("C")</td>
-                        <td>@drink.SubTotal.ToString("C")</td>
+                        <td>@drink.Price.ToString("N2") €</td>
+                        <td>@drink.SubTotal.ToString("N2") €</td>
                     </tr>
                     j++;
                 }
@@ -86,7 +88,7 @@
             else
             {
                 <tr>
-                    <td colspan="5" class="text-center">No drinks ordered</td>
+                    <td colspan="5" class="text-center">@Localizer["No drinks ordered"]</td>
                 </tr>
             }
         </tbody>
@@ -94,10 +96,10 @@
 
     <div class="report-buttons d-flex justify-content-between mt-4">
         <button class="btn btn-primary" onclick="window.print()">
-            <i class="bi bi-printer"></i> Print
+            <i class="bi bi-printer"></i> @Localizer["Print"]
         </button>
         <a asp-action="Index" class="btn btn-secondary">
-            <i class="bi bi-arrow-left"></i> Back
+            <i class="bi bi-arrow-left"></i> @Localizer["Back"]
         </a>
     </div>
 </div>

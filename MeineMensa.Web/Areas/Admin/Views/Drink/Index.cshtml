@@ -1,34 +1,36 @@
-﻿@model IEnumerable<MeineMensa.Entities.ViewModels.DrinkVM>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.ViewModels.DrinkVM>
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Drinks Management";
+    ViewData["Title"] = Localizer["Drinks Management"];
 }
 
 <div class="page-header">
-    <h2>Drinks Management</h2>
+    <h2>@Localizer["Drinks Management"]</h2>
     <a asp-action="Create" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> Create New Drink
+        <i class="bi bi-plus-lg me-1"></i> @Localizer["Add New Drink"]
     </a>
 </div>
 
 <!-- Search Box Under Header -->
 <div class="header-actions" style="margin-bottom: 1rem;">
-    <input type="text" class="table-search-input" placeholder="Search by name..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+    <input type="text" class="table-search-input" placeholder="@Localizer["Search by name..."]" />
+    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"]</button>
 </div>
 
 <div class="table-wrapper table-responsive-custom">
     <table class="table-custom">
         <thead>
             <tr>
-                <th style="width:100px;">Image</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th style="width:100px;">Price</th>
-                <th style="width:100px;">Available</th>
-                <th style="width:100px;">Quantity</th>
-                <th style="width:220px;">Actions</th>
+                <th style="width:100px;">@Localizer["Image"]</th>
+                <th>@Localizer["Name"]</th>
+                <th>@Localizer["Description"]</th>
+                <th style="width:100px;">@Localizer["Price"]</th>
+                <th style="width:100px;">@Localizer["Available"]</th>
+                <th style="width:100px;">@Localizer["Quantity"]</th>
+                <th style="width:220px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -42,28 +44,28 @@
                         }
                         else
                         {
-                            <span class="img-placeholder">No Image</span>
+                            <span class="img-placeholder">@Localizer["No Image"]</span>
                         }
                     </td>
                     <td>@drink.Name</td>
                     <td>@drink.Description</td>
-                    <td>@drink.Price.ToString("C")</td>
+                    <td>@drink.Price.ToString("N2") €</td>
                     <td>
                         @if (drink.IsAvailable)
                         {
-                            <span class="badge-status badge-yes">Yes</span>
+                            <span class="badge-status badge-yes">@Localizer["Yes"]</span>
                         }
                         else
                         {
-                            <span class="badge-status badge-no">No</span>
+                            <span class="badge-status badge-no">@Localizer["No"]</span>
                         }
                     </td>
                     <td>@drink.AvailableQuantity</td>
                     <td>
                         <div class="table-actions">
-                            <a asp-action="Details" asp-route-id="@drink.Id" class="btn btn-info btn-sm">Details</a>
-                            <a asp-action="Edit" asp-route-id="@drink.Id" class="btn btn-warning btn-sm">Edit</a>
-                            <a asp-action="Delete" asp-route-id="@drink.Id" class="btn btn-danger btn-sm">Delete</a>
+                            <a asp-action="Details" asp-route-id="@drink.Id" class="btn btn-info btn-sm">@Localizer["Details"]</a>
+                            <a asp-action="Edit" asp-route-id="@drink.Id" class="btn btn-warning btn-sm">@Localizer["Edit"]</a>
+                            <a asp-action="Delete" asp-route-id="@drink.Id" class="btn btn-danger btn-sm">@Localizer["Delete"]</a>
                         </div>
                     </td>
                 </tr>

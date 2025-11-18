@@ -1,12 +1,14 @@
-﻿@model MeineMensa.Entities.ViewModels.MealVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.MealVM
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Delete Meal";
+    ViewData["Title"] = Localizer["Delete Meal"];
 }
 
 <div class="page-header">
-    <h2>Delete Meal</h2>
+    <h2>@Localizer["Delete Meal"]</h2>
 </div>
 
 <div class="card-admin text-center p-4 mb-3">
@@ -18,7 +20,7 @@
         }
         else
         {
-            <span class="img-placeholder" style="width:150px; height:150px;">No Image</span>
+            <span class="img-placeholder" style="width:150px; height:150px;">@Localizer["No Image"]</span>
         }
     </div>
 
@@ -26,23 +28,25 @@
     <p class="text-muted-2 mb-3">@Model.Description</p>
 
     <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
-        <div class="badge-status badge-yes">Price: @Model.Price.ToString("C")</div>
-        <div class="badge-status @(Model.IsAvailable ? "badge-yes" : "badge-no")">Available: @(Model.IsAvailable ? "Yes" : "No")</div>
-        <div class="badge-status badge-yes">Quantity: @Model.AvailableQuantity</div>
+        <div class="badge-status badge-yes">@Localizer["Price"]: @Model.Price.ToString("C")</div>
+        <div class="badge-status @(Model.IsAvailable ? "badge-yes" : "badge-no")">
+            @Localizer["Available"]: @(Model.IsAvailable? Localizer["Yes"] : Localizer["No"])
+        </div>
+        <div class="badge-status badge-yes">@Localizer["Quantity"]: @Model.AvailableQuantity</div>
     </div>
 
     <div class="alert alert-danger">
         <i class="bi bi-exclamation-triangle-fill me-1"></i>
-        Are you sure you want to delete this meal? This action cannot be undone.
+        @Localizer["Are you sure you want to delete this meal? This action cannot be undone."]
     </div>
 
     <form asp-action="Delete" method="post" class="d-flex justify-content-center gap-2 mt-2">
         <input type="hidden" asp-for="Id" />
         <button type="submit" class="btn btn-danger btn-sm">
-            <i class="bi bi-trash-fill"></i> Delete
+            <i class="bi bi-trash-fill"></i> @Localizer["Delete"]
         </button>
         <a asp-action="Index" class="btn btn-secondary btn-sm">
-            <i class="bi bi-arrow-left-circle"></i> Cancel
+            <i class="bi bi-arrow-left-circle"></i> @Localizer["Cancel"]
         </a>
     </form>
 </div>

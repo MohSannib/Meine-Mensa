@@ -1,10 +1,11 @@
 ﻿@page
 @model MeineMensa.Web.Areas.Identity.Pages.Account.RegisterModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = Localizer["Register"];
 }
-
-
 
 <div class="text-center">
 
@@ -15,36 +16,36 @@
     </div>
 
     <!-- Title -->
-    <h1 class="display-5 mb-3">Create a new account</h1>
-    <p class="lead mb-4">School canteen management system for all users.</p>
+    <h1 class="display-5 mb-3">@Localizer["Create a new account"]</h1>
+    <p class="lead mb-4">@Localizer["School canteen management system for all users."]</p>
 
     <!-- Registration Card -->
     <div class="d-flex justify-content-center">
         <div class="card shadow-lg rounded-4" style="max-width: 500px; width: 100%;">
             <div class="card-body p-4">
-                <h5 class="text-center mb-4">Register your account</h5>
+                <h5 class="text-center mb-4">@Localizer["Register your account"]</h5>
 
                 <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
 
                     <!-- Email -->
                     <div class="form-floating mb-3">
-                        <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" autocomplete="username" />
-                        <label asp-for="Input.Email">Email</label>
+                        <input asp-for="Input.Email" class="form-control" placeholder="@Localizer["Email"]" autocomplete="username" />
+                        <label asp-for="Input.Email">@Localizer["Email"]</label>
                         <span asp-validation-for="Input.Email" class="text-danger"></span>
                     </div>
 
                     <!-- Password -->
                     <div class="form-floating mb-3">
-                        <input asp-for="Input.Password" class="form-control" placeholder="Password" autocomplete="new-password" />
-                        <label asp-for="Input.Password">Password</label>
+                        <input asp-for="Input.Password" class="form-control" placeholder="@Localizer["Password"]" autocomplete="new-password" />
+                        <label asp-for="Input.Password">@Localizer["Password"]</label>
                         <span asp-validation-for="Input.Password" class="text-danger"></span>
                     </div>
 
                     <!-- Confirm Password -->
                     <div class="form-floating mb-3">
-                        <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="Confirm Password" autocomplete="new-password" />
-                        <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                        <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="@Localizer["Confirm Password"]" autocomplete="new-password" />
+                        <label asp-for="Input.ConfirmPassword">@Localizer["Confirm Password"]</label>
                         <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
                     </div>
 
@@ -52,15 +53,15 @@
                     <div class="row g-2">
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
-                                <input asp-for="Input.FirstName" class="form-control" placeholder="First Name" />
-                                <label asp-for="Input.FirstName">First Name</label>
+                                <input asp-for="Input.FirstName" class="form-control" placeholder="@Localizer["First Name"]" />
+                                <label asp-for="Input.FirstName">@Localizer["First Name"]</label>
                                 <span asp-validation-for="Input.FirstName" class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
-                                <input asp-for="Input.LastName" class="form-control" placeholder="Last Name" />
-                                <label asp-for="Input.LastName">Last Name</label>
+                                <input asp-for="Input.LastName" class="form-control" placeholder="@Localizer["Last Name"]" />
+                                <label asp-for="Input.LastName">@Localizer["Last Name"]</label>
                                 <span asp-validation-for="Input.LastName" class="text-danger"></span>
                             </div>
                         </div>
@@ -68,27 +69,27 @@
 
                     <!-- Address -->
                     <div class="form-floating mb-3">
-                        <input asp-for="Input.City" class="form-control" placeholder="City" />
-                        <label asp-for="Input.City">City</label>
+                        <input asp-for="Input.City" class="form-control" placeholder="@Localizer["City"]" />
+                        <label asp-for="Input.City">@Localizer["City"]</label>
                         <span asp-validation-for="Input.City" class="text-danger"></span>
                     </div>
                     <div class="form-floating mb-3">
-                        <input asp-for="Input.Street" class="form-control" placeholder="Street" />
-                        <label asp-for="Input.Street">Street</label>
+                        <input asp-for="Input.Street" class="form-control" placeholder="@Localizer["Street"]" />
+                        <label asp-for="Input.Street">@Localizer["Street"]</label>
                         <span asp-validation-for="Input.Street" class="text-danger"></span>
                     </div>
                     <div class="row g-2">
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
-                                <input asp-for="Input.HouseNumber" class="form-control" placeholder="House Number" />
-                                <label asp-for="Input.HouseNumber">House Number</label>
+                                <input asp-for="Input.HouseNumber" class="form-control" placeholder="@Localizer["House Number"]" />
+                                <label asp-for="Input.HouseNumber">@Localizer["House Number"]</label>
                                 <span asp-validation-for="Input.HouseNumber" class="text-danger"></span>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-floating mb-3">
-                                <input asp-for="Input.ZipCode" class="form-control" placeholder="Zip Code" />
-                                <label asp-for="Input.ZipCode">Zip Code</label>
+                                <input asp-for="Input.ZipCode" class="form-control" placeholder="@Localizer["Zip Code"]" />
+                                <label asp-for="Input.ZipCode">@Localizer["Zip Code"]</label>
                                 <span asp-validation-for="Input.ZipCode" class="text-danger"></span>
                             </div>
                         </div>
@@ -97,17 +98,17 @@
                     <!-- Role -->
                     <div class="form-floating mb-3">
                         <select asp-for="Input.Role" class="form-select" asp-items="Model.AvailableRoles">
-                            <option value="">-- Select Role --</option>
+                            <option value="">@Localizer["-- Select Role --"]</option>
                         </select>
-                        <label asp-for="Input.Role">Role</label>
+                        <label asp-for="Input.Role">@Localizer["Role"]</label>
                         <span asp-validation-for="Input.Role" class="text-danger"></span>
                     </div>
 
-                    <button type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+                    <button type="submit" class="w-100 btn btn-lg btn-primary">@Localizer["Register"]</button>
 
                     <div class="text-center mt-3">
-                        <p><a asp-page="./Login">Already have an account? Log in</a></p>
-                        <p><a asp-page="./ResendEmailConfirmation">Resend email confirmation</a></p>
+                        <p><a asp-page="./Login">@Localizer["Already have an account? Log in"]</a></p>
+                        <p><a asp-page="./ResendEmailConfirmation">@Localizer["Resend email confirmation"]</a></p>
                     </div>
                 </form>
             </div>

@@ -1,7 +1,9 @@
-﻿@model IEnumerable<MeineMensa.Entities.Models.ApplicationUser>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.Models.ApplicationUser>
 @using MeineMensa.Utilities
 @using Microsoft.AspNetCore.Identity
 @inject UserManager<ApplicationUser> UserManager
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
@@ -12,14 +14,14 @@
 <div class="page-header d-flex justify-content-between align-items-center mb-4">
     <h2>@ViewData["Title"]</h2>
     <a asp-action="Create" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> Create New User
+        <i class="bi bi-plus-lg me-1"></i> @Localizer["Create New User"]
     </a>
 </div>
 
 <!-- Search Box -->
 <div class="header-actions mb-3">
-    <input type="text" class="table-search-input form-control" style="max-width:300px;" placeholder="Search by name or email..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn mt-1">Search</button>
+    <input type="text" class="table-search-input form-control" style="max-width:300px;" placeholder="@Localizer["Search by name or email..."]" />
+    <button type="button" class="btn btn-primary btn-sm search-btn mt-1">@Localizer["Search"]</button>
 </div>
 
 <!-- Users Table -->
@@ -27,12 +29,12 @@
     <table class="table-custom">
         <thead>
             <tr>
-                <th>Email</th>
-                <th>Name</th>
-                <th>Role</th>
-                <th>City</th>
-                <th>Status</th>
-                <th style="width:220px;">Actions</th>
+                <th>@Localizer["Email"]</th>
+                <th>@Localizer["Name"]</th>
+                <th>@Localizer["Role"]</th>
+                <th>@Localizer["City"]</th>
+                <th>@Localizer["Status"]</th>
+                <th style="width:220px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -52,24 +54,24 @@
                         <td>@($"{user.FirstName} {user.LastName}")</td>
                         <td>@role</td>
                         <td>@user.City</td>
-                        <td>@(isLocked ? "Locked" : "Active")</td>
+                        <td>@(isLocked? Localizer["Locked"] : Localizer["Active"])</td>
                         <td>
                             <div class="table-actions d-flex gap-1">
                                 @if (!isLocked)
                                 {
                                     <form asp-action="Lock" method="post" class="d-inline">
                                         <input type="hidden" name="id" value="@user.Id" />
-                                        <button class="btn btn-warning btn-sm">Lock</button>
+                                        <button class="btn btn-warning btn-sm">@Localizer["Lock"]</button>
                                     </form>
                                 }
                                 @if (isLocked)
                                 {
                                     <form asp-action="Unlock" method="post" class="d-inline">
                                         <input type="hidden" name="id" value="@user.Id" />
-                                        <button class="btn btn-success btn-sm">Unlock</button>
+                                        <button class="btn btn-success btn-sm">@Localizer["Unlock"]</button>
                                     </form>
                                 }
-                                <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger btn-sm">Delete</a>
+                                <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger btn-sm">@Localizer["Delete"]</a>
                             </div>
                         </td>
                     </tr>
@@ -78,7 +80,7 @@
             else
             {
                 <tr>
-                    <td colspan="6" class="text-center text-muted">No users found.</td>
+                    <td colspan="6" class="text-center text-muted">@Localizer["No users found."]</td>
                 </tr>
             }
         </tbody>

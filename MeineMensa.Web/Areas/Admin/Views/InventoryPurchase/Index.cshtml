@@ -1,33 +1,35 @@
-﻿@model IEnumerable<MeineMensa.Entities.ViewModels.InventoryPurchaseVM>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.ViewModels.InventoryPurchaseVM>
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Inventory Purchases";
+    ViewData["Title"] = Localizer["Inventory Purchases"];
 }
 
-<div class="page-header d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold text-primary mb-0">@ViewData["Title"]</h2>
+<div class="page-header">
+    <h2>@Localizer["Inventory Purchases"]</h2>
     <a class="btn btn-primary" asp-action="Create">
-        <i class="bi bi-plus-lg me-1"></i> Add New Purchase
+        <i class="bi bi-plus-lg me-1"></i> @Localizer["Add New Purchase"]
     </a>
 </div>
 
 <!-- Search Box -->
 <div class="header-actions mb-3">
-    <input type="text" class="table-search-input" placeholder="Search by inventory or supplier..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+    <input type="text" class="table-search-input" placeholder="@Localizer["Search by inventory or supplier..."]" />
+    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"]</button>
 </div>
 
 <div class="table-wrapper table-responsive-custom">
     <table class="table-custom">
         <thead>
             <tr>
-                <th>Inventory</th>
-                <th>Supplier</th>
-                <th>Quantity Added</th>
-                <th>Price per Unit</th>
-                <th>Purchase Date</th>
-                <th style="width:220px;">Actions</th>
+                <th>@Localizer["Inventory"]</th>
+                <th>@Localizer["Supplier"]</th>
+                <th>@Localizer["Quantity Added"]</th>
+                <th>@Localizer["Price per Unit"]</th>
+                <th>@Localizer["Purchase Date"]</th>
+                <th style="width:220px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -39,12 +41,12 @@
                         <td>@item.InventoryName</td>
                         <td>@item.SupplierName</td>
                         <td>@item.QuantityAdded</td>
-                        <td>@item.PurchasePricePerUnit.ToString("C")</td>
+                        <td>@item.PurchasePricePerUnit.ToString("N2") €</td>
                         <td>@item.PurchaseDate.ToShortDateString()</td>
                         <td>
                             <div class="table-actions">
-                                <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
-                                <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                                <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@item.Id">@Localizer["Edit"]</a>
+                                <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id">@Localizer["Delete"]</a>
                             </div>
                         </td>
                     </tr>
@@ -53,7 +55,7 @@
             else
             {
                 <tr>
-                    <td colspan="6" class="text-center text-muted">No inventory purchases found.</td>
+                    <td colspan="6" class="text-center text-muted">@Localizer["No inventory purchases found."]</td>
                 </tr>
             }
         </tbody>

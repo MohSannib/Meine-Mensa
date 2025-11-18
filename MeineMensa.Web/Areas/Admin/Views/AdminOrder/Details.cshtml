@@ -1,14 +1,17 @@
-﻿@model MeineMensa.Entities.Models.Order
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.Models.Order
+@inject IViewLocalizer Localizer
+
 @{
     Layout = "_AdminLayout";
-    ViewBag.Title = "Order Details";
+    ViewData["Title"] = Localizer["Order Details"].Value;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="fw-bold text-primary mb-0">
-        Order Details <span class="text-secondary">#@Model.Id</span>
+        @Localizer["Order Details"].Value <span class="text-secondary">#@Model.Id</span>
     </h2>
-    <a asp-action="Index" class="btn btn-outline-secondary">Back to Orders</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">@Localizer["Back to Orders"].Value</a>
 </div>
 
 @if (TempData["SuccessMessage"] != null)
@@ -22,22 +25,25 @@
 
 <!-- Order info -->
 <div class="card mb-3 shadow-sm border-primary">
-    <div class="card-header bg-primary text-white fw-semibold">Order Information</div>
+    <div class="card-header bg-primary text-white fw-semibold">@Localizer["Order Information"].Value</div>
     <div class="card-body">
-        <p><strong>Order Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd")</p>
+        <p><strong>@Localizer["Order Date"].Value:</strong> @Model.OrderDate.ToString("yyyy-MM-dd")</p>
 
         <!-- Change status -->
         <form asp-action="UpdateStatus" method="post" class="form-inline d-flex align-items-center gap-2">
             <input type="hidden" name="orderId" value="@Model.Id" />
-            <label class="me-2 mb-0" for="newStatus">Change Status:</label>
+            <label class="me-2 mb-0" for="newStatus">@Localizer["Change Status"].Value:</label>
             <select id="newStatus" name="newStatus" class="form-select form-select-sm me-2" onchange="this.form.submit()">
-                @foreach (var status in new Dictionary<MeineMensa.Entities.Models.OrderStatus, string>
+                @{
+                    var statuses = new Dictionary<MeineMensa.Entities.Models.OrderStatus, string>
                                 {
-                                { MeineMensa.Entities.Models.OrderStatus.Offen, "Open" },
-                                { MeineMensa.Entities.Models.OrderStatus.Bezahlt, "Paid" },
-                                { MeineMensa.Entities.Models.OrderStatus.Abgeschlossen, "Completed" },
-                                { MeineMensa.Entities.Models.OrderStatus.Abgebrochen, "Cancelled" }
-                                })
+                                { MeineMensa.Entities.Models.OrderStatus.Offen, Localizer["Open"].Value },
+                                { MeineMensa.Entities.Models.OrderStatus.Bezahlt, Localizer["Paid"].Value },
+                                { MeineMensa.Entities.Models.OrderStatus.Abgeschlossen, Localizer["Completed"].Value },
+                                { MeineMensa.Entities.Models.OrderStatus.Abgebrochen, Localizer["Cancelled"].Value }
+                                };
+                }
+                @foreach (var status in statuses)
                 {
                     <option value="@status.Key" selected="@(Model.Status == status.Key ? "selected" : null)">
                         @status.Value
@@ -53,36 +59,37 @@
                 <form asp-action="CancelOrder" method="post">
                     <input type="hidden" name="orderId" value="@Model.Id" />
                     <button type="submit" class="btn btn-danger"
-                            onclick="return confirm('Are you sure you want to cancel this order? Funds will be refunded.');">
-                        Cancel Order & Refund
+                            onclick="return confirm('@Localizer["Are you sure you want to cancel this order? Funds will be refunded."].Value');">
+                        @Localizer["Cancel Order & Refund"].Value
                     </button>
                 </form>
             </div>
         }
     </div>
 </div>
+
 <!-- Student info -->
 <div class="card mb-3 shadow-sm border-success">
-    <div class="card-header bg-success text-white fw-semibold">Student Information</div>
+    <div class="card-header bg-success text-white fw-semibold">@Localizer["Student Information"].Value</div>
     <div class="card-body">
-        <p><strong>Name:</strong> @Model.Student.FirstName @Model.Student.LastName</p>
-        <p><strong>Grade:</strong> @Model.Student.Grade</p>
-        <p><strong>School:</strong> @Model.Student.School.Name</p>
+        <p><strong>@Localizer["Name"].Value:</strong> @Model.Student.FirstName @Model.Student.LastName</p>
+        <p><strong>@Localizer["Grade"].Value:</strong> @Model.Student.Grade</p>
+        <p><strong>@Localizer["School"].Value:</strong> @Model.Student.School.Name</p>
     </div>
 </div>
 
 <!-- Guardian info -->
 <div class="card mb-3 shadow-sm border-info">
-    <div class="card-header bg-info text-white fw-semibold">Guardian Information</div>
+    <div class="card-header bg-info text-white fw-semibold">@Localizer["Guardian Information"].Value</div>
     <div class="card-body">
-        <p><strong>Name:</strong> @Model.Student.Guardian.User.FirstName @Model.Student.Guardian.User.LastName</p>
-        <p><strong>Email:</strong> @Model.Student.Guardian.User.Email</p>
+        <p><strong>@Localizer["Name"].Value:</strong> @Model.Student.Guardian.User.FirstName @Model.Student.Guardian.User.LastName</p>
+        <p><strong>@Localizer["Email"].Value:</strong> @Model.Student.Guardian.User.Email</p>
     </div>
 </div>
 
 <!-- Meals -->
 <div class="card mb-3 shadow-sm border-warning">
-    <div class="card-header bg-danger text-white fw-semibold">Meals</div>
+    <div class="card-header bg-warning text-white fw-semibold">@Localizer["Meals"].Value</div>
     <div class="card-body p-0 bg-white">
         @if (Model.OrderMeals.Any())
         {
@@ -90,7 +97,7 @@
                 @foreach (var meal in Model.OrderMeals)
                 {
                     <li class="list-group-item d-flex justify-content-between align-items-center bg-white text-dark">
-                        @meal.Meal.Name
+                        @Localizer[meal.Meal.Name].Value
                         <span class="badge bg-primary rounded-pill">@meal.Price €</span>
                     </li>
                 }
@@ -98,14 +105,14 @@
         }
         else
         {
-            <p class="text-muted mb-0 ps-3 pt-2">No meals in this order.</p>
+            <p class="text-muted mb-0 ps-3 pt-2">@Localizer["No meals in this order."].Value</p>
         }
     </div>
 </div>
 
 <!-- Drinks -->
 <div class="card mb-3 shadow-sm border-danger">
-    <div class="card-header bg-danger text-white fw-semibold">Drinks</div>
+    <div class="card-header bg-danger text-white fw-semibold">@Localizer["Drinks"].Value</div>
     <div class="card-body p-0 bg-white">
         @if (Model.OrderDrinks.Any())
         {
@@ -113,7 +120,7 @@
                 @foreach (var drink in Model.OrderDrinks)
                 {
                     <li class="list-group-item d-flex justify-content-between align-items-center bg-white text-dark">
-                        @drink.Drink.Name
+                        @Localizer[drink.Drink.Name].Value
                         <span class="badge bg-primary rounded-pill">@drink.Price €</span>
                     </li>
                 }
@@ -121,19 +128,19 @@
         }
         else
         {
-            <p class="text-muted mb-0 ps-3 pt-2">No drinks in this order.</p>
+            <p class="text-muted mb-0 ps-3 pt-2">@Localizer["No drinks in this order."].Value</p>
         }
     </div>
 </div>
 
 <!-- Total Price -->
 <div class="card mb-3 shadow-sm border-dark">
-    <div class="card-header bg-dark text-white fw-semibold">Total Price</div>
+    <div class="card-header bg-dark text-white fw-semibold">@Localizer["Total Price"].Value</div>
     <div class="card-body d-flex justify-content-between align-items-center px-3 bg-light">
         @{
             decimal totalPrice = Model.OrderMeals.Sum(m => m.Price) + Model.OrderDrinks.Sum(d => d.Price);
         }
-        <h5 class="mb-0">Total Price:</h5>
+        <h5 class="mb-0">@Localizer["Total Price"].Value:</h5>
         <span class="badge bg-primary rounded-pill fs-5">@totalPrice €</span>
     </div>
 </div>

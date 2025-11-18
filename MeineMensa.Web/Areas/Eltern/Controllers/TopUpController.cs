@@ -1,10 +1,12 @@
 ﻿using MeineMensa.Entities.Models;
 using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
+using MeineMensa.Web.Areas.Admin.Controllers;
 using MeineMensa.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 
 namespace MeineMensa.Web.Areas.Eltern.Controllers
@@ -16,12 +18,19 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
         private readonly TopUpService _topUpService;
         private readonly PaymentService _paymentService;
         private readonly AppSettings _appSettings;
+        private readonly IStringLocalizer<TopUpController> _localizer;
 
-        public TopUpController(TopUpService topUpService, PaymentService paymentService, IOptions<AppSettings> appSettings)
+        public TopUpController(
+            TopUpService topUpService,
+            PaymentService paymentService,
+            IOptions<AppSettings> appSettings,
+            IStringLocalizer<TopUpController> localizer)
+            
         {
             _topUpService = topUpService;
             _paymentService = paymentService;
             _appSettings = appSettings.Value;
+            _localizer = localizer;
         }
 
         public IActionResult Index()
@@ -53,7 +62,7 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
         public IActionResult Success(string transactionId)
         {
             _paymentService.MarkTransactionAsPaid(transactionId);
-            ViewBag.Message = "Payment successful! Your child's balance has been updated.";
+            ViewBag.Message = _localizer["PaymentSuccessful"];
             return View(); 
         }
 
@@ -61,7 +70,7 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
         public IActionResult Cancel(string transactionId)
         {
             _paymentService.MarkTransactionAsFailed(transactionId);
-            ViewBag.Message = "Payment canceled. No changes were made.";
+            ViewBag.Message = _localizer["PaymentCanceled"];
             return View(); 
         }
 

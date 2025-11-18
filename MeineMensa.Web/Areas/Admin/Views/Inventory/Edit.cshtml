@@ -1,16 +1,18 @@
-﻿@model MeineMensa.Entities.ViewModels.InventoryVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.InventoryVM
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Edit Inventory";
+    ViewData["Title"] = Localizer["Edit Inventory"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-4">
     <h2 class="fw-bold text-primary mb-0">
-        <i class="bi bi-pencil-square me-2"></i> @ViewData["Title"]
+        <i class="bi bi-pencil-square me-2"></i> @Localizer["Edit Inventory"]
     </h2>
     <a asp-action="Index" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left me-1"></i> Back to List
+        <i class="bi bi-arrow-left me-1"></i> @Localizer["Back to List"]
     </a>
 </div>
 
@@ -21,34 +23,34 @@
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label asp-for="Name" class="form-label fw-semibold"></label>
+                    <label asp-for="Name" class="form-label fw-semibold">@Localizer["Name"]</label>
                     <input asp-for="Name" class="form-control" />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="Unit" class="form-label fw-semibold"></label>
+                    <label asp-for="Unit" class="form-label fw-semibold">@Localizer["Unit"]</label>
                     <input asp-for="Unit" class="form-control" />
                     <span asp-validation-for="Unit" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="UnitToGramFactor" class="form-label fw-semibold"></label>
+                    <label asp-for="UnitToGramFactor" class="form-label fw-semibold">@Localizer["Unit Factor (g/unit)"]</label>
                     <input asp-for="UnitToGramFactor" class="form-control" />
                     <span asp-validation-for="UnitToGramFactor" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="PricePerUnit" class="form-label fw-semibold"></label>
+                    <label asp-for="PricePerUnit" class="form-label fw-semibold">@Localizer["Price per Unit"]</label>
                     <input asp-for="PricePerUnit" class="form-control" />
                     <span asp-validation-for="PricePerUnit" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="SupplierId" class="form-label fw-semibold">Supplier</label>
+                    <label asp-for="SupplierId" class="form-label fw-semibold">@Localizer["Supplier"]</label>
                     <select asp-for="SupplierId" class="form-select"
                             asp-items="@(new SelectList(ViewBag.Suppliers, "Id", "Name", Model.SupplierId))">
-                        <option value="">-- Select Supplier --</option>
+                        <option value="">@Localizer["-- Select Supplier --"]</option>
                     </select>
                     <span asp-validation-for="SupplierId" class="text-danger"></span>
                 </div>
@@ -56,10 +58,10 @@
 
             <div class="d-flex justify-content-end mt-4">
                 <button type="submit" class="btn btn-success me-2">
-                    <i class="bi bi-check-circle me-1"></i> Update
+                    <i class="bi bi-check-circle me-1"></i> @Localizer["Update"]
                 </button>
                 <a asp-action="Index" class="btn btn-secondary">
-                    <i class="bi bi-x-circle me-1"></i> Cancel
+                    <i class="bi bi-x-circle me-1"></i> @Localizer["Cancel"]
                 </a>
             </div>
         </form>

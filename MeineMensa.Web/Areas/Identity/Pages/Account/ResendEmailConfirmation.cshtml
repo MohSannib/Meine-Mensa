@@ -1,12 +1,15 @@
 ﻿@page
 @model ResendEmailConfirmationModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Resend Email Confirmation";
+    ViewData["Title"] = Localizer["Resend Email Confirmation"];
 }
 
 <div class="text-center" style="margin-top: 5vh;">
     <h1 class="display-5 mb-3">@ViewData["Title"]</h1>
-    <p class="lead text-muted">Enter your email address to receive a new confirmation link.</p>
+    <p class="lead text-muted">@Localizer["Enter your email address to receive a new confirmation link."]</p>
     <hr />
 
     <div class="row justify-content-center">
@@ -17,11 +20,11 @@
                 <!-- Email Input -->
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Email" class="form-control" aria-required="true" placeholder="name@example.com" />
-                    <label asp-for="Input.Email" class="form-label">Email</label>
+                    <label asp-for="Input.Email" class="form-label">@Localizer["Email"]</label>
                     <span asp-validation-for="Input.Email" class="text-danger"></span>
                 </div>
 
-                <button type="submit" class="w-100 btn btn-lg btn-primary">Resend Confirmation</button>
+                <button type="submit" class="w-100 btn btn-lg btn-primary">@Localizer["Resend Confirmation"]</button>
             </form>
         </div>
     </div>

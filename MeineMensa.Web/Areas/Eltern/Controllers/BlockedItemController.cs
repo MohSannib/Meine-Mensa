@@ -2,9 +2,11 @@
 using MeineMensa.Entities.Repositories;
 using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
+using MeineMensa.Web.Areas.Admin.Controllers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 
 namespace MeineMensa.Web.Areas.Eltern.Controllers
@@ -14,10 +16,14 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
     public class BlockedItemController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<BlockedItemController> _localizer;
 
-        public BlockedItemController(IUnitOfWork unitOfWork)
+        public BlockedItemController(
+            IUnitOfWork unitOfWork,IStringLocalizer<BlockedItemController> localizer)
+            
         {
             _unitOfWork = unitOfWork;
+            _localizer = localizer;
         }
 
         // GET: Index

@@ -1,17 +1,22 @@
 ﻿@page
 @model AccessDeniedModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Access Denied";
+    ViewData["Title"] = Localizer["Access Denied"];
 }
 
 <div class="text-center" style="margin-top: 10vh;">
-    
+
     <div class="mb-4">
         <i class="bi bi-exclamation-triangle-fill" style="font-size: 5rem; color: #dc3545;"></i>
     </div>
 
-    <h1 class="display-5 text-danger mb-3">@ViewData["Title"]</h1>
-    <p class="lead text-muted mb-4">You do not have permission to access this resource.</p>
+    <h1 class="display-5 text-danger mb-3">@Localizer["Access Denied"]</h1>
+    <p class="lead text-muted mb-4">@Localizer["You do not have permission to access this resource."]</p>
 
-    <a asp-page="/Index" class="btn btn-primary btn-lg">Return to Home</a>
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+        @Localizer["Return to Home"]
+    </a>
 </div>

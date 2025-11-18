@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -16,14 +17,18 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
         private readonly IUnitOfWork _unitOfWork;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IStringLocalizer<UsersController> _localizer;
 
         public UsersController(IUnitOfWork unitOfWork,
-                               UserManager<ApplicationUser> userManager,
-                               RoleManager<IdentityRole> roleManager)
+                           UserManager<ApplicationUser> userManager,
+                           RoleManager<IdentityRole> roleManager,
+                           IStringLocalizer<UsersController> localizer)
+        
         {
             _unitOfWork = unitOfWork;
             _userManager = userManager;
             _roleManager = roleManager;
+            _localizer = localizer;
         }
 
         // GET: /Admin/Users
@@ -197,7 +202,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                 await _userManager.DeleteAsync(identityUser);
             }
 
-            TempData["Success"] = "User and associated records deleted successfully.";
+            TempData["Success"] = _localizer["UserDeleted"];
             return RedirectToAction(nameof(Index));
         }
     }

@@ -1,21 +1,23 @@
-﻿@model IEnumerable<MeineMensa.Entities.Models.Supplier>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.Models.Supplier>
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Suppliers";
+    ViewData["Title"] = Localizer["Suppliers"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-4">
-    <h2>@ViewData["Title"]</h2>
+    <h2>@Localizer["Suppliers"]</h2>
     <a asp-action="Create" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i> Add New Supplier
+        <i class="bi bi-plus-lg me-1"></i> @Localizer["Add New Supplier"]
     </a>
 </div>
 
 <!-- Search Box -->
 <div class="header-actions mb-3 d-flex gap-2">
-    <input type="text" class="table-search-input form-control" style="max-width:300px;" placeholder="Search by name or address..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+    <input type="text" class="table-search-input form-control" style="max-width:300px;" placeholder="@Localizer["Search by name or address..."]" />
+    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"]</button>
 </div>
 
 <!-- Suppliers Table -->
@@ -23,11 +25,11 @@
     <table class="table-custom">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Address</th>
-                <th>Phone Number</th>
-                <th>Inventories Count</th>
-                <th style="width:200px;">Actions</th>
+                <th>@Localizer["Name"]</th>
+                <th>@Localizer["Address"]</th>
+                <th>@Localizer["Phone Number"]</th>
+                <th>@Localizer["Inventories Count"]</th>
+                <th style="width:200px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -42,8 +44,8 @@
                         <td>@(supplier.Inventories?.Count ?? 0)</td>
                         <td>
                             <div class="table-actions d-flex gap-1">
-                                <a asp-action="Edit" asp-route-id="@supplier.Id" class="btn btn-warning btn-sm">Edit</a>
-                                <a asp-action="Delete" asp-route-id="@supplier.Id" class="btn btn-danger btn-sm">Delete</a>
+                                <a asp-action="Edit" asp-route-id="@supplier.Id" class="btn btn-warning btn-sm">@Localizer["Edit"]</a>
+                                <a asp-action="Delete" asp-route-id="@supplier.Id" class="btn btn-danger btn-sm">@Localizer["Delete"]</a>
                             </div>
                         </td>
                     </tr>
@@ -52,7 +54,7 @@
             else
             {
                 <tr>
-                    <td colspan="5" class="text-center text-muted">No suppliers found.</td>
+                    <td colspan="5" class="text-center text-muted">@Localizer["No suppliers found."]</td>
                 </tr>
             }
         </tbody>

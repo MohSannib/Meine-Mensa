@@ -1,0 +1,46 @@
+﻿@using Microsoft.AspNetCore.Localization
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var cookie = HttpContextAccessor.HttpContext?.Request.Cookies[CookieRequestCultureProvider.DefaultCookieName];
+    var currentCulture = "en-US"; // default
+
+    if (!string.IsNullOrEmpty(cookie))
+    {
+        var culture = CookieRequestCultureProvider.ParseCookieValue(cookie);
+        var cultureValue = culture.Cultures.FirstOrDefault();
+        if (cultureValue.HasValue) // StringSegment
+        {
+            currentCulture = cultureValue.Value; // convert to string
+        }
+    }
+
+    var path = HttpContextAccessor.HttpContext?.Request.Path.Value ?? "/";
+    var queryString = HttpContextAccessor.HttpContext?.Request.QueryString.Value ?? "";
+    var returnUrl = path + queryString;
+
+    var cultures = new Dictionary<string, string>
+    {
+        { "en-US", "English" },
+        { "de-DE", "Deutsch" },
+        { "ar-SA", "العربية" }
+    };
+}
+
+<form asp-controller="Localization" asp-action="SetLanguage" asp-area="" method="post" class="d-inline">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <select name="culture" onchange="this.form.submit()" class="form-select form-select-sm" style="width:auto;display:inline-block;">
+        @foreach (var c in cultures)
+        {
+            if (c.Key == currentCulture)
+            {
+                <option value="@c.Key" selected="selected">@c.Value</option>
+            }
+            else
+            {
+                <option value="@c.Key">@c.Value</option>
+            }
+        }
+    </select>
+</form>

@@ -1,34 +1,37 @@
-﻿@{
-    ViewData["Title"] = "Dashboard";
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = Localizer["Dashboard"];
 }
 
 <div class="dashboard-cards-wrapper">
     <div class="dashboard-card total-meals">
         <h3>@ViewBag.TotalMeals</h3>
-        <p>Total Meals</p>
+        <p>@Localizer["Total Meals"]</p>
     </div>
     <div class="dashboard-card total-users">
         <h3>@ViewBag.TotalUsers</h3>
-        <p>Total Users</p>
+        <p>@Localizer["Total Users"]</p>
     </div>
     <div class="dashboard-card total-schools">
         <h3>@ViewBag.TotalSchools</h3>
-        <p>Total Schools</p>
+        <p>@Localizer["Total Schools"]</p>
     </div>
     <div class="dashboard-card low-inventory">
         <h3>@ViewBag.LowInventory</h3>
-        <p>Low Inventory Items</p>
+        <p>@Localizer["Low Inventory Items"]</p>
     </div>
 </div>
 
 <div class="charts-wrapper">
     <div class="chart-container">
-        <h5>Meal Types Distribution</h5>
+        <h5>@Localizer["Meal Types Distribution"]</h5>
         <canvas id="mealTypesChart"></canvas>
     </div>
 
     <div class="chart-container">
-        <h5>Monthly Inventory Usage</h5>
+        <h5>@Localizer["Monthly Inventory Usage"]</h5>
         <canvas id="inventoryChart"></canvas>
     </div>
 </div>
@@ -61,7 +64,7 @@
             data: {
                 labels: @Html.Raw(Json.Serialize(ViewBag.InventoryMonths)),
                 datasets: [{
-                    label: 'Quantity Used (g)',
+                    label: '@Localizer["Quantity Used (g)"]',
                     data: @Html.Raw(Json.Serialize(ViewBag.InventoryQuantities)),
                     backgroundColor: '#0d6efd'
                 }]

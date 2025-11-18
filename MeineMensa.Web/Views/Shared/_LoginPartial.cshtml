@@ -1,19 +1,26 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
 
 <ul class="navbar-nav ms-auto">
+    <!-- Language Selector -->
+    <li class="nav-item d-flex align-items-center me-3">
+        @Html.Partial("_LanguageSelector")
+    </li>
+
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
-                Hallo, <strong>@UserManager.GetUserName(User)</strong>
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index" title="@Localizer["Manage"]">
+                @Localizer["Hallo"], <strong>@UserManager.GetUserName(User)</strong>
             </a>
         </li>
         <li class="nav-item">
             <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
                 <button type="submit" class="btn btn-link nav-link p-0 border-0">
-                    Logout
+                    @Localizer["Logout"]
                 </button>
             </form>
         </li>
@@ -21,10 +28,10 @@
     else
     {
         <li class="nav-item">
-            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Register</a>
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">@Localizer["Register"]</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Login</a>
+            <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">@Localizer["Login"]</a>
         </li>
     }
 </ul>

@@ -1,10 +1,13 @@
-﻿@using System.Security.Claims
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Security.Claims
+@inject IViewLocalizer Localizer
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Schueler Panel</title>
+    <title>@Localizer["Schueler Panel"] - Schueler Panel</title>
 
     <!-- Bootstrap CSS -->
     <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -19,16 +22,16 @@
         <!-- Sidebar -->
         <div id="sidebar-wrapper" class="bg-success text-white position-fixed h-100" style="width:250px;">
             <div class="sidebar-heading text-center py-4 fw-bold border-bottom">
-                <i class="bi bi-person-circle me-2"></i> Schueler Panel
+                <i class="bi bi-person-circle me-2"></i> @Localizer["Schueler Panel"]
             </div>
             <div class="list-group list-group-flush my-3">
                 <a asp-area="Schueler" asp-controller="Schueler" asp-action="ViewOrders"
                    class="list-group-item list-group-item-action bg-success text-white hover-item">
-                    <i class="bi bi-basket me-2"></i> Meine Bestellungen
+                    <i class="bi bi-basket me-2"></i> @Localizer["My Orders"]
                 </a>
                 <a asp-area="Schueler" asp-controller="MenuPlan" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white hover-item">
-                    <i class="bi bi-card-list me-2"></i> Menüplan
+                    <i class="bi bi-card-list me-2"></i> @Localizer["Menu Plan"]
                 </a>
             </div>
         </div>
@@ -43,20 +46,25 @@
                     </button>
 
                     <div class="ms-auto d-flex align-items-center">
+                        <!-- Language Selector -->
+                        <div class="me-3">
+                            @Html.Partial("_LanguageSelector")
+                        </div>
+
                         @if (User.Identity.IsAuthenticated)
                         {
-                            <span class="me-3 text-muted">Hallo, <strong>@User.Identity.Name</strong></span>
+                            <span class="me-3 text-muted">@Localizer["Hello"], <strong>@User.Identity.Name</strong></span>
 
                             <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" class="d-inline">
                                 <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                    <i class="bi bi-box-arrow-right"></i> @Localizer["Logout"]
                                 </button>
                             </form>
                         }
                         else
                         {
                             <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-sm">
-                                <i class="bi bi-box-arrow-in-right"></i> Login
+                                <i class="bi bi-box-arrow-in-right"></i> @Localizer["Login"]
                             </a>
                         }
                     </div>
@@ -75,8 +83,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Sidebar toggle script -->
     <script src="~/js/sidebar-toggle.js"></script>
-    <!-- Optional Scripts from Views -->
     @RenderSection("Scripts", required: false)
-
 </body>
 </html>

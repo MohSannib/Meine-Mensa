@@ -1,4 +1,4 @@
-using MeineMensa.DataAccess.Data;
+﻿using MeineMensa.DataAccess.Data;
 using MeineMensa.DataAccess.Implementation;
 using MeineMensa.Entities.Models;
 using MeineMensa.Entities.Repositories;
@@ -6,14 +6,26 @@ using MeineMensa.Utilities;
 using MeineMensa.Web.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Options;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Stripe;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddLocalization(options =>
+{
+    options.ResourcesPath = "Resources";
+});
+
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix);
+
 builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(
     builder.Configuration.GetConnectionString("DefaultConnection")
@@ -47,9 +59,24 @@ builder.Services.AddScoped<MitarbeiterOrderService>();
 
 builder.Services.AddScoped<GuardianReportService>();
 
+builder.Services.Configure<RequestLocalizationOptions>(option =>
+{
+    var supportedCultures = new[]
+    {
+        new CultureInfo("en-US"),
+        new CultureInfo("de-DE"),
+        new CultureInfo("ar-SA")
+    };
 
+    option.DefaultRequestCulture = new RequestCulture("en-US");
+    option.SupportedUICultures = supportedCultures;
+    option.RequestCultureProviders.Insert(0, new CookieRequestCultureProvider());
+});
 
 var app = builder.Build();
+
+var locOptions = app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value;
+app.UseRequestLocalization(locOptions);
 
 // ===== Apply Migrations and Seed Roles/Admin =====
 using (var scope = app.Services.CreateScope())
@@ -58,7 +85,7 @@ using (var scope = app.Services.CreateScope())
 
     //  Get ApplicationDbContext and apply migrations
     var context = services.GetRequiredService<ApplicationDbContext>();
-    await context.Database.MigrateAsync(); 
+    await context.Database.MigrateAsync();
 
     //  Get IUnitOfWork from DI container
     var unitOfWork = services.GetRequiredService<IUnitOfWork>();
@@ -111,24 +138,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-//app.MapControllerRoute(
-//    name: "Admin",
-//    pattern: "{area=Admin}/{controller=Admin}/{action=Dashboard}/{id?}");
-
-//app.MapControllerRoute(
-//    name: "Mitarbeiter",
-//    pattern: "{area=Mitarbeiter}/{controller=Mitarbeiter}/{action=OpenOrders}/{id?}");
-
-//app.MapControllerRoute(
-//    name: "Eltern",
-//    pattern: "{area=Eltern}/{controller=Eltern}/{action=Index}/{id?}");
-
-//app.MapControllerRoute(
-//    name: "Schueler",
-//    pattern: "{area=Schueler}/{controller=Schueler}/{action=Login}/{id?}");
 
 //app.MapControllerRoute(
 //    name: "Home",
 //    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+

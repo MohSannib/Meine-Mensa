@@ -1,14 +1,17 @@
-﻿@model IEnumerable<MeineMensa.Entities.Models.Order>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.Models.Order>
 @inject MeineMensa.Web.Services.MitarbeiterOrderService OrderService
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_MitarbeiterLayout";
-    ViewData["Title"] = "Orders";
+    ViewData["Title"] = Localizer["Orders"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-3">
-<h2 class="mb-3">Orders</h2>
+    <h2 class="mb-3">@Localizer["Orders"]</h2>
 </div>
+
 <!-- Search Form -->
 <form method="get" asp-action="Index" class="mb-4">
     <div class="row g-2 align-items-center">
@@ -16,18 +19,18 @@
             <input type="text" name="studentName"
                    value="@Context.Request.Query["studentName"]"
                    class="form-control"
-                   placeholder="Search by student name" />
+                   placeholder="@Localizer["Search by student name"]" />
         </div>
         <div class="col-md-4">
             <input type="text" name="barcode"
                    value="@Context.Request.Query["barcode"]"
                    class="form-control"
-                   placeholder="Scan or enter barcode"
+                   placeholder="@Localizer["Scan or enter barcode"]"
                    autofocus />
         </div>
         <div class="col-md-4">
-            <button type="submit" class="btn btn-primary">Search</button>
-            <a asp-action="Index" class="btn btn-secondary">Reset</a>
+            <button type="submit" class="btn btn-primary">@Localizer["Search"]</button>
+            <a asp-action="Index" class="btn btn-secondary">@Localizer["Reset"]</a>
         </div>
     </div>
 </form>
@@ -36,13 +39,13 @@
 <table class="table table-striped align-middle">
     <thead class="table-light">
         <tr>
-            <th>Order ID</th>
-            <th>Student</th>
-            <th>School</th>
-            <th>Barcode</th>
-            <th>Order Date</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th>@Localizer["Order ID"]</th>
+            <th>@Localizer["Student"]</th>
+            <th>@Localizer["School"]</th>
+            <th>@Localizer["Barcode"]</th>
+            <th>@Localizer["Order Date"]</th>
+            <th>@Localizer["Status"]</th>
+            <th>@Localizer["Actions"]</th>
         </tr>
     </thead>
     <tbody>
@@ -62,7 +65,9 @@
                     <td>@order.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
                     <td>@order.Status</td>
                     <td>
-                        <a asp-action="Details" asp-route-orderId="@order.Id" class="btn btn-sm btn-primary">Details</a>
+                        <a asp-action="Details" asp-route-orderId="@order.Id" class="btn btn-sm btn-primary">
+                            @Localizer["Details"]
+                        </a>
                     </td>
                 </tr>
             }
@@ -70,7 +75,7 @@
         else
         {
             <tr>
-                <td colspan="7" class="text-center text-muted">No orders found.</td>
+                <td colspan="7" class="text-center text-muted">@Localizer["No orders found."]</td>
             </tr>
         }
     </tbody>

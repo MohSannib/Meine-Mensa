@@ -1,55 +1,58 @@
 ﻿@page
 @model LoginModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Log in - MeineMensa";
+    ViewData["Title"] = Localizer["Log in - MeineMensa"];
 }
 
 <div class="text-center">
 
     <!-- Banner / Project Logo -->
     <div style="width: 100%; height: 35vh; max-height: 250px; min-height: 180px; overflow: hidden; margin-bottom: 30px;">
-        <img src="~/images/Logo/MeineMensa.png" alt="MeineMensa Banner"
+        <img src="~/images/Logo/MeineMensa.png" alt="@Localizer["MeineMensa Banner"]"
              style="width: 100%; height: 100%; object-fit: cover;" />
     </div>
 
     <!-- Welcome Title -->
-    <h1 class="display-5 mb-3">Welcome to Meine Mensa</h1>
-    <p class="lead mb-4">School canteen management system for all users.</p>
+    <h1 class="display-5 mb-3">@Localizer["Welcome to Meine Mensa"]</h1>
+    <p class="lead mb-4">@Localizer["School canteen management system for all users."]</p>
 
     <!-- Login Card -->
     <div class="d-flex justify-content-center">
         <div class="card shadow-lg rounded-4" style="max-width: 420px; width: 100%;">
             <div class="card-body p-4">
-                <h5 class="text-center mb-4">Log in to your account</h5>
+                <h5 class="text-center mb-4">@Localizer["Log in to your account"]</h5>
 
                 <form id="account" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
 
                     <div class="form-floating mb-3">
-                        <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="name@example.com" />
-                        <label asp-for="Input.Email">Email</label>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="@Localizer["name@example.com"]" />
+                        <label asp-for="Input.Email">@Localizer["Email"]</label>
                         <span asp-validation-for="Input.Email" class="text-danger"></span>
                     </div>
 
                     <div class="form-floating mb-3">
-                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" placeholder="Password" />
-                        <label asp-for="Input.Password">Password</label>
+                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" placeholder="@Localizer["Password"]" />
+                        <label asp-for="Input.Password">@Localizer["Password"]</label>
                         <span asp-validation-for="Input.Password" class="text-danger"></span>
                     </div>
 
                     <div class="form-check mb-3 text-start">
                         <input class="form-check-input" asp-for="Input.RememberMe" />
                         <label class="form-check-label" asp-for="Input.RememberMe">
-                            @Html.DisplayNameFor(m => m.Input.RememberMe)
+                            @Localizer["Remember me"]
                         </label>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100 mb-3">Log in</button>
+                    <button type="submit" class="btn btn-primary w-100 mb-3">@Localizer["Log in"]</button>
 
                     <div class="text-center">
-                        <p><a asp-page="./ForgotPassword">Forgot your password?</a></p>
-                        <p><a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a></p>
-                        <p><a asp-page="./ResendEmailConfirmation">Resend email confirmation</a></p>
+                        <p><a asp-page="./ForgotPassword">@Localizer["Forgot your password?"]</a></p>
+                        <p><a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">@Localizer["Register as a new user"]</a></p>
+                        <p><a asp-page="./ResendEmailConfirmation">@Localizer["Resend email confirmation"]</a></p>
                     </div>
                 </form>
             </div>

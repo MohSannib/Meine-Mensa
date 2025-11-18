@@ -1,14 +1,16 @@
-﻿@model MeineMensa.Entities.ViewModels.ApplicationUserVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.ApplicationUserVM
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Create User";
+    ViewData["Title"] = Localizer["Create User"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-4">
     <h2>@ViewData["Title"]</h2>
     <a asp-action="Index" class="btn btn-secondary">
-        <i class="bi bi-arrow-left me-1"></i> Back to List
+        <i class="bi bi-arrow-left me-1"></i> @Localizer["Back to List"]
     </a>
 </div>
 
@@ -23,31 +25,31 @@
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label asp-for="FirstName" class="form-label"></label>
+                    <label asp-for="FirstName" class="form-label">@Localizer["First Name"]</label>
                     <input asp-for="FirstName" class="form-control" />
                     <span asp-validation-for="FirstName" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label asp-for="LastName" class="form-label"></label>
+                    <label asp-for="LastName" class="form-label">@Localizer["Last Name"]</label>
                     <input asp-for="LastName" class="form-control" />
                     <span asp-validation-for="LastName" class="text-danger small"></span>
                 </div>
             </div>
 
             <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
+                <label asp-for="Email" class="form-label">@Localizer["Email"]</label>
                 <input asp-for="Email" class="form-control" />
                 <span asp-validation-for="Email" class="text-danger small"></span>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label asp-for="Password" class="form-label"></label>
+                    <label asp-for="Password" class="form-label">@Localizer["Password"]</label>
                     <input asp-for="Password" type="password" class="form-control" />
                     <span asp-validation-for="Password" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <label asp-for="ConfirmPassword" class="form-label">@Localizer["Confirm Password"]</label>
                     <input asp-for="ConfirmPassword" type="password" class="form-control" />
                     <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
                 </div>
@@ -55,41 +57,41 @@
 
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    <label asp-for="City" class="form-label"></label>
+                    <label asp-for="City" class="form-label">@Localizer["City"]</label>
                     <input asp-for="City" class="form-control" />
                     <span asp-validation-for="City" class="text-danger small"></span>
                 </div>
                 <div class="col-md-4 mb-3">
-                    <label asp-for="Street" class="form-label"></label>
+                    <label asp-for="Street" class="form-label">@Localizer["Street"]</label>
                     <input asp-for="Street" class="form-control" />
                     <span asp-validation-for="Street" class="text-danger small"></span>
                 </div>
                 <div class="col-md-2 mb-3">
-                    <label asp-for="HouseNumber" class="form-label"></label>
+                    <label asp-for="HouseNumber" class="form-label">@Localizer["House Number"]</label>
                     <input asp-for="HouseNumber" class="form-control" />
                     <span asp-validation-for="HouseNumber" class="text-danger small"></span>
                 </div>
                 <div class="col-md-2 mb-3">
-                    <label asp-for="ZipCode" class="form-label"></label>
+                    <label asp-for="ZipCode" class="form-label">@Localizer["Zip Code"]</label>
                     <input asp-for="ZipCode" class="form-control" />
                     <span asp-validation-for="ZipCode" class="text-danger small"></span>
                 </div>
             </div>
 
             <div class="mb-3">
-                <label asp-for="Role" class="form-label"></label>
+                <label asp-for="Role" class="form-label">@Localizer["Role"]</label>
                 <select asp-for="Role" class="form-select" asp-items="Model.AvailableRoles"></select>
                 <span asp-validation-for="Role" class="text-danger small"></span>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label asp-for="Department" class="form-label"></label>
+                    <label asp-for="Department" class="form-label">@Localizer["Department"]</label>
                     <input asp-for="Department" class="form-control" />
                     <span asp-validation-for="Department" class="text-danger small"></span>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label asp-for="Position" class="form-label"></label>
+                    <label asp-for="Position" class="form-label">@Localizer["Position"]</label>
                     <input asp-for="Position" class="form-control" />
                     <span asp-validation-for="Position" class="text-danger small"></span>
                 </div>
@@ -97,10 +99,10 @@
 
             <div class="d-flex justify-content-end gap-2 mt-4">
                 <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i> Create
+                    <i class="bi bi-save me-1"></i> @Localizer["Create"]
                 </button>
                 <a asp-action="Index" class="btn btn-secondary">
-                    <i class="bi bi-x-circle me-1"></i> Cancel
+                    <i class="bi bi-x-circle me-1"></i> @Localizer["Cancel"]
                 </a>
             </div>
         </form>

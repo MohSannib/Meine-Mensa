@@ -1,0 +1,186 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+            <i class="bi bi-house-door-fill"></i> MeineMensa
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <!-- Admin Area -->
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            @Localizer["Dashboard"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="Users" asp-action="Index">
+                            @Localizer["Users"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="Meal" asp-action="Index">
+                            @Localizer["Meals"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="Drink" asp-action="Index">
+                            @Localizer["Drinks"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="MealIngredient" asp-action="Index">
+                            @Localizer["Meal Ingredients"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="AdminOrder" asp-action="Index">
+                            @Localizer["Orders"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="Inventory" asp-action="Index">
+                            @Localizer["Inventory"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="InventoryPurchase" asp-action="Index">
+                            @Localizer["Purchases"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="InventoryUsage" asp-action="Index">
+                            @Localizer["Usages"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="MenuPlan" asp-action="Index">
+                            @Localizer["Menu Plan"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="Supplier" asp-action="Index">
+                            @Localizer["Suppliers"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="School" asp-action="Index">
+                            @Localizer["Schools"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Admin" asp-controller="AdminReport" asp-action="Index">
+                            @Localizer["Reports"]
+                        </a>
+                    </li>
+                }
+
+                <!-- Eltern Area -->
+                @if (User.IsInRole("Eltern"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Eltern" asp-controller="Dashboard" asp-action="Index">
+                            @Localizer["Dashboard"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Eltern" asp-controller="Student" asp-action="Index">
+                            @Localizer["Children Overview"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Eltern" asp-controller="TopUp" asp-action="Index">
+                            @Localizer["Recharge Credit"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Eltern" asp-controller="Order" asp-action="Index">
+                            @Localizer["Orders"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Eltern" asp-controller="BlockedItem" asp-action="Index">
+                            @Localizer["Blocked Items"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Eltern" asp-controller="BarcodeRecord" asp-action="Index">
+                            @Localizer["Barcode Management"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Eltern" asp-controller="GuardianReport" asp-action="Index">
+                            @Localizer["Reports"]
+                        </a>
+                    </li>
+                }
+
+                <!-- Mitarbeiter Area -->
+                @if (User.IsInRole("Mitarbeiter"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Mitarbeiter" asp-controller="MitarbeiterOrder" asp-action="Index">
+                            @Localizer["Orders"]
+                        </a>
+                    </li>
+                }
+
+                <!-- Schueler Area -->
+                @if (User.IsInRole("Schueler"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Schueler" asp-controller="Schueler" asp-action="ViewOrders">
+                            @Localizer["My Orders"]
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Schueler" asp-controller="MenuPlan" asp-action="Index">
+                            @Localizer["Menu Plan"]
+                        </a>
+                    </li>
+                }
+            </ul>
+
+            <!-- Right side: Profile & Logout -->
+            <ul class="navbar-nav ms-auto">
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index">
+                            @Localizer["Hello"], <strong>@UserManager.GetUserName(User)</strong>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout"
+                              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                            <button type="submit" class="btn btn-link nav-link p-0 border-0">
+                                @Localizer["Logout"]
+                            </button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">@Localizer["Register"]</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">@Localizer["Login"]</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

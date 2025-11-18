@@ -1,21 +1,24 @@
-﻿@model IEnumerable<MeineMensa.Entities.ViewModels.SchoolVM>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.ViewModels.SchoolVM>
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Schools";
+    ViewData["Title"] = Localizer["Schools"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center">
-    <h2>@ViewData["Title"]</h2>
+    <h2>@Localizer["Schools"]</h2>
     <a class="btn btn-primary" asp-action="Create" asp-controller="School" asp-area="Admin">
-        <i class="bi bi-plus-lg me-1"></i> Add New School
+        <i class="bi bi-plus-lg me-1"></i> @Localizer["Add New School"]
     </a>
 </div>
 
 <!-- Search Box Under Header -->
 <div class="header-actions mb-3 d-flex gap-2">
-    <input type="text" class="table-search-input form-control" style="max-width:300px;" placeholder="Search by name or address..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+    <input type="text" class="table-search-input form-control" style="max-width:300px;"
+           placeholder="@Localizer["Search by name or address..."]" />
+    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"]</button>
 </div>
 
 <!-- Schools Table -->
@@ -23,16 +26,16 @@
     <table class="table-custom">
         <thead>
             <tr>
-                <th>Logo</th>
-                <th>Name</th>
-                <th>Address</th>
-                <th style="width:220px;">Actions</th>
+                <th>@Localizer["Logo"]</th>
+                <th>@Localizer["Name"]</th>
+                <th>@Localizer["Address"]</th>
+                <th style="width:220px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
             @if (Model != null && Model.Any())
             {
-                foreach (var school in Model.Take(10))  
+                foreach (var school in Model.Take(10))
                 {
                     <tr>
                         <td>
@@ -45,9 +48,9 @@
                         <td>@school.Address</td>
                         <td>
                             <div class="table-actions d-flex gap-1">
-                                <a asp-action="Details" asp-route-id="@school.Id" class="btn btn-info btn-sm">Details</a>
-                                <a asp-action="Edit" asp-route-id="@school.Id" class="btn btn-warning btn-sm">Edit</a>
-                                <a asp-action="Delete" asp-route-id="@school.Id" class="btn btn-danger btn-sm">Delete</a>
+                                <a asp-action="Details" asp-route-id="@school.Id" class="btn btn-info btn-sm">@Localizer["Details"]</a>
+                                <a asp-action="Edit" asp-route-id="@school.Id" class="btn btn-warning btn-sm">@Localizer["Edit"]</a>
+                                <a asp-action="Delete" asp-route-id="@school.Id" class="btn btn-danger btn-sm">@Localizer["Delete"]</a>
                             </div>
                         </td>
                     </tr>
@@ -56,7 +59,7 @@
             else
             {
                 <tr>
-                    <td colspan="4" class="text-center text-muted">No schools available.</td>
+                    <td colspan="4" class="text-center text-muted">@Localizer["No schools available."]</td>
                 </tr>
             }
         </tbody>

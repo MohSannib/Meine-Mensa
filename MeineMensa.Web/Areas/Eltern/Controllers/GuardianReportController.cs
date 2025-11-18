@@ -2,10 +2,12 @@
 using MeineMensa.Entities.Repositories;
 using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
+using MeineMensa.Web.Areas.Admin.Controllers;
 using MeineMensa.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 
 namespace MeineMensa.Web.Areas.Eltern.Controllers
@@ -16,11 +18,17 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly GuardianReportService _reportService;
+        private readonly IStringLocalizer<GuardianReportController> _localizer;
 
-        public GuardianReportController(IUnitOfWork unitOfWork, GuardianReportService reportService)
+        public GuardianReportController(
+            IUnitOfWork unitOfWork,
+            GuardianReportService reportService,
+            IStringLocalizer<GuardianReportController> localizer)
+            
         {
             _unitOfWork = unitOfWork;
             _reportService = reportService;
+            _localizer = localizer;
         }
 
         // GET: GuardianReport
@@ -267,7 +275,7 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
             _unitOfWork.GuardianReports.Remove(report);
             _unitOfWork.Complete();
 
-            TempData["SuccessMessage"] = "Report deleted successfully.";
+            TempData["success"] = _localizer["GuardianReportDeleted"];
             return RedirectToAction(nameof(Index));
         }
 

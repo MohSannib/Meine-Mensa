@@ -1,33 +1,35 @@
-﻿@model MeineMensa.Entities.ViewModels.SchoolVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.SchoolVM
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Delete School";
+    ViewData["Title"] = Localizer["Delete School"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-4">
     <h2 class="fw-bold text-danger mb-0">
-        <i class="bi bi-trash3-fill me-2"></i> @ViewData["Title"]
+        <i class="bi bi-trash3-fill me-2"></i> @Localizer["Delete School"]
     </h2>
     <a asp-action="Index" asp-controller="School" asp-area="Admin" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left me-1"></i> Back to List
+        <i class="bi bi-arrow-left me-1"></i> @Localizer["Back to List"]
     </a>
 </div>
 
 <div class="card shadow-sm border-danger">
     <div class="card-body">
         <h4 class="text-danger mb-3">
-            <i class="bi bi-exclamation-triangle me-1"></i> Are you sure you want to delete this school?
+            <i class="bi bi-exclamation-triangle me-1"></i> @Localizer["Are you sure you want to delete this school?"]
         </h4>
 
         <dl class="row mb-4">
-            <dt class="col-sm-3 fw-semibold">Name</dt>
+            <dt class="col-sm-3 fw-semibold">@Localizer["Name"]</dt>
             <dd class="col-sm-9">@Model.Name</dd>
 
-            <dt class="col-sm-3 fw-semibold">Address</dt>
+            <dt class="col-sm-3 fw-semibold">@Localizer["Address"]</dt>
             <dd class="col-sm-9">@Model.Address</dd>
 
-            <dt class="col-sm-3 fw-semibold">Logo</dt>
+            <dt class="col-sm-3 fw-semibold">@Localizer["Logo"]</dt>
             <dd class="col-sm-9">
                 <img src="@(!string.IsNullOrEmpty(Model.SchoolLogo) ? Model.SchoolLogo : Url.Content("~/images/schools/placeholder.png"))"
                      style="max-width:200px; max-height:200px;" class="img-thumbnail" />
@@ -38,10 +40,10 @@
             @Html.AntiForgeryToken()
             <input type="hidden" asp-for="Id" />
             <button type="submit" class="btn btn-danger">
-                <i class="bi bi-trash3 me-1"></i> Delete
+                <i class="bi bi-trash3 me-1"></i> @Localizer["Delete"]
             </button>
             <a asp-action="Index" asp-controller="School" asp-area="Admin" class="btn btn-secondary">
-                <i class="bi bi-x-circle me-1"></i> Cancel
+                <i class="bi bi-x-circle me-1"></i> @Localizer["Cancel"]
             </a>
         </form>
     </div>

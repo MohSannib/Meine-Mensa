@@ -1,9 +1,11 @@
 ﻿using MeineMensa.Entities.Models;
 using MeineMensa.Entities.Repositories;
 using MeineMensa.Utilities;
+using MeineMensa.Web.Areas.Admin.Controllers;
 using MeineMensa.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Mitarbeiter.Controllers
 {
@@ -12,10 +14,15 @@ namespace MeineMensa.Web.Areas.Mitarbeiter.Controllers
     public class MitarbeiterOrderController : Controller
     {
         private readonly MitarbeiterOrderService _orderService;
+        private readonly IStringLocalizer<MitarbeiterOrderController> _localizer;
 
-        public MitarbeiterOrderController(MitarbeiterOrderService orderService)
+        public MitarbeiterOrderController(
+            MitarbeiterOrderService orderService,
+            IStringLocalizer<MitarbeiterOrderController> localizer)
+            
         {
             _orderService = orderService;
+            _localizer = localizer;
         }
 
         public IActionResult Index(string? studentName, string? barcode, int page = 1)

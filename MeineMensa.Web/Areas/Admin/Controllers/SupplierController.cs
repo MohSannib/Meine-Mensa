@@ -3,6 +3,7 @@ using MeineMensa.Entities.Repositories;
 using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -11,10 +12,13 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     public class SupplierController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<SupplierController> _localizer;
 
-        public SupplierController(IUnitOfWork unitOfWork)
+        public SupplierController(IUnitOfWork unitOfWork, IStringLocalizer<SupplierController> localizer)
+        
         {
             _unitOfWork = unitOfWork;
+            _localizer = localizer;
         }
 
         public IActionResult Index()
@@ -36,7 +40,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
             {
                 _unitOfWork.Suppliers.Add(supplier); // Add new supplier
                 _unitOfWork.Complete(); // Save changes
-                TempData["success"] = "Supplier added successfully.";
+                TempData["success"] = _localizer["SupplierCreated"];
                 return RedirectToAction(nameof(Index));
             }
             return View(supplier);
@@ -60,7 +64,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
             {
                 _unitOfWork.Update(supplier); // Update supplier details
                 _unitOfWork.Complete();
-                TempData["success"] = "Supplier updated successfully.";
+                TempData["success"] = _localizer["SupplierUpdated"];
                 return RedirectToAction(nameof(Index));
             }
             return View(supplier);
@@ -88,7 +92,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
 
             _unitOfWork.Suppliers.Remove(supplier); // Remove supplier
             _unitOfWork.Complete();
-            TempData["success"] = "Supplier deleted successfully.";
+            TempData["success"] = _localizer["SupplierDeleted"];
             return RedirectToAction(nameof(Index));
         }
     }

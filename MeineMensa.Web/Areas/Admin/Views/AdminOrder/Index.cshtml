@@ -1,30 +1,45 @@
-﻿@model IEnumerable<MeineMensa.Entities.Models.Order>
-@inject MeineMensa.Web.Services.MitarbeiterOrderService OrderService
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.Models.Order>
+@inject MeineMensa.Web.Services.MitarbeiterOrderService MitarbeiterOrderService
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Orders Management";
+    ViewData["Title"] = Localizer["Orders Management"];
+
+    
+    var statuses = new Dictionary<MeineMensa.Entities.Models.OrderStatus, string>
+    {
+        { MeineMensa.Entities.Models.OrderStatus.Offen, Localizer["Open"].Value },
+        { MeineMensa.Entities.Models.OrderStatus.Bezahlt, Localizer["Paid"].Value },
+        { MeineMensa.Entities.Models.OrderStatus.Abgeschlossen, Localizer["Completed"].Value },
+        { MeineMensa.Entities.Models.OrderStatus.Abgebrochen, Localizer["Cancelled"].Value }
+    };
 }
 
+<div class="page-header d-flex justify-content-between align-items-center mb-3">
+    <h2>@Localizer["Orders Management"].Value</h2>
+    
+</div>
 
 <!-- Search Box Under Header -->
 <div class="header-actions" style="margin-bottom: 1rem;">
-    <input type="text" class="table-search-input" placeholder="Search by student name..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+    <input type="text" class="table-search-input" placeholder="@Localizer["Search by student name..."].Value" />
+    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"].Value</button>
 </div>
 
 <div class="table-wrapper table-responsive-custom">
     <table class="table-custom">
         <thead>
             <tr>
-                <th>Order ID</th>
-                <th>Student</th>
-                <th>Guardian</th>
-                <th>Order Date</th>
-                <th>Meals</th>
-                <th>Drinks</th>
-                <th>Status</th>
-                <th style="width:220px;">Actions</th>
+                <th>@Localizer["Order ID"].Value</th>
+                <th>@Localizer["Student"].Value</th>
+                <th>@Localizer["Guardian"].Value</th>
+                <th>@Localizer["Order Date"].Value</th>
+                <th>@Localizer["Meals"].Value</th>
+                <th>@Localizer["Drinks"].Value</th>
+                <th>@Localizer["Status"].Value</th>
+                <th style="width:220px;">@Localizer["Actions"].Value</th>
             </tr>
         </thead>
         <tbody>
@@ -38,39 +53,21 @@
                     <td>
                         @foreach (var meal in order.OrderMeals)
                         {
-                            <div>@meal.Meal.Name (@meal.Price €)</div>
+                            <div>@Localizer[meal.Meal.Name].Value (@meal.Price.ToString("N2", System.Globalization.CultureInfo.CurrentCulture) €)</div>
                         }
                     </td>
                     <td>
                         @foreach (var drink in order.OrderDrinks)
                         {
-                            <div>@drink.Drink.Name (@drink.Price €)</div>
+                            <div>@Localizer[drink.Drink.Name].Value (@drink.Price.ToString("N2", System.Globalization.CultureInfo.CurrentCulture) €)</div>
                         }
                     </td>
-                    <td>@order.Status</td>
+                    <td>
+                        @statuses[order.Status]
+                    </td>
                     <td>
                         <div class="table-actions">
-                            <form asp-action="UpdateStatus" method="post" style="display:inline-block">
-                                <input type="hidden" name="orderId" value="@order.Id" />
-                                <select name="newStatus" class="form-select form-select-sm" onchange="this.form.submit()">
-                                    @{
-                                        var statuses = new Dictionary<MeineMensa.Entities.Models.OrderStatus, string>
-                                                                {
-                                                                { MeineMensa.Entities.Models.OrderStatus.Offen, "Open" },
-                                                                { MeineMensa.Entities.Models.OrderStatus.Bezahlt, "Paid" },
-                                                                { MeineMensa.Entities.Models.OrderStatus.Abgeschlossen, "Completed" },
-                                                                { MeineMensa.Entities.Models.OrderStatus.Abgebrochen, "Cancelled" }
-                                                                };
-                                    }
-                                    @foreach (var status in statuses)
-                                    {
-                                        <option value="@status.Key" selected="@(order.Status == status.Key ? "selected" : null)">
-                                            @status.Value
-                                        </option>
-                                    }
-                                </select>
-                            </form>
-                            <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-info btn-sm">Details</a>
+                            <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-info btn-sm">@Localizer["Details"].Value</a>
                         </div>
                     </td>
                 </tr>

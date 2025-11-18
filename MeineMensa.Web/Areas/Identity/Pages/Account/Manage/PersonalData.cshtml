@@ -1,7 +1,10 @@
 ﻿@page
 @model PersonalDataModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Personal Data";
+    ViewData["Title"] = Localizer["Personal Data"];
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
@@ -11,18 +14,18 @@
     <div class="col-md-6">
         <div class="card shadow-sm mb-4">
             <div class="card-body">
-                <p>Your account contains personal data that you have provided to us. You can download or delete this data from this page.</p>
+                <p>@Localizer["Your account contains personal data that you have provided to us. You can download or delete this data from this page."]</p>
                 <div class="alert alert-warning mt-3" role="alert">
-                    <strong>Warning:</strong> Deleting this data will permanently remove your account, and this cannot be recovered.
+                    <strong>@Localizer["Warning:"]</strong> @Localizer["Deleting this data will permanently remove your account, and this cannot be recovered."]
                 </div>
                 <div class="d-flex gap-2 mt-3">
                     <form id="download-data" asp-page="DownloadPersonalData" method="post">
                         <button class="btn btn-primary" type="submit">
-                            <i class="bi bi-download"></i> Download Data
+                            <i class="bi bi-download"></i> @Localizer["Download Data"]
                         </button>
                     </form>
                     <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger">
-                        <i class="bi bi-trash"></i> Delete Account
+                        <i class="bi bi-trash"></i> @Localizer["Delete Account"]
                     </a>
                 </div>
             </div>

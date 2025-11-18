@@ -5,6 +5,7 @@ using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -14,11 +15,14 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IWebHostEnvironment _webHostEnvironment;
+        private readonly IStringLocalizer<MealController> _localizer;
 
-        public MealController(IUnitOfWork unitOfWork, IWebHostEnvironment webHostEnvironment)
+        public MealController(IUnitOfWork unitOfWork, IWebHostEnvironment webHostEnvironment, IStringLocalizer<MealController> localizer)
+    
         {
             _unitOfWork = unitOfWork;
             _webHostEnvironment = webHostEnvironment;
+            _localizer = localizer;
         }
 
         // GET: Meals List
@@ -90,7 +94,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                 _unitOfWork.Meals.Add(meal);
                 _unitOfWork.Complete();
 
-                TempData["success"] = "Meal created successfully!";
+                TempData["success"] = _localizer["MealCreated"];
                 return RedirectToAction("Index", "Meal", new { area = "Admin" });
             }
 
@@ -159,7 +163,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                 _unitOfWork.Update(meal);
                 _unitOfWork.Complete();
 
-                TempData["success"] = "Meal updated successfully!";
+                TempData["success"] = _localizer["MealUpdated"];
                 return RedirectToAction("Index", "Meal", new { area = "Admin" });
             }
 
@@ -230,7 +234,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
             _unitOfWork.Meals.Remove(meal);
             _unitOfWork.Complete();
 
-            TempData["success"] = "Meal deleted successfully!";
+            TempData["success"] = _localizer["MealDeleted"];
             return RedirectToAction("Index", "Meal", new { area = "Admin" });
         }
 

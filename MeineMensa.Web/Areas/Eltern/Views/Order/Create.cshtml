@@ -1,7 +1,9 @@
-﻿@model MeineMensa.Entities.Models.Student
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.Models.Student
+@inject IViewLocalizer Localizer
 
 @{
-    ViewBag.Title = "Create Order";
+    ViewBag.Title = Localizer["Create Order"];
 }
 
 @section Styles {
@@ -13,11 +15,11 @@
       data-drinksurl="@Url.Action("GetDrinksForStudent", "Order", new { area = "Eltern" })">
 
     <div class="container mt-4">
-        <h2 class="mb-4">Create Order for @Model.FirstName @Model.LastName</h2>
+        <h2 class="mb-4">@Localizer["Create Order for {0} {1}", @Model.FirstName, @Model.LastName]</h2>
 
         <div class="card mb-4 shadow-sm">
             <div class="card-body">
-                <h5 class="card-title">Current Balance</h5>
+                <h5 class="card-title">@Localizer["Current Balance"]</h5>
                 <p class="card-text display-6"><span id="currentBalance">@ViewBag.CurrentBalance €</span></p>
             </div>
         </div>
@@ -29,37 +31,37 @@
                 <div class="card-body">
 
                     <div class="mb-3">
-                        <label for="orderDate" class="form-label">Select Date</label>
+                        <label for="orderDate" class="form-label">@Localizer["Select Date"]</label>
                         <input type="date" id="orderDate" name="orderDate" class="form-control"
                                value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Meal</label>
+                        <label class="form-label">@Localizer["Meal"]</label>
                         <select name="mealId" id="mealSelect" class="form-select" required>
-                            <option value="">-- Select a Meal --</option>
+                            <option value="">@Localizer["-- Select a Meal --"]</option>
                         </select>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Drink</label>
+                        <label class="form-label">@Localizer["Drink"]</label>
                         <select name="drinkId" id="drinkSelect" class="form-select" required>
-                            <option value="">-- Select a Drink --</option>
+                            <option value="">@Localizer["-- Select a Drink --"]</option>
                         </select>
                     </div>
 
                     <div class="mb-3">
-                        <p><strong>Total Price: </strong> <span id="totalPrice">0 €</span></p>
+                        <p><strong>@Localizer["Total Price"]: </strong> <span id="totalPrice">0 €</span></p>
                     </div>
 
                     <div class="form-check form-switch mb-3">
                         <input class="form-check-input" type="checkbox" name="allowDebt" id="allowDebt">
-                        <label class="form-check-label" for="allowDebt">Allow Debt if balance insufficient</label>
+                        <label class="form-check-label" for="allowDebt">@Localizer["Allow Debt if balance insufficient"]</label>
                     </div>
 
                     <div class="d-flex justify-content-start gap-2 actions">
-                        <button type="submit" class="btn btn-success">Place Order</button>
-                        <a asp-area="Eltern" asp-controller="Order" asp-action="Index" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success">@Localizer["Place Order"]</button>
+                        <a asp-area="Eltern" asp-controller="Order" asp-action="Index" class="btn btn-secondary">@Localizer["Cancel"]</a>
                     </div>
                 </div>
             </div>

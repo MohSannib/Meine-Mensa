@@ -1,6 +1,8 @@
-﻿@model MeineMensa.Entities.ViewModels.GuardianReportVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.GuardianReportVM
+@inject IViewLocalizer Localizer
 
-<h2>Generate Guardian Report</h2>
+<h2>@Localizer["Generate Guardian Report"]</h2>
 
 <form asp-action="Create" method="post">
     @Html.AntiForgeryToken()
@@ -20,23 +22,23 @@
 
     <!-- Student selection -->
     <div class="mb-3">
-        <label asp-for="StudentId" class="form-label">Student</label>
+        <label asp-for="StudentId" class="form-label">@Localizer["Student"]</label>
         <select asp-for="StudentId" asp-items="Model.StudentsSelectList" class="form-select">
-            <option value="">-- Select Student --</option>
+            <option value="">@Localizer["-- Select Student --"]</option>
         </select>
         <span asp-validation-for="StudentId" class="text-danger"></span>
     </div>
 
     <!-- Period selection -->
     <div class="mb-3">
-        <label asp-for="PeriodType" class="form-label">Period</label>
+        <label asp-for="PeriodType" class="form-label">@Localizer["Period"]</label>
         <select asp-for="PeriodType" asp-items="Model.PeriodTypesSelectList" class="form-select">
-            <option value="">-- Select Period --</option>
+            <option value="">@Localizer["-- Select Period --"]</option>
         </select>
         <span asp-validation-for="PeriodType" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Generate Report</button>
+    <button type="submit" class="btn btn-primary">@Localizer["Generate Report"]</button>
 </form>
 
 @section Scripts {

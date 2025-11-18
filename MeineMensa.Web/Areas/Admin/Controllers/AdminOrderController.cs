@@ -3,6 +3,7 @@ using MeineMensa.Entities.Repositories;
 using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -11,10 +12,14 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     public class AdminOrderController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<AdminOrderController> _localizer;
 
-        public AdminOrderController(IUnitOfWork unitOfWork)
+        public AdminOrderController(IUnitOfWork unitOfWork, IStringLocalizer<AdminOrderController> localizer)
+            
+
         {
             _unitOfWork = unitOfWork;
+            _localizer = localizer;
         }
 
         // --- GET: All Orders ---
@@ -61,7 +66,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
             order.Status = newStatus;
             _unitOfWork.Complete();
 
-            TempData["SuccessMessage"] = "Order status updated successfully.";
+            TempData["SuccessMessage"] = _localizer["OrderStatusUpdated"];
             return RedirectToAction("Index");
         }
 
@@ -76,7 +81,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
 
             if (order.Status == OrderStatus.Abgebrochen)
             {
-                TempData["ErrorMessage"] = "Order is already cancelled.";
+                TempData["ErrorMessage"] = _localizer["OrderAlreadyCancelled"];
                 return RedirectToAction("Details", new { id = orderId });
             }
 
@@ -125,7 +130,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
             // Commit all changes
             _unitOfWork.Complete();
 
-            TempData["SuccessMessage"] = "Order cancelled, funds refunded, and quantities restored.";
+            TempData["SuccessMessage"] = _localizer["OrderCancelledRefunded"];
             return RedirectToAction("Details", new { id = orderId });
         }
 

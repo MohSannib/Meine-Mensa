@@ -1,13 +1,16 @@
 ﻿@page
 @model LoginWith2faModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Two-Factor Authentication";
+    ViewData["Title"] = Localizer["Two-Factor Authentication"];
 }
 
 <div class="text-center" style="margin-top: 5vh;">
     <h1 class="display-5 mb-3">@ViewData["Title"]</h1>
     <p class="lead text-muted mb-4">
-        Your login is protected with an authenticator app. Enter your authenticator code below.
+        @Localizer["Your login is protected with an authenticator app. Enter your authenticator code below."]
     </p>
 
     <div class="row justify-content-center">
@@ -19,8 +22,8 @@
 
                 <!-- Authenticator Code -->
                 <div class="form-floating mb-3">
-                    <input asp-for="Input.TwoFactorCode" class="form-control" autocomplete="off" placeholder="Enter code" />
-                    <label asp-for="Input.TwoFactorCode">Authenticator Code</label>
+                    <input asp-for="Input.TwoFactorCode" class="form-control" autocomplete="off" placeholder="@Localizer["Enter code"]" />
+                    <label asp-for="Input.TwoFactorCode">@Localizer["Authenticator Code"]</label>
                     <span asp-validation-for="Input.TwoFactorCode" class="text-danger"></span>
                 </div>
 
@@ -28,17 +31,17 @@
                 <div class="form-check mb-3">
                     <input asp-for="Input.RememberMachine" class="form-check-input" id="rememberMachine" />
                     <label class="form-check-label" for="rememberMachine">
-                        @Html.DisplayNameFor(m => m.Input.RememberMachine)
+                        @Localizer["Remember this machine"]
                     </label>
                 </div>
 
-                <button type="submit" class="w-100 btn btn-lg btn-primary mb-3">Log in</button>
+                <button type="submit" class="w-100 btn btn-lg btn-primary mb-3">@Localizer["Log in"]</button>
             </form>
 
             <p class="text-center text-muted">
-                Don't have access to your authenticator device?
+                @Localizer["Don't have access to your authenticator device?"]
                 <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">
-                    Log in with a recovery code
+                    @Localizer["Log in with a recovery code"]
                 </a>.
             </p>
         </div>

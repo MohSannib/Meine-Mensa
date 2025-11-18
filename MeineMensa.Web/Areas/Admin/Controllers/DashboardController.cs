@@ -2,6 +2,7 @@
 using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -10,10 +11,14 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     public class DashboardController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<DashboardController> _localizer;
 
-        public DashboardController(IUnitOfWork unitOfWork)
+        public DashboardController(IUnitOfWork unitOfWork, IStringLocalizer<DashboardController> localizer)
+            
         {
             _unitOfWork = unitOfWork;
+            _localizer = localizer;
+
         }
 
         public IActionResult Index()

@@ -1,28 +1,30 @@
-﻿@model IEnumerable<MeineMensa.Entities.ViewModels.StudentVM>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.ViewModels.StudentVM>
+@inject IViewLocalizer Localizer
 
 @{
-    ViewData["Title"] = "Students";
+    ViewData["Title"] = Localizer["Students"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-3">
-<h2>@ViewData["Title"]</h2>
+    <h2>@ViewData["Title"]</h2>
 
-    <a asp-action="Create" class="btn btn-primary">Add New Student</a>
+    <a asp-action="Create" class="btn btn-primary">@Localizer["Add New Student"]</a>
 </div>
 
 <div class="table-wrapper table-responsive-custom">
     <table class="table-custom">
         <thead>
             <tr>
-                <th>First Name</th>
-                <th>Last Name</th>
-                <th>Age</th>
-                <th>Grade</th>
-                <th>School</th>
-                <th>Address</th>
-                <th>Logo</th>
-                <th>Email</th>
-                <th style="width:220px;">Actions</th>
+                <th>@Localizer["First Name"]</th>
+                <th>@Localizer["Last Name"]</th>
+                <th>@Localizer["Age"]</th>
+                <th>@Localizer["Grade"]</th>
+                <th>@Localizer["School"]</th>
+                <th>@Localizer["Address"]</th>
+                <th>@Localizer["Logo"]</th>
+                <th>@Localizer["Email"]</th>
+                <th style="width:220px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -47,15 +49,15 @@
                         }
                         else
                         {
-                            <span class="img-placeholder">No Image</span>
+                            <span class="img-placeholder">@Localizer["No Image"]</span>
                         }
                     </td>
                     <td>@student.UserEmail</td>
                     <td>
                         <div class="table-actions">
-                            <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-info btn-sm">Details</a>
-                            <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-warning btn-sm">Edit</a>
-                            <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-danger btn-sm">Delete</a>
+                            <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-info btn-sm">@Localizer["Details"]</a>
+                            <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-warning btn-sm">@Localizer["Edit"]</a>
+                            <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-danger btn-sm">@Localizer["Delete"]</a>
                         </div>
                     </td>
                 </tr>
@@ -63,5 +65,3 @@
         </tbody>
     </table>
 </div>
-
-

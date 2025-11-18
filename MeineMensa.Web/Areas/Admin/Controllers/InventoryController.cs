@@ -5,6 +5,7 @@ using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -13,10 +14,13 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     public class InventoryController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<InventoryController> _localizer;
 
-        public InventoryController(IUnitOfWork unitOfWork)
+        public InventoryController(IUnitOfWork unitOfWork, IStringLocalizer<InventoryController> localizer)
+    
         {
             _unitOfWork = unitOfWork;
+            _localizer = localizer;
         }
 
         // GET: Inventory/Index

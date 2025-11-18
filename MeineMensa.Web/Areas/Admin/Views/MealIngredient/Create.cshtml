@@ -1,14 +1,16 @@
-﻿@model MeineMensa.Entities.ViewModels.MealIngredientVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.MealIngredientVM
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Add Meal Ingredient";
+    ViewData["Title"] = Localizer["Add Meal Ingredient"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-3">
-    <h2>@ViewData["Title"]</h2>
+    <h2>@Localizer["Add Meal Ingredient"]</h2>
     <a asp-action="Index" class="btn btn-secondary">
-        <i class="bi bi-arrow-left me-1"></i> Back to List
+        <i class="bi bi-arrow-left me-1"></i> @Localizer["Back to List"]
     </a>
 </div>
 
@@ -16,33 +18,33 @@
     <div class="card-body">
         <form asp-action="Create" method="post" class="form-custom">
             <div class="mb-3">
-                <label asp-for="MealId" class="form-label fw-semibold">Meal</label>
+                <label asp-for="MealId" class="form-label fw-semibold">@Localizer["Meal"]</label>
                 <select asp-for="MealId" class="form-select" asp-items="@(new SelectList(ViewBag.Meals, "Id", "Name"))">
-                    <option value="">-- Select Meal --</option>
+                    <option value="">@Localizer["-- Select Meal --"]</option>
                 </select>
                 <span asp-validation-for="MealId" class="text-danger small"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="InventoryId" class="form-label fw-semibold">Ingredient (Inventory)</label>
+                <label asp-for="InventoryId" class="form-label fw-semibold">@Localizer["Ingredient (Inventory)"]</label>
                 <select asp-for="InventoryId" class="form-select" asp-items="@(new SelectList(ViewBag.Inventories, "Id", "Name"))">
-                    <option value="">-- Select Inventory Item --</option>
+                    <option value="">@Localizer["-- Select Inventory Item --"]</option>
                 </select>
                 <span asp-validation-for="InventoryId" class="text-danger small"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="QuantityRequired" class="form-label fw-semibold">Quantity Required</label>
-                <input asp-for="QuantityRequired" class="form-control" placeholder="Enter quantity required" />
+                <label asp-for="QuantityRequired" class="form-label fw-semibold">@Localizer["Quantity Required"]</label>
+                <input asp-for="QuantityRequired" class="form-control" placeholder="@Localizer["Enter quantity required"]" />
                 <span asp-validation-for="QuantityRequired" class="text-danger small"></span>
             </div>
 
             <div class="d-flex justify-content-end gap-2 mt-4">
                 <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i> Save
+                    <i class="bi bi-save me-1"></i> @Localizer["Save"]
                 </button>
                 <a class="btn btn-secondary" asp-action="Index">
-                    <i class="bi bi-x-circle me-1"></i> Cancel
+                    <i class="bi bi-x-circle me-1"></i> @Localizer["Cancel"]
                 </a>
             </div>
         </form>

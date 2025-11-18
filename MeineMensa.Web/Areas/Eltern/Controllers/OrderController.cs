@@ -2,11 +2,13 @@
 using MeineMensa.Entities.Repositories;
 using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
+using MeineMensa.Web.Areas.Admin.Controllers;
 using MeineMensa.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 
 namespace MeineMensa.Web.Areas.Eltern.Controllers
@@ -17,11 +19,17 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly OrderService _orderService;
+        private readonly IStringLocalizer<OrderController> _localizer;
 
-        public OrderController(IUnitOfWork unitOfWork, OrderService orderService)
+        public OrderController(
+            IUnitOfWork unitOfWork,
+            OrderService orderService,
+            IStringLocalizer<OrderController> localizer)
+            
         {
             _unitOfWork = unitOfWork;
             _orderService = orderService;
+            _localizer = localizer;
         }
 
         // --- Orders overview ---
@@ -54,7 +62,7 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
             // --- Prevent past date selection ---
             if (orderDate.Date < DateTime.Today)
             {
-                TempData["ErrorMessage"] = "Order failed: You cannot select a past date.";
+                TempData["error"] = _localizer["OrderPastDateError"];
                 return RedirectToAction("Create", new { studentId });
             }
 
@@ -62,7 +70,7 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
             var student = _unitOfWork.Students.GetFirstOrDefault(s => s.Id == studentId, "TopUps");
             if (student == null)
             {
-                TempData["ErrorMessage"] = "Student not found.";
+                TempData["error"] = _localizer["StudentNotFound"];
                 return RedirectToAction("Index");
             }
 
@@ -72,19 +80,19 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
 
             if (meal == null || drink == null)
             {
-                TempData["ErrorMessage"] = "Invalid meal or drink selection.";
+                TempData["error"] = _localizer["InvalidMealOrDrink"];
                 return RedirectToAction("Create", new { studentId });
             }
 
             // --- Check available quantities ---
             if (meal.AvailableQuantity < 1)
             {
-                TempData["ErrorMessage"] = $"Meal '{meal.Name}' is out of stock.";
+                TempData["error"] = string.Format(_localizer["MealOutOfStock"], meal.Name);
                 return RedirectToAction("Create", new { studentId });
             }
             if (drink.AvailableQuantity < 1)
             {
-                TempData["ErrorMessage"] = $"Drink '{drink.Name}' is out of stock.";
+                TempData["error"] = string.Format(_localizer["DrinkOutOfStock"], drink.Name);
                 return RedirectToAction("Create", new { studentId });
             }
 
@@ -163,7 +171,7 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
 
             _unitOfWork.Complete();
 
-            TempData["SuccessMessage"] = "Order successfully placed!";
+            TempData["success"] = _localizer["OrderSuccess"];
             return RedirectToAction("Index");
         }
 
@@ -194,11 +202,9 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
         }
 
         public IActionResult TestMenuPlans()
-        {
-            // جلب جميع الخطط (MenuPlans) مع الوجبات المرتبطة بها
+        {           
             var plans = _unitOfWork.MenuPlans.GetAll(null, "Meal").ToList();
-
-            // تحويلها إلى نص بسيط لعرضه في الصفحة
+           
             var output = string.Join("<br/>", plans.Select(p =>
                 $"ID: {p.Id} | Date: {p.Date:yyyy-MM-dd} | Meal: {p.Meal?.Name ?? "No Meal"} | Price: {p.Meal?.Price ?? 0} €"
             ));

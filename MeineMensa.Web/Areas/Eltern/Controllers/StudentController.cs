@@ -3,10 +3,12 @@ using MeineMensa.Entities.Models;
 using MeineMensa.Entities.Repositories;
 using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
+using MeineMensa.Web.Areas.Admin.Controllers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using System.Linq;
 using System.Security.Claims;
 
@@ -19,12 +21,18 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
         private readonly IUnitOfWork _unitOfWork;
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly IStringLocalizer<StudentController> _localizer;
 
-        public StudentController(IUnitOfWork unitOfWork, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
+        public StudentController(
+        IUnitOfWork unitOfWork,
+        UserManager<ApplicationUser> userManager,
+        RoleManager<IdentityRole> roleManager,
+        IStringLocalizer<StudentController> localizer) 
         {
             _unitOfWork = unitOfWork;
             _userManager = userManager;
             _roleManager = roleManager;
+            _localizer = localizer;
         }
 
         // GET: Index
@@ -325,7 +333,7 @@ namespace MeineMensa.Web.Areas.Eltern.Controllers
                 }
             }
 
-            TempData["Success"] = "Student and associated account deleted successfully.";
+            TempData["SuccessMessage"] = _localizer["StudentAndAccountDeleted"];
             return RedirectToAction("Index");
         }
 

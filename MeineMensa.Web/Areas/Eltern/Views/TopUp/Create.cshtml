@@ -1,10 +1,13 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
     Layout = "_ElternLayout";
-    ViewBag.Title = "TopUp Balance";
+    ViewBag.Title = Localizer["TopUp Balance"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-3">
-    <h2>TopUp for Student ID: @ViewBag.StudentId</h2>
+    <h2>@Localizer["TopUp for Student ID:"] @ViewBag.StudentId</h2>
 </div>
 
 <div class="card shadow-sm mt-3">
@@ -13,16 +16,16 @@
             <input type="hidden" name="studentId" value="@ViewBag.StudentId" />
 
             <div class="mb-3">
-                <label class="form-label fw-semibold">Amount</label>
-                <input type="number" name="amount" class="form-control" step="0.01" required placeholder="Enter amount" />
+                <label class="form-label fw-semibold">@Localizer["Amount"]</label>
+                <input type="number" name="amount" class="form-control" step="0.01" required placeholder="@Localizer["Enter amount"]" />
             </div>
 
             <div class="d-flex justify-content-end gap-2 mt-4">
                 <button type="submit" class="btn btn-success">
-                    <i class="bi bi-credit-card me-1"></i> Pay via Stripe (Test Mode)
+                    <i class="bi bi-credit-card me-1"></i> @Localizer["Pay via Stripe (Test Mode)"]
                 </button>
                 <a asp-action="Index" class="btn btn-secondary">
-                    <i class="bi bi-x-circle me-1"></i> Cancel
+                    <i class="bi bi-x-circle me-1"></i> @Localizer["Cancel"]
                 </a>
             </div>
         </form>

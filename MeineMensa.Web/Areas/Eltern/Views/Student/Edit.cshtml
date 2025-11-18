@@ -1,8 +1,10 @@
-﻿@model MeineMensa.Entities.ViewModels.StudentVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.StudentVM
+@inject IViewLocalizer Localizer
 
 @{
-    Layout = "_AdminLayout";
-    ViewData["Title"] = "Edit Student";
+    Layout = "_ElternLayout";
+    ViewData["Title"] = Localizer["Edit Student"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center mb-3">
@@ -27,69 +29,69 @@
 
             <!-- Readonly Fields -->
             <div class="mb-3">
-                <label asp-for="FirstName" class="form-label fw-semibold"></label>
+                <label asp-for="FirstName" class="form-label fw-semibold">@Localizer["First Name"]</label>
                 <input asp-for="FirstName" class="form-control" readonly />
             </div>
 
             <div class="mb-3">
-                <label asp-for="LastName" class="form-label fw-semibold"></label>
+                <label asp-for="LastName" class="form-label fw-semibold">@Localizer["Last Name"]</label>
                 <input asp-for="LastName" class="form-control" readonly />
             </div>
 
             <div class="mb-3">
-                <label asp-for="UserEmail" class="form-label fw-semibold"></label>
+                <label asp-for="UserEmail" class="form-label fw-semibold">@Localizer["Email"]</label>
                 <input asp-for="UserEmail" class="form-control" readonly />
             </div>
 
             <div class="mb-3">
-                <label asp-for="City" class="form-label fw-semibold"></label>
+                <label asp-for="City" class="form-label fw-semibold">@Localizer["City"]</label>
                 <input asp-for="City" class="form-control" readonly />
             </div>
             <div class="mb-3">
-                <label asp-for="Street" class="form-label fw-semibold"></label>
+                <label asp-for="Street" class="form-label fw-semibold">@Localizer["Street"]</label>
                 <input asp-for="Street" class="form-control" readonly />
             </div>
             <div class="mb-3">
-                <label asp-for="HouseNumber" class="form-label fw-semibold"></label>
+                <label asp-for="HouseNumber" class="form-label fw-semibold">@Localizer["House Number"]</label>
                 <input asp-for="HouseNumber" class="form-control" readonly />
             </div>
             <div class="mb-3">
-                <label asp-for="ZipCode" class="form-label fw-semibold"></label>
+                <label asp-for="ZipCode" class="form-label fw-semibold">@Localizer["Zip Code"]</label>
                 <input asp-for="ZipCode" class="form-control" readonly />
             </div>
 
             <div class="mb-3">
-                <label asp-for="Role" class="form-label fw-semibold"></label>
+                <label asp-for="Role" class="form-label fw-semibold">@Localizer["Role"]</label>
                 <input asp-for="Role" class="form-control" readonly />
             </div>
 
             <!-- Editable Fields -->
             <div class="mb-3">
-                <label asp-for="DateOfBirth" class="form-label fw-semibold"></label>
+                <label asp-for="DateOfBirth" class="form-label fw-semibold">@Localizer["Date of Birth"]</label>
                 <input asp-for="DateOfBirth" type="date" class="form-control" />
                 <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="Grade" class="form-label fw-semibold"></label>
+                <label asp-for="Grade" class="form-label fw-semibold">@Localizer["Grade"]</label>
                 <input asp-for="Grade" class="form-control" />
                 <span asp-validation-for="Grade" class="text-danger small"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="SchoolId" class="form-label fw-semibold">School</label>
+                <label asp-for="SchoolId" class="form-label fw-semibold">@Localizer["School"]</label>
                 <select asp-for="SchoolId" class="form-select" asp-items="Model.Schools">
-                    <option value="">-- Select School --</option>
+                    <option value="">@Localizer["-- Select School --"]</option>
                 </select>
                 <span asp-validation-for="SchoolId" class="text-danger small"></span>
             </div>
 
             <div class="d-flex justify-content-end gap-2 mt-4">
                 <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-save me-1"></i> Save
+                    <i class="bi bi-save me-1"></i> @Localizer["Save"]
                 </button>
                 <a asp-action="Index" class="btn btn-secondary">
-                    <i class="bi bi-x-circle me-1"></i> Cancel
+                    <i class="bi bi-x-circle me-1"></i> @Localizer["Cancel"]
                 </a>
             </div>
 

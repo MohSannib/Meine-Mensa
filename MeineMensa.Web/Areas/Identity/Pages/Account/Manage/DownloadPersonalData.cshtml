@@ -1,26 +1,29 @@
 ﻿@page
 @model DownloadPersonalDataModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Download Your Data";
+    ViewData["Title"] = Localizer["Download Your Data"];
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
 <div class="container mt-5">
     <div class="text-center mb-4">
         <h2 class="fw-bold text-primary">@ViewData["Title"]</h2>
-        <p class="text-muted">You can download a copy of all your personal data stored in your account.</p>
+        <p class="text-muted">@Localizer["You can download a copy of all your personal data stored in your account."]</p>
     </div>
 
     <div class="alert alert-info shadow-sm rounded-4 mt-4" role="alert">
         <h5 class="fw-bold">
             <i class="bi bi-info-circle-fill me-2"></i>
-            About Your Data
+            @Localizer["About Your Data"]
         </h5>
         <p class="mb-2">
-            When you download your data, you will receive a JSON file containing your account information and related data.
+            @Localizer["When you download your data, you will receive a JSON file containing your account information and related data."]
         </p>
         <p class="mb-0">
-            Keep this file secure — it may contain sensitive information.
+            @Localizer["Keep this file secure — it may contain sensitive information."]
         </p>
     </div>
 
@@ -30,10 +33,10 @@
                 <div class="card-body text-center p-4">
                     <form method="post">
                         <p class="text-muted mb-4">
-                            Click the button below to start downloading your personal data.
+                            @Localizer["Click the button below to start downloading your personal data."]
                         </p>
                         <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
-                            <i class="bi bi-download me-2"></i> Download My Data
+                            <i class="bi bi-download me-2"></i> @Localizer["Download My Data"]
                         </button>
                     </form>
                 </div>

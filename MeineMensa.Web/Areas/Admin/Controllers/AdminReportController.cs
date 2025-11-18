@@ -4,6 +4,7 @@ using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -12,10 +13,13 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     public class AdminReportController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<AdminReportController> _localizer;
 
-        public AdminReportController(IUnitOfWork unitOfWork)
+        public AdminReportController(IUnitOfWork unitOfWork, IStringLocalizer<AdminReportController> localizer)
+           
         {
             _unitOfWork = unitOfWork;
+            _localizer = localizer;
         }
 
         // --- Index: list all reports ---
@@ -191,9 +195,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                     (o.OrderDrinks?.Sum(d => d.Price * d.Quantity) ?? 0)
                 ),
                 TotalStudents = orders.Select(o => o.StudentId).Distinct().Count(),
-                LowStockItems = _unitOfWork.Inventories.GetAll()
-                                    .Count(i => i.InventoryPurchases.Sum(p => p.QuantityAdded * i.UnitToGramFactor)
-                                              - i.InventoryUsages.Sum(u => u.QuantityUsed) < 50),
+                LowStockItems = report.LowStockItems,
                 Notes = report.Notes,
                 OrderMeals = orders.SelectMany(o => o.OrderMeals ?? new List<OrderMeal>())
                                    .Where(m => m.Meal != null)

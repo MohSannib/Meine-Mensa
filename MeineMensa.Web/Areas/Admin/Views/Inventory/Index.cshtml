@@ -1,21 +1,23 @@
-﻿@model IEnumerable<MeineMensa.Entities.ViewModels.InventoryVM>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.ViewModels.InventoryVM>
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Inventory List";
+    ViewData["Title"] = Localizer["Inventory List"];
 }
 
 <div class="page-header">
-    <h2>@ViewData["Title"]</h2>
+    <h2>@Localizer["Inventory List"]</h2>
     <div class="header-buttons">
         <a asp-action="Create" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i> Add New Inventory
+            <i class="bi bi-plus-lg me-1"></i> @Localizer["Add New Inventory"]
         </a>
 
         <form asp-action="UpdateCurrentQuantities" method="post" class="d-inline">
             @Html.AntiForgeryToken()
             <button type="submit" class="btn btn-success">
-                <i class="bi bi-arrow-repeat me-1"></i> Update Quantities
+                <i class="bi bi-arrow-repeat me-1"></i> @Localizer["Update Quantities"]
             </button>
         </form>
     </div>
@@ -23,8 +25,8 @@
 
 <!-- Search Box -->
 <div class="header-actions" style="margin-bottom: 1rem;">
-    <input type="text" class="table-search-input" placeholder="Search by name or supplier..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+    <input type="text" class="table-search-input" placeholder="@Localizer["Search by name or supplier..."]" />
+    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"]</button>
 </div>
 
 <!-- Inventory Table -->
@@ -32,14 +34,14 @@
     <table class="table-custom">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Unit</th>
-                <th>Unit Factor (g/unit)</th>
-                <th>Price per Unit</th>
-                <th>Supplier</th>
-                <th>Current Quantity (g)</th>
-                <th>Remaining Units</th>
-                <th style="width:200px;">Actions</th>
+                <th>@Localizer["Name"]</th>
+                <th>@Localizer["Unit"]</th>
+                <th>@Localizer["Unit Factor (g/unit)"]</th>
+                <th>@Localizer["Price per Unit"]</th>
+                <th>@Localizer["Supplier"]</th>
+                <th>@Localizer["Current Quantity (g)"]</th>
+                <th>@Localizer["Remaining Units"]</th>
+                <th style="width:200px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -51,7 +53,7 @@
                         <td>@item.Name</td>
                         <td>@item.Unit</td>
                         <td>@item.UnitToGramFactor</td>
-                        <td>@item.PricePerUnit.ToString("C")</td>
+                        <td>@item.PricePerUnit.ToString("N2") €</td>
                         <td>@item.SupplierName</td>
                         <td>@item.RemainingQuantity.ToString("N2")</td>
                         <td>
@@ -66,8 +68,8 @@
                         </td>
                         <td>
                             <div class="table-actions">
-                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
-                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">@Localizer["Edit"]</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">@Localizer["Delete"]</a>
                             </div>
                         </td>
                     </tr>
@@ -76,7 +78,7 @@
             else
             {
                 <tr>
-                    <td colspan="8" class="text-center text-muted">No inventory items found.</td>
+                    <td colspan="8" class="text-center text-muted">@Localizer["No inventory items found."]</td>
                 </tr>
             }
         </tbody>

@@ -1,14 +1,16 @@
-﻿@model MeineMensa.Entities.ViewModels.SchoolVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.SchoolVM
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Create School";
+    ViewData["Title"] = Localizer["Create School"];
 }
 
 <div class="page-header d-flex justify-content-between align-items-center">
-    <h2>Create New School</h2>
+    <h2>@Localizer["Create New School"]</h2>
     <a asp-action="Index" asp-controller="School" asp-area="Admin" class="btn btn-secondary">
-        <i class="bi bi-arrow-left me-1"></i> Back to List
+        <i class="bi bi-arrow-left me-1"></i> @Localizer["Back to List"]
     </a>
 </div>
 
@@ -19,20 +21,20 @@
             <div asp-validation-summary="All" class="text-danger mb-3 validation-summary"></div>
 
             <div class="mb-3">
-                <label asp-for="Name" class="form-label fw-semibold"></label>
-                <input asp-for="Name" class="form-control" placeholder="Enter school name" />
+                <label asp-for="Name" class="form-label fw-semibold">@Localizer["School Name"]</label>
+                <input asp-for="Name" class="form-control" placeholder="@Localizer["Enter school name"]" />
                 <span asp-validation-for="Name" class="text-danger small"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="Address" class="form-label fw-semibold"></label>
-                <input asp-for="Address" class="form-control" placeholder="Enter school address" />
+                <label asp-for="Address" class="form-label fw-semibold">@Localizer["School Address"]</label>
+                <input asp-for="Address" class="form-control" placeholder="@Localizer["Enter school address"]" />
                 <span asp-validation-for="Address" class="text-danger small"></span>
             </div>
 
             <!-- School Logo Upload -->
             <div class="mb-3">
-                <label class="form-label fw-semibold">School Logo</label>
+                <label class="form-label fw-semibold">@Localizer["School Logo"]</label>
                 <input type="file" name="file" class="form-control" onchange="previewLogo(event);" />
             </div>
 
@@ -43,10 +45,10 @@
 
             <div class="d-flex justify-content-end gap-2 mt-4">
                 <button type="submit" class="btn btn-success">
-                    <i class="bi bi-save me-1"></i> Save
+                    <i class="bi bi-save me-1"></i> @Localizer["Save"]
                 </button>
                 <a asp-action="Index" asp-controller="School" asp-area="Admin" class="btn btn-secondary">
-                    <i class="bi bi-x-circle me-1"></i> Cancel
+                    <i class="bi bi-x-circle me-1"></i> @Localizer["Cancel"]
                 </a>
             </div>
         </form>

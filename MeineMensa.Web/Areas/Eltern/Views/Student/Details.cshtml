@@ -1,10 +1,11 @@
-﻿@model MeineMensa.Entities.ViewModels.StudentVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.StudentVM
+@inject IViewLocalizer Localizer
 
 @{
-    Layout = "_AdminLayout";
-    ViewData["Title"] = "Student Details";
+    Layout = "_ElternLayout";
+    ViewData["Title"] = Localizer["Student Details"];
 
-    
     var birthDate = Model.DateOfBirth;
     var today = DateTime.Today;
     int age = today.Year - birthDate.Year;
@@ -17,7 +18,6 @@
 
 <div class="card-admin text-center w-100">
 
-    
     <div class="preview-wrapper">
         @if (!string.IsNullOrEmpty(Model.SchoolLogo))
         {
@@ -25,27 +25,25 @@
         }
         else
         {
-            <div class="img-placeholder">No Logo</div>
+            <div class="img-placeholder">@Localizer["No Logo"]</div>
         }
     </div>
 
-    
     <h4 class="mt-3 mb-2">@Model.FirstName @Model.LastName</h4>
     <div class="text-muted-2 description-text">
-        <p>Age: @age</p>
-        <p>Grade: @Model.Grade</p>
-        <p>School: @Model.SchoolName</p>
-        <p>Address: @Model.SchoolAddress</p>
-        <p>Email: @Model.UserEmail</p>
+        <p>@Localizer["Age"]: @age</p>
+        <p>@Localizer["Grade"]: @Model.Grade</p>
+        <p>@Localizer["School"]: @Model.SchoolName</p>
+        <p>@Localizer["Address"]: @Model.SchoolAddress</p>
+        <p>@Localizer["Email"]: @Model.UserEmail</p>
     </div>
 
-    
     <div class="table-actions mt-3 justify-content-center">
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-sm me-2">
-            <i class="bi bi-pencil-square"></i> Edit
+            <i class="bi bi-pencil-square"></i> @Localizer["Edit"]
         </a>
         <a asp-action="Index" class="btn btn-secondary btn-sm">
-            <i class="bi bi-arrow-left-circle"></i> Back to List
+            <i class="bi bi-arrow-left-circle"></i> @Localizer["Back to List"]
         </a>
     </div>
 </div>

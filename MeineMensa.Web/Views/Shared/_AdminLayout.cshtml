@@ -1,4 +1,7 @@
-﻿@using System.Security.Claims
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Security.Claims
+@inject IViewLocalizer Localizer
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -12,7 +15,6 @@
     <link href="~/css/admin.css" rel="stylesheet" />
     <link href="~/css/general-theme.css" rel="stylesheet" />
 
-
     @RenderSection("Styles", required: false)
 </head>
 <body>
@@ -20,69 +22,68 @@
         <!-- Sidebar -->
         <div id="sidebar-wrapper" class="bg-dark text-white position-fixed h-100">
             <div class="sidebar-heading fw-bold py-4 text-center border-bottom">
-                <i class="bi bi-person-lines-fill me-2"></i> Admin Panel
+                <i class="bi bi-person-lines-fill me-2"></i> @Localizer["Admin Panel"]
             </div>
             <div class="list-group list-group-flush">
                 <!-- Dashboard -->
                 <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                    <i class="bi bi-speedometer2 me-2"></i> @Localizer["Dashboard"]
                 </a>
 
                 <!-- Users Section -->
                 <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-people me-2"></i> Users
+                    <i class="bi bi-people me-2"></i> @Localizer["Users"]
                 </a>
 
                 <!-- Meals & Drinks Section -->
                 <a asp-area="Admin" asp-controller="Meal" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-egg-fried me-2"></i> Meals
+                    <i class="bi bi-egg-fried me-2"></i> @Localizer["Meals"]
                 </a>
                 <a asp-area="Admin" asp-controller="Drink" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-cup-straw me-2"></i> Drinks
-                </a>
-                <!-- Meal Ingredients Section -->
-                <a asp-area="Admin" asp-controller="MealIngredient" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-kanban me-2"></i> Meal Ingredients
+                    <i class="bi bi-cup-straw me-2"></i> @Localizer["Drinks"]
                 </a>
 
+                <!-- Meal Ingredients Section -->
+                <a asp-area="Admin" asp-controller="MealIngredient" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
+                    <i class="bi bi-kanban me-2"></i> @Localizer["Meal Ingredients"]
+                </a>
 
                 <!-- Orders Section -->
                 <a asp-area="Admin" asp-controller="AdminOrder" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-basket me-2"></i> Orders
+                    <i class="bi bi-basket me-2"></i> @Localizer["Orders"]
                 </a>
 
                 <!-- Inventory Section -->
                 <a asp-area="Admin" asp-controller="Inventory" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-box-seam me-2"></i> Inventory
+                    <i class="bi bi-box-seam me-2"></i> @Localizer["Inventory"]
                 </a>
                 <a asp-area="Admin" asp-controller="InventoryPurchase" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-bag-plus me-2"></i> Purchases
+                    <i class="bi bi-bag-plus me-2"></i> @Localizer["Purchases"]
                 </a>
                 <a asp-area="Admin" asp-controller="InventoryUsage" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-bar-chart-line me-2"></i> Usages
+                    <i class="bi bi-bar-chart-line me-2"></i> @Localizer["Usages"]
                 </a>
 
                 <!-- Menu Planning Section -->
                 <a asp-area="Admin" asp-controller="MenuPlan" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-journal-text me-2"></i> Menu Plan
+                    <i class="bi bi-journal-text me-2"></i> @Localizer["Menu Plan"]
                 </a>
 
                 <!-- Suppliers Section -->
                 <a asp-area="Admin" asp-controller="Supplier" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-truck me-2"></i> Suppliers
+                    <i class="bi bi-truck me-2"></i> @Localizer["Suppliers"]
                 </a>
 
                 <!-- Schools Section -->
                 <a asp-area="Admin" asp-controller="School" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-building me-2"></i> Schools
+                    <i class="bi bi-building me-2"></i> @Localizer["Schools"]
                 </a>
 
                 <!-- Reports Section -->
                 <a asp-area="Admin" asp-controller="AdminReport" asp-action="Index" class="list-group-item list-group-item-action bg-dark text-white">
-                    <i class="bi bi-bar-chart-line me-2"></i> Reports
+                    <i class="bi bi-bar-chart-line me-2"></i> @Localizer["Reports"]
                 </a>
             </div>
-
         </div>
         <!-- /Sidebar -->
         <!-- Page Content -->
@@ -93,20 +94,25 @@
                     <button class="btn btn-primary me-2" id="sidebarToggle"><i class="bi bi-list"></i></button>
 
                     <div class="ms-auto d-flex align-items-center">
+                        <!-- Language Selector -->
+                        <div class="me-3">
+                            @Html.Partial("_LanguageSelector")
+                        </div>
+
                         @if (User.Identity.IsAuthenticated)
                         {
-                            <span class="me-3 text-muted">Hallo, <strong>@User.Identity.Name</strong></span>
+                            <span class="me-3 text-muted">@Localizer["Hello"], <strong>@User.Identity.Name</strong></span>
 
                             <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" class="d-inline">
                                 <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                    <i class="bi bi-box-arrow-right"></i> @Localizer["Logout"]
                                 </button>
                             </form>
                         }
                         else
                         {
                             <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-sm">
-                                <i class="bi bi-box-arrow-in-right"></i> Login
+                                <i class="bi bi-box-arrow-in-right"></i> @Localizer["Login"]
                             </a>
                         }
                     </div>
@@ -123,10 +129,7 @@
 
     <!-- Bootstrap JS -->
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Sidebar toggle script -->
     <script src="~/js/sidebar-toggle.js"></script>
-    <!-- Optional Scripts from Views -->
     @RenderSection("Scripts", required: false)
-
 </body>
 </html>

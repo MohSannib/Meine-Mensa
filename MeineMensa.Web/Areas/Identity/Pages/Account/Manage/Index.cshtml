@@ -1,7 +1,10 @@
 ﻿@page
 @model IndexModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
 @{
-    ViewData["Title"] = "Profile";
+    ViewData["Title"] = Localizer["Profile"];
     ViewData["ActivePage"] = ManageNavPages.Index;
 }
 
@@ -18,18 +21,18 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
 
                 <div class="form-floating mb-3">
-                    <input asp-for="Username" class="form-control" placeholder="Please choose your username." disabled />
-                    <label asp-for="Username" class="form-label">Username</label>
+                    <input asp-for="Username" class="form-control" placeholder="@Localizer["Please choose your username."]" disabled />
+                    <label asp-for="Username" class="form-label">@Localizer["Username"]</label>
                 </div>
 
                 <div class="form-floating mb-3">
-                    <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Please enter your phone number." />
-                    <label asp-for="Input.PhoneNumber" class="form-label">Phone Number</label>
+                    <input asp-for="Input.PhoneNumber" class="form-control" placeholder="@Localizer["Please enter your phone number."]" />
+                    <label asp-for="Input.PhoneNumber" class="form-label">@Localizer["Phone Number"]</label>
                     <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
                 </div>
 
                 <button id="update-profile-button" type="submit" class="btn btn-primary btn-lg w-100">
-                    <i class="bi bi-save-fill me-1"></i>Save
+                    <i class="bi bi-save-fill me-1"></i>@Localizer["Save"]
                 </button>
             </form>
         </div>

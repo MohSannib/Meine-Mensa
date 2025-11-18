@@ -1,7 +1,9 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
-}
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
 
+@{
+    ViewData["Title"] = Localizer["Privacy Policy"];
+}
 
 <div class="text-center mt-5">
 
@@ -10,45 +12,46 @@
         <img src="~/images/Logo/MeineMensa.png" alt="MeineMensa Banner"
              style="width: 100%; height: 100%; object-fit: cover;" />
     </div>
-   
+
     <!-- Page Title -->
     <h1 class="display-5 fw-bold mb-4 text-primary text-center">@ViewData["Title"]</h1>
 
     <!-- Content -->
     <div class="container text-start" style="max-width: 800px;">
         <p class="lead text-secondary mb-4">
-            Welcome to <span class="fw-bold">Meine Mensa</span>. This page explains our privacy practices and how we protect your personal data.
+            @Localizer["Welcome to Meine Mensa. This page explains our privacy practices and how we protect your personal data."]
         </p>
 
         <p class="fw-semibold mb-3">
-            Key sections to consider:
+            @Localizer["Key sections to consider:"]
         </p>
 
         <ul class="list-group list-group-flush mb-4">
             <li class="list-group-item d-flex align-items-center">
                 <i class="bi bi-info-circle-fill me-2 text-primary"></i>
-                Information we collect
+                @Localizer["Information we collect"]
             </li>
             <li class="list-group-item d-flex align-items-center">
                 <i class="bi bi-gear-fill me-2 text-primary"></i>
-                How we use your information
+                @Localizer["How we use your information"]
             </li>
             <li class="list-group-item d-flex align-items-center">
                 <i class="bi bi-clipboard-data me-2 text-primary"></i>
-                Cookies and tracking
+                @Localizer["Cookies and tracking"]
             </li>
 
             <li class="list-group-item d-flex align-items-center">
                 <i class="bi bi-shield-lock-fill me-2 text-primary"></i>
-                Data protection and user rights
+                @Localizer["Data protection and user rights"]
             </li>
             <li class="list-group-item d-flex align-items-center">
                 <i class="bi bi-envelope-fill me-2 text-primary"></i>
-                Contact information for privacy concerns
+                @Localizer["Contact information for privacy concerns"]
             </li>
         </ul>
 
         <p class="text-secondary mb-0">
-            Transparency is important to us. By understanding how we handle your data, you can trust our platform and services.
+            @Localizer["Transparency is important to us. By understanding how we handle your data, you can trust our platform and services."]
         </p>
     </div>
+</div>

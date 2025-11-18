@@ -1,8 +1,10 @@
-﻿@model IEnumerable<MeineMensa.Entities.Models.Student>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.Models.Student>
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_ElternLayout";
-    ViewBag.Title = "Your Children";
+    ViewBag.Title = Localizer["Your Children"];
     int pageSize = 10;
 }
 
@@ -16,15 +18,15 @@
         <div class="card mb-4 shadow-sm card-item">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><strong>@child.FirstName @child.LastName</strong></span>
-                <a asp-action="Create" asp-route-studentId="@child.Id" class="btn btn-primary btn-sm">Add Order</a>
+                <a asp-action="Create" asp-route-studentId="@child.Id" class="btn btn-primary btn-sm">@Localizer["Add Order"]</a>
             </div>
             <div class="card-body">
-                <p><strong>Remaining Balance:</strong> @child.TopUps.Sum(t => t.Amount) €</p>
+                <p><strong>@Localizer["Remaining Balance"]:</strong> @child.TopUps.Sum(t => t.Amount) €</p>
 
                 <!-- Search Box for this child's orders -->
                 <div class="header-actions mb-3 d-flex gap-2 align-items-center">
-                    <input type="text" class="table-search-input form-control" style="max-width: 300px;" placeholder="Search orders..." />
-                    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+                    <input type="text" class="table-search-input form-control" style="max-width: 300px;" placeholder="@Localizer["Search orders..."]" />
+                    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"]</button>
                 </div>
 
                 @* Orders Table *@
@@ -49,11 +51,11 @@
                 <table class="table table-bordered table-striped mt-3 table-custom">
                     <thead class="table-light">
                         <tr>
-                            <th>Order Date</th>
-                            <th>Meals</th>
-                            <th>Drinks</th>
-                            <th>Total Price</th>
-                            <th>Status</th>
+                            <th>@Localizer["Order Date"]</th>
+                            <th>@Localizer["Meals"]</th>
+                            <th>@Localizer["Drinks"]</th>
+                            <th>@Localizer["Total Price"]</th>
+                            <th>@Localizer["Status"]</th>
                         </tr>
                     </thead>
                     <tbody>

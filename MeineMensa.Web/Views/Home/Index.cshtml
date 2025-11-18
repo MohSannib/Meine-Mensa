@@ -1,10 +1,12 @@
-﻿@using Microsoft.AspNetCore.Identity
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.AspNetCore.Identity
 @using MeineMensa.Entities
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
+@inject IViewLocalizer Localizer
 
 @{
-    ViewData["Title"] = "Home - MeineMensa";
+    ViewData["Title"] = Localizer["Home - MeineMensa"];
 }
 
 <div class="container mt-5 text-center">
@@ -16,24 +18,24 @@
     </div>
 
     <!-- Welcome Title -->
-    <h1 class="display-5 mb-3">Welcome to Meine Mensa</h1>
-    <p class="lead mb-4">School canteen management system for all users.</p>
+    <h1 class="display-5 mb-3">@Localizer["Welcome to Meine Mensa"]</h1>
+    <p class="lead mb-4">@Localizer["School canteen management system for all users."]</p>
 
     @if (SignInManager.IsSignedIn(User))
     {
         <!-- Greeting for signed-in users -->
-        <p class="fw-bold mb-4">Hello, <strong>@User.Identity?.Name</strong>!</p>
+        <p class="fw-bold mb-4">@Localizer["Hello"], <strong>@User.Identity?.Name</strong>!</p>
 
         <div class="d-flex justify-content-center gap-2 flex-wrap">
             <!-- Button to redirect based on role -->
-            <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="GoToArea">Go to My Page</a>
+            <a class="btn btn-primary btn-lg" asp-controller="Home" asp-action="GoToArea">@Localizer["Go to My Page"]</a>
 
             <!-- Profile link -->
-            <a class="btn btn-secondary btn-lg" asp-area="Identity" asp-page="/Account/Manage/Index">Profile</a>
+            <a class="btn btn-secondary btn-lg" asp-area="Identity" asp-page="/Account/Manage/Index">@Localizer["Profile"]</a>
 
             <!-- Logout button -->
             <form method="post" asp-area="Identity" asp-page="/Account/Logout" class="d-inline">
-                <button type="submit" class="btn btn-danger btn-lg">Logout</button>
+                <button type="submit" class="btn btn-danger btn-lg">@Localizer["Logout"]</button>
             </form>
         </div>
     }
@@ -41,8 +43,8 @@
     {
         <!-- Buttons for guests -->
         <div class="d-flex justify-content-center gap-2 flex-wrap">
-            <a class="btn btn-success btn-lg" asp-area="Identity" asp-page="/Account/Login">Login</a>
-            <a class="btn btn-outline-secondary btn-lg" asp-area="Identity" asp-page="/Account/Register">Register</a>
+            <a class="btn btn-success btn-lg" asp-area="Identity" asp-page="/Account/Login">@Localizer["Login"]</a>
+            <a class="btn btn-outline-secondary btn-lg" asp-area="Identity" asp-page="/Account/Register">@Localizer["Register"]</a>
         </div>
     }
 </div>

@@ -1,33 +1,35 @@
-﻿@model IEnumerable<MeineMensa.Entities.ViewModels.InventoryUsageVM>
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model IEnumerable<MeineMensa.Entities.ViewModels.InventoryUsageVM>
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Inventory Usage";
+    ViewData["Title"] = Localizer["Inventory Usage"];
 }
 
-<div class="page-header d-flex justify-content-between align-items-center mb-4">
-    <h2 class="fw-bold text-primary mb-0">@ViewData["Title"]</h2>
+<div class="page-header">
+    <h2>@Localizer["Inventory Usage"]</h2>
     <form asp-action="CalculateUsage" method="post" class="d-inline">
         <button type="submit" class="btn btn-success">
-            <i class="bi bi-calculator me-1"></i> Calculate Usage
+            <i class="bi bi-calculator me-1"></i> @Localizer["Calculate Usage"]
         </button>
     </form>
 </div>
 
 <!-- Search Box Under Header -->
 <div class="header-actions mb-3">
-    <input type="text" class="table-search-input" placeholder="Search by inventory..." />
-    <button type="button" class="btn btn-primary btn-sm search-btn">Search</button>
+    <input type="text" class="table-search-input" placeholder="@Localizer["Search by inventory..."]" />
+    <button type="button" class="btn btn-primary btn-sm search-btn">@Localizer["Search"]</button>
 </div>
 
 <div class="table-wrapper table-responsive-custom">
     <table class="table-custom">
         <thead>
             <tr>
-                <th>Inventory</th>
-                <th>Date</th>
-                <th>Quantity Used</th>
-                <th style="width:180px;">Actions</th>
+                <th>@Localizer["Inventory"]</th>
+                <th>@Localizer["Date"]</th>
+                <th>@Localizer["Quantity Used"]</th>
+                <th style="width:180px;">@Localizer["Actions"]</th>
             </tr>
         </thead>
         <tbody>
@@ -39,7 +41,9 @@
                     <td>@item.QuantityUsed</td>
                     <td>
                         <div class="table-actions">
-                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                                @Localizer["Delete"]
+                            </a>
                         </div>
                     </td>
                 </tr>

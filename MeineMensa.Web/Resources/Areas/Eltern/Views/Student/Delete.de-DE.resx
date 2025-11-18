@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="-- Select Role --" xml:space="preserve">
+    <value>-- Rolle auswählen --</value>
+  </data>
+  <data name="-- Select School --" xml:space="preserve">
+    <value>-- Schule auswählen --</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="Add Blocked Item" xml:space="preserve">
+    <value>Gesperrten Artikel hinzufügen</value>
+  </data>
+  <data name="Add New Student" xml:space="preserve">
+    <value>Neuen Schüler hinzufügen</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Age" xml:space="preserve">
+    <value>Alter</value>
+  </data>
+  <data name="Allow Credit" xml:space="preserve">
+    <value>Kredit zulassen</value>
+  </data>
+  <data name="Allowed" xml:space="preserve">
+    <value>Erlaubt</value>
+  </data>
+  <data name="Are you sure you want to delete this student and their account?" xml:space="preserve">
+    <value>Sind Sie sicher, dass Sie diesen Schüler und sein Konto löschen möchten?</value>
+  </data>
+  <data name="Back to List" xml:space="preserve">
+    <value>Zurück zur Liste</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>Barcode</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Gesperrt</value>
+  </data>
+  <data name="Blocked Items" xml:space="preserve">
+    <value>Gesperrte Artikel</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Stadt</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>Passwort bestätigen</value>
+  </data>
+  <data name="Create Student" xml:space="preserve">
+    <value>Schüler erstellen</value>
+  </data>
+  <data name="Created At" xml:space="preserve">
+    <value>Erstellt am</value>
+  </data>
+  <data name="Date of Birth" xml:space="preserve">
+    <value>Geburtsdatum</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Delete Student" xml:space="preserve">
+    <value>Schüler löschen</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Disable credit for this student" xml:space="preserve">
+    <value>Kredit für diesen Schüler deaktivieren.</value>
+  </data>
+  <data name="Drink" xml:space="preserve">
+    <value>Getränk</value>
+  </data>
+  <data name="DrinkOutOfStock" xml:space="preserve">
+    <value>Bestellung fehlgeschlagen: Das Getränk ist derzeit nicht verfügbar.</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Edit Student" xml:space="preserve">
+    <value>Schüler bearbeiten</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-Mail</value>
+  </data>
+  <data name="Enable credit for this student" xml:space="preserve">
+    <value>Kredit für diesen Schüler erlauben.</value>
+  </data>
+  <data name="Enter city" xml:space="preserve">
+    <value>Stadt eingeben</value>
+  </data>
+  <data name="Enter email" xml:space="preserve">
+    <value>E-Mail eingeben</value>
+  </data>
+  <data name="Enter first name" xml:space="preserve">
+    <value>Vorname eingeben</value>
+  </data>
+  <data name="Enter grade" xml:space="preserve">
+    <value>Klasse eingeben</value>
+  </data>
+  <data name="Enter house number" xml:space="preserve">
+    <value>Hausnummer eingeben</value>
+  </data>
+  <data name="Enter last name" xml:space="preserve">
+    <value>Nachname eingeben</value>
+  </data>
+  <data name="Enter password" xml:space="preserve">
+    <value>Passwort eingeben</value>
+  </data>
+  <data name="Enter street" xml:space="preserve">
+    <value>Straße eingeben</value>
+  </data>
+  <data name="Enter zip code" xml:space="preserve">
+    <value>Postleitzahl eingeben</value>
+  </data>
+  <data name="First Name" xml:space="preserve">
+    <value>Vorname</value>
+  </data>
+  <data name="Generate New Barcode" xml:space="preserve">
+    <value>Neuen Barcode generieren</value>
+  </data>
+  <data name="Grade" xml:space="preserve">
+    <value>Klasse</value>
+  </data>
+  <data name="GuardianReportDeleted" xml:space="preserve">
+    <value>Bericht wurde erfolgreich gelöscht.</value>
+  </data>
+  <data name="House Number" xml:space="preserve">
+    <value>Hausnummer</value>
+  </data>
+  <data name="InsufficientBalance" xml:space="preserve">
+    <value>Bestellung fehlgeschlagen: Unzureichendes Guthaben, Schulden sind nicht erlaubt.</value>
+  </data>
+  <data name="InvalidMealOrDrink" xml:space="preserve">
+    <value>Bestellung fehlgeschlagen: Ungültige Auswahl von Mahlzeit oder Getränk.</value>
+  </data>
+  <data name="Last Name" xml:space="preserve">
+    <value>Nachname</value>
+  </data>
+  <data name="Logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Meal" xml:space="preserve">
+    <value>Mahlzeit</value>
+  </data>
+  <data name="MealOutOfStock" xml:space="preserve">
+    <value>Bestellung fehlgeschlagen: Das Gericht ist derzeit nicht verfügbar.</value>
+  </data>
+  <data name="My Students' QR-Codes" xml:space="preserve">
+    <value>Meine Studenten QR-Codes</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="No Image" xml:space="preserve">
+    <value>Kein Bild</value>
+  </data>
+  <data name="No Logo" xml:space="preserve">
+    <value>Kein Logo</value>
+  </data>
+  <data name="Not Allowed" xml:space="preserve">
+    <value>Nicht erlaubt</value>
+  </data>
+  <data name="OrderPastDateError" xml:space="preserve">
+    <value>Bestellung fehlgeschlagen: Sie können kein vergangenes Datum auswählen.</value>
+  </data>
+  <data name="OrderSuccess" xml:space="preserve">
+    <value>Bestellung wurde erfolgreich aufgegeben!</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Passwort</value>
+  </data>
+  <data name="PaymentCanceled" xml:space="preserve">
+    <value>Zahlung abgebrochen. Es wurden keine Änderungen vorgenommen.</value>
+  </data>
+  <data name="PaymentSuccessful" xml:space="preserve">
+    <value>Zahlung erfolgreich! Das Guthaben Ihres Kindes wurde aktualisiert.</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Drucken</value>
+  </data>
+  <data name="QR-Code" xml:space="preserve">
+    <value>QR-Code</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rolle</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="School" xml:space="preserve">
+    <value>Schule</value>
+  </data>
+  <data name="School Logo" xml:space="preserve">
+    <value>Schullogo</value>
+  </data>
+  <data name="Street" xml:space="preserve">
+    <value>Straße</value>
+  </data>
+  <data name="Student" xml:space="preserve">
+    <value>Schüler</value>
+  </data>
+  <data name="Student Details" xml:space="preserve">
+    <value>Schülerdetails</value>
+  </data>
+  <data name="Student Image" xml:space="preserve">
+    <value>Schülerbild</value>
+  </data>
+  <data name="Student Name" xml:space="preserve">
+    <value>Name des Schülers</value>
+  </data>
+  <data name="StudentAndAccountDeleted" xml:space="preserve">
+    <value>Schüler und zugehöriges Konto erfolgreich gelöscht.</value>
+  </data>
+  <data name="StudentNotFound" xml:space="preserve">
+    <value>Bestellung fehlgeschlagen: Schüler wurde nicht gefunden.</value>
+  </data>
+  <data name="Students" xml:space="preserve">
+    <value>Schüler</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Zip Code" xml:space="preserve">
+    <value>Postleitzahl</value>
+  </data>
+</root>

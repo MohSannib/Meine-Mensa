@@ -1,12 +1,14 @@
-﻿@model MeineMensa.Entities.Models.BarcodeRecord
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.Models.BarcodeRecord
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Generate QR Code";
+    ViewData["Title"] = Localizer["Generate QR Code"];
 }
 
 <div class="page-header">
-    <h2>Generate QR Code for My Child</h2>
+    <h2>@Localizer["Generate QR Code for My Child"]</h2>
 </div>
 
 <div class="card-admin w-100">
@@ -16,7 +18,7 @@
 
         <!-- Select Student -->
         <div class="mb-3">
-            <label asp-for="StudentId" class="form-label">Select Student</label>
+            <label asp-for="StudentId" class="form-label">@Localizer["Select Student"]</label>
             <select asp-for="StudentId" class="form-select">
                 @foreach (var student in ViewBag.Students as List<MeineMensa.Entities.Models.Student>)
                 {
@@ -29,12 +31,12 @@
         <!-- Allow Credit -->
         <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input" asp-for="AllowCredit" />
-            <label class="form-check-label" asp-for="AllowCredit">Allow Credit</label>
+            <label class="form-check-label" asp-for="AllowCredit">@Localizer["Allow Credit"]</label>
         </div>
 
         <!-- Upload Image -->
         <div class="mb-3">
-            <label for="studentImage" class="form-label">Upload Student Image (optional)</label>
+            <label for="studentImage" class="form-label">@Localizer["Upload Student Image (optional)"]</label>
             <input type="file" name="studentImageFile" class="form-control" onchange="previewImage(event);" />
         </div>
 
@@ -43,16 +45,16 @@
             <img id="imagePreview"
                  src="~/images/students/placeholder.png"
                  class="img-thumb"
-                 alt="Student Image" />
+                 alt="@Localizer["Student Image"]" />
         </div>
 
         <!-- Buttons -->
         <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-success">
-                <i class="bi bi-qr-code me-1"></i> Generate QR Code
+                <i class="bi bi-qr-code me-1"></i> @Localizer["Generate QR Code"]
             </button>
             <a asp-action="Index" class="btn btn-secondary">
-                <i class="bi bi-x-circle me-1"></i> Back
+                <i class="bi bi-x-circle me-1"></i> @Localizer["Back"]
             </a>
         </div>
     </form>

@@ -4,6 +4,7 @@ using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -13,11 +14,17 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IWebHostEnvironment _webHostEnvironment;
+        private readonly IStringLocalizer<SchoolController> _localizer;
 
-        public SchoolController(IUnitOfWork unitOfWork, IWebHostEnvironment webHostEnvironment)
+        public SchoolController(
+        IUnitOfWork unitOfWork,
+        IWebHostEnvironment webHostEnvironment,
+        IStringLocalizer<SchoolController> localizer)
+            
         {
             _unitOfWork = unitOfWork;
             _webHostEnvironment = webHostEnvironment;
+            _localizer = localizer;
         }
 
         // GET: Index
@@ -83,7 +90,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                 _unitOfWork.Schools.Add(school);
                 _unitOfWork.Complete();
 
-                TempData["success"] = "School created successfully!";
+                TempData["success"] = _localizer["SchoolCreated"];
                 return RedirectToAction(nameof(Index));
             }
 
@@ -156,7 +163,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                 _unitOfWork.Update(school);
                 _unitOfWork.Complete();
 
-                TempData["success"] = "School updated successfully!";
+                TempData["success"] = _localizer["SchoolUpdated"];
                 return RedirectToAction(nameof(Index));
             }
 
@@ -201,7 +208,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
             _unitOfWork.Schools.Remove(school);
             _unitOfWork.Complete();
 
-            TempData["success"] = "School deleted successfully!";
+            TempData["success"] = _localizer["SchoolDeleted"];
             return RedirectToAction(nameof(Index));
         }
 

@@ -1,12 +1,14 @@
-﻿@model MeineMensa.Entities.ViewModels.DrinkVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.DrinkVM
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Edit Drink";
+    ViewData["Title"] = Localizer["Edit Drink"];
 }
 
 <div class="page-header">
-    <h2>Edit Drink</h2>
+    <h2>@Localizer["Edit Drink"]</h2>
 </div>
 
 <div class="card-admin w-100">
@@ -52,7 +54,7 @@
 
         <!-- Image Upload -->
         <div class="mb-3">
-            <label class="form-label">Drink Image</label>
+            <label class="form-label">@Localizer["Drink Image"]</label>
             <input type="file" name="file" class="form-control" onchange="previewImage(event);" />
         </div>
 
@@ -61,16 +63,16 @@
             <img id="imagePreview"
                  src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : Url.Content("~/images/drinks/placeholder.png"))"
                  class="img-thumb"
-                 alt="Drink Image" />
+                 alt="@Localizer["Drink Image"]" />
         </div>
 
         <!-- Buttons -->
         <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-success">
-                <i class="bi bi-save"></i> Save Changes
+                <i class="bi bi-save"></i> @Localizer["Save Changes"]
             </button>
             <a asp-action="Index" asp-controller="Drink" asp-area="Admin" class="btn btn-secondary">
-                <i class="bi bi-x-circle"></i> Cancel
+                <i class="bi bi-x-circle"></i> @Localizer["Cancel"]
             </a>
         </div>
     </form>

@@ -4,6 +4,7 @@ using MeineMensa.Entities.ViewModels;
 using MeineMensa.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace MeineMensa.Web.Areas.Admin.Controllers
 {
@@ -13,11 +14,14 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IWebHostEnvironment _webHostEnvironment;
+        private readonly IStringLocalizer<DrinkController> _localizer;
 
-        public DrinkController(IUnitOfWork unitOfWork, IWebHostEnvironment webHostEnvironment)
+        public DrinkController(IUnitOfWork unitOfWork, IWebHostEnvironment webHostEnvironment, IStringLocalizer<DrinkController> localizer)
+           
         {
             _unitOfWork = unitOfWork;
             _webHostEnvironment = webHostEnvironment;
+            _localizer = localizer;
         }
 
         // GET: Drinks List
@@ -89,7 +93,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                 _unitOfWork.Drinks.Add(drink);
                 _unitOfWork.Complete();
 
-                TempData["success"] = "Drink created successfully!";
+                TempData["success"] = _localizer["DrinkCreated"];
                 return RedirectToAction("Index", "Drink", new { area = "Admin" });
             }
 
@@ -158,7 +162,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
                 _unitOfWork.Update(drink);
                 _unitOfWork.Complete();
 
-                TempData["success"] = "Drink updated successfully!";
+                TempData["success"] = _localizer["DrinkUpdated"];
                 return RedirectToAction("Index", "Drink", new { area = "Admin" });
             }
 
@@ -231,7 +235,7 @@ namespace MeineMensa.Web.Areas.Admin.Controllers
             _unitOfWork.Drinks.Remove(drink);
             _unitOfWork.Complete();
 
-            TempData["success"] = "Drink deleted successfully!";
+            TempData["success"] = _localizer["DrinkDeleted"];
             return RedirectToAction("Index", "Drink", new { area = "Admin" });
         }
     }

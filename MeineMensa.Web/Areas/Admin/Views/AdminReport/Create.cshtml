@@ -1,34 +1,35 @@
-﻿@model MeineMensa.Entities.ViewModels.ReportVM
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.ViewModels.ReportVM
+@inject IViewLocalizer Localizer
 
 @{
-    ViewData["Title"] = "Create Report";
+    ViewData["Title"] = Localizer["Create Report"];
 }
 
 <div class="card shadow-sm p-4 w-100 mt-4">
-    <h3 class="text-center mb-4">Create New Report</h3>
+    <h3 class="text-center mb-4">@Localizer["Create New Report"]</h3>
 
     <form asp-action="Create" method="post">
         <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
         <div class="mb-3">
-            <label asp-for="ReportType" class="form-label fw-semibold">Report Type</label>
+            <label asp-for="ReportType" class="form-label fw-semibold">@Localizer["Report Type"]</label>
             <select asp-for="ReportType" class="form-select">
-                <option value="">-- Select Type --</option>
-                <option value="Daily">Daily</option>
-                <option value="Weekly">Weekly</option>
-                <option value="Monthly">Monthly</option>
-                <option value="Yearly">Yearly</option>
+                <option value="">-- @Localizer["Select Type"] --</option>
+                <option value="Daily">@Localizer["Daily"]</option>
+                <option value="Weekly">@Localizer["Weekly"]</option>
+                <option value="Monthly">@Localizer["Monthly"]</option>
+                <option value="Yearly">@Localizer["Yearly"]</option>
             </select>
             <span asp-validation-for="ReportType" class="text-danger small"></span>
         </div>
 
-        
         <div class="d-flex justify-content-end mt-4">
             <a asp-action="Index" class="btn btn-secondary me-2">
-                <i class="bi bi-arrow-left-circle me-1"></i> Back
+                <i class="bi bi-arrow-left-circle me-1"></i> @Localizer["Back"]
             </a>
             <button type="submit" class="btn btn-primary">
-                <i class="bi bi-check-circle me-1"></i> Generate Report
+                <i class="bi bi-check-circle me-1"></i> @Localizer["Generate Report"]
             </button>
         </div>
     </form>

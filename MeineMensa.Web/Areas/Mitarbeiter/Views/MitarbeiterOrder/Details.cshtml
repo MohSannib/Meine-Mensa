@@ -1,9 +1,11 @@
-﻿@model MeineMensa.Entities.Models.Order
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model MeineMensa.Entities.Models.Order
 @inject MeineMensa.Web.Services.MitarbeiterOrderService OrderService
+@inject IViewLocalizer Localizer
 
 @{
     Layout = "_MitarbeiterLayout";
-    ViewData["Title"] = "Order Details";
+    ViewData["Title"] = Localizer["Order Details"];
 }
 
 @section Styles {
@@ -11,32 +13,32 @@
 }
 
 <div class="order-details-container">
-    <h2 class="page-title">Order Details</h2>
+    <h2 class="page-title">@Localizer["Order Details"]</h2>
 
     <!-- Order Info -->
     <div class="card mb-3">
-        <div class="card-header bg-primary">Order Info</div>
+        <div class="card-header bg-primary">@Localizer["Order Info"]</div>
         <div class="card-body">
-            <p><strong>Order ID:</strong> @Model.Id</p>
-            <p><strong>Order Date:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
-            <p><strong>Status:</strong> @Model.Status</p>
-            <p><strong>Kitchen Staff:</strong> @(Model.KitchenStaff != null ? Model.KitchenStaff.Name : "Not Assigned")</p>
+            <p><strong>@Localizer["Order ID"]:</strong> @Model.Id</p>
+            <p><strong>@Localizer["Order Date"]:</strong> @Model.OrderDate.ToString("yyyy-MM-dd HH:mm")</p>
+            <p><strong>@Localizer["Status"]:</strong> @Model.Status</p>
+            <p><strong>@Localizer["Kitchen Staff"]:</strong> @(Model.KitchenStaff != null ? Model.KitchenStaff.Name : Localizer["Not Assigned"])</p>
         </div>
     </div>
 
     <!-- Student Info -->
     <div class="card mb-3">
-        <div class="card-header bg-success">Student Info</div>
+        <div class="card-header bg-success">@Localizer["Student Info"]</div>
         <div class="card-body">
-            <p><strong>Name:</strong> @(Model.Student != null ? $"{Model.Student.FirstName} {Model.Student.LastName}" : "N/A")</p>
-            <p><strong>Grade:</strong> @(Model.Student?.Grade ?? "N/A")</p>
-            <p><strong>School:</strong> @(Model.Student?.School?.Name ?? "N/A")</p>
+            <p><strong>@Localizer["Name"]:</strong> @(Model.Student != null ? $"{Model.Student.FirstName} {Model.Student.LastName}" : "N/A")</p>
+            <p><strong>@Localizer["Grade"]:</strong> @(Model.Student?.Grade ?? "N/A")</p>
+            <p><strong>@Localizer["School"]:</strong> @(Model.Student?.School?.Name ?? "N/A")</p>
         </div>
     </div>
 
     <!-- Barcode Info -->
     <div class="card mb-3">
-        <div class="card-header bg-warning">Barcode Info</div>
+        <div class="card-header bg-warning">@Localizer["Barcode Info"]</div>
         <div class="card-body">
             @{
                 var barcodeRecord = Model.Student != null
@@ -55,27 +57,27 @@
                         <img src="@barcodeRecord.BarcodeImagePath" class="barcode-img" alt="Barcode Image" />
                     }
                 </div>
-                <p class="mt-2"><strong>Barcode:</strong> @barcodeRecord.Barcode</p>
-                <p><strong>Allow Credit:</strong> @(barcodeRecord.AllowCredit ? "Yes" : "No")</p>
+                <p class="mt-2"><strong>@Localizer["Barcode"]:</strong> @barcodeRecord.Barcode</p>
+                <p><strong>@Localizer["Allow Credit"]:</strong> @(barcodeRecord.AllowCredit? Localizer["Yes"] : Localizer["No"])</p>
             }
             else
             {
-                <p>No barcode record found.</p>
+                <p>@Localizer["No barcode record found."]</p>
             }
         </div>
     </div>
 
-    <!-- Order Items (Meals + Drinks) -->
+    <!-- Order Items -->
     <div class="card mb-3">
-        <div class="card-header bg-info text-white">Order Items</div>
+        <div class="card-header bg-info text-white">@Localizer["Order Items"]</div>
         <div class="card-body">
             <table class="table table-bordered table-hover">
                 <thead class="table-dark">
                     <tr>
-                        <th>Item</th>
-                        <th>Type</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
+                        <th>@Localizer["Item"]</th>
+                        <th>@Localizer["Type"]</th>
+                        <th>@Localizer["Quantity"]</th>
+                        <th>@Localizer["Price"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -83,7 +85,7 @@
                     {
                         <tr>
                             <td>@(meal.Meal?.Name ?? "N/A")</td>
-                            <td>Meal</td>
+                            <td>@Localizer["Meal"]</td>
                             <td>@meal.Quantity</td>
                             <td>@meal.Price.ToString("C")</td>
                         </tr>
@@ -92,13 +94,12 @@
                     {
                         <tr>
                             <td>@(drink.Drink?.Name ?? "N/A")</td>
-                            <td>Drink</td>
+                            <td>@Localizer["Drink"]</td>
                             <td>@drink.Quantity</td>
                             <td>@drink.Price.ToString("C")</td>
                         </tr>
                     }
 
-                    
                     @{
                         decimal total = 0;
                         if (Model.OrderMeals != null)
@@ -107,7 +108,7 @@
                             total += Model.OrderDrinks.Sum(d => d.Price * d.Quantity);
                     }
                     <tr class="table-info">
-                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                        <td colspan="3" class="text-end"><strong>@Localizer["Total"]:</strong></td>
                         <td><strong>@total.ToString("C")</strong></td>
                     </tr>
                 </tbody>
@@ -115,18 +116,16 @@
         </div>
     </div>
 
-
     <!-- Actions -->
     <div class="mb-3 actions">
-        <a asp-action="Index" class="btn btn-secondary">Back to Orders</a>
+        <a asp-action="Index" class="btn btn-secondary">@Localizer["Back to Orders"]</a>
 
-        @* Show Handover button only if order is not completed and not cancelled *@
         @if (Model.Status != MeineMensa.Entities.Models.OrderStatus.Abgeschlossen
                 && Model.Status != MeineMensa.Entities.Models.OrderStatus.Abgebrochen)
         {
             <form asp-action="CompleteOrder" method="post" class="d-inline ms-2">
                 <input type="hidden" name="orderId" value="@Model.Id" />
-                <button type="submit" class="btn btn-success">Handover</button>
+                <button type="submit" class="btn btn-success">@Localizer["Handover"]</button>
             </form>
         }
     </div>

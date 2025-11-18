@@ -1,35 +1,41 @@
 ﻿@using MeineMensa.Entities.Models
 @inject SignInManager<ApplicationUser> SignInManager
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+
 @{
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
 }
 
-
 <div class="card shadow-sm border-0 rounded-4">
     <div class="card-header bg-primary text-white text-center fw-semibold">
-        <i class="bi bi-person-gear me-1"></i> Account Settings
+        <i class="bi bi-person-gear me-1"></i> @Localizer["Account Settings"]
     </div>
     <div class="list-group list-group-flush">
         <a class="list-group-item list-group-item-action py-3 @ManageNavPages.IndexNavClass(ViewContext)" id="profile" asp-page="./Index">
-            <i class="bi bi-person-circle me-2 text-primary"></i> Profile
+            <i class="bi bi-person-circle me-2 text-primary"></i> @Localizer["Profile"]
         </a>
         <a class="list-group-item list-group-item-action py-3 @ManageNavPages.EmailNavClass(ViewContext)" id="email" asp-page="./Email">
-            <i class="bi bi-envelope-at me-2 text-primary"></i> Email
+            <i class="bi bi-envelope-at me-2 text-primary"></i> @Localizer["Email"]
         </a>
         <a class="list-group-item list-group-item-action py-3 @ManageNavPages.ChangePasswordNavClass(ViewContext)" id="change-password" asp-page="./ChangePassword">
-            <i class="bi bi-key me-2 text-primary"></i> Password
+            <i class="bi bi-key me-2 text-primary"></i> @Localizer["Password"]
         </a>
+
         @if (hasExternalLogins)
         {
             <a id="external-login" class="list-group-item list-group-item-action py-3 @ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins">
-                <i class="bi bi-link-45deg me-2 text-primary"></i> External Logins
+                <i class="bi bi-link-45deg me-2 text-primary"></i> @Localizer["External Logins"]
             </a>
         }
+
         <a class="list-group-item list-group-item-action py-3 @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication">
-            <i class="bi bi-shield-lock me-2 text-primary"></i> Two-Factor Authentication
+            <i class="bi bi-shield-lock me-2 text-primary"></i> @Localizer["Two-Factor Authentication"]
         </a>
+
         <a class="list-group-item list-group-item-action py-3 @ManageNavPages.PersonalDataNavClass(ViewContext)" id="personal-data" asp-page="./PersonalData">
-            <i class="bi bi-file-earmark-person me-2 text-primary"></i> Personal Data
+            <i class="bi bi-file-earmark-person me-2 text-primary"></i> @Localizer["Personal Data"]
         </a>
     </div>
 </div>
