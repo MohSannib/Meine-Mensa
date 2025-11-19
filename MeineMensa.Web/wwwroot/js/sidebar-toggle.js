@@ -1,39 +1,38 @@
-﻿// Sidebar toggle script
-document.addEventListener('DOMContentLoaded', () => {
-    const sidebarToggle = document.getElementById('sidebarToggle');
+﻿document.addEventListener('DOMContentLoaded', () => {
     const wrapper = document.getElementById('wrapper');
     const pageContent = document.getElementById('page-content-wrapper');
-    const sidebarWidth = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-width')) || 250;
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebarWidth = 250; // fixed width of sidebar
+    const isRTL = document.documentElement.dir === "rtl";
 
-    if (sidebarToggle && wrapper && pageContent) {
-        sidebarToggle.addEventListener('click', () => {
-            wrapper.classList.toggle('toggled');
+    const adjustContent = () => {
+        if (!pageContent) return;
 
-            // Adjust page content width dynamically
-            const isToggled = wrapper.classList.contains('toggled');
-            const isMobile = window.innerWidth <= 768;
+        const isToggled = wrapper.classList.contains('toggled');
+        const isMobile = window.innerWidth <= 768;
 
-            if (isMobile) {
-                pageContent.style.marginLeft = isToggled ? `${sidebarWidth}px` : '0';
-                pageContent.style.width = isToggled ? `calc(100% - ${sidebarWidth}px)` : '100%';
-            } else {
-                pageContent.style.marginLeft = isToggled ? '0' : `${sidebarWidth}px`;
-                pageContent.style.width = isToggled ? '100%' : `calc(100% - ${sidebarWidth}px)`;
-            }
-        });
+        // Reset margins
+        pageContent.style.marginLeft = '';
+        pageContent.style.marginRight = '';
 
-        // Optional: adjust on window resize
-        window.addEventListener('resize', () => {
-            const isToggled = wrapper.classList.contains('toggled');
-            const isMobile = window.innerWidth <= 768;
+        if (isMobile) {
+            if (isRTL) pageContent.style.marginRight = isToggled ? `${sidebarWidth}px` : '0';
+            else pageContent.style.marginLeft = isToggled ? `${sidebarWidth}px` : '0';
+        } else {
+            if (isRTL) pageContent.style.marginRight = isToggled ? '0' : `${sidebarWidth}px`;
+            else pageContent.style.marginLeft = isToggled ? '0' : `${sidebarWidth}px`;
+        }
+    };
 
-            if (isMobile) {
-                pageContent.style.marginLeft = isToggled ? `${sidebarWidth}px` : '0';
-                pageContent.style.width = isToggled ? `calc(100% - ${sidebarWidth}px)` : '100%';
-            } else {
-                pageContent.style.marginLeft = isToggled ? '0' : `${sidebarWidth}px`;
-                pageContent.style.width = isToggled ? '100%' : `calc(100% - ${sidebarWidth}px)`;
-            }
-        });
-    }
+    // Initial adjustment
+    adjustContent();
+
+    // Toggle sidebar
+    sidebarToggle?.addEventListener('click', () => {
+        wrapper.classList.toggle('toggled');
+        adjustContent();
+    });
+
+    // Adjust on window resize
+    window.addEventListener('resize', adjustContent);
 });

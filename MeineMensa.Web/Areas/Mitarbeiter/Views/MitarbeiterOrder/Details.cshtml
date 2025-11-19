@@ -87,7 +87,7 @@
                             <td>@(meal.Meal?.Name ?? "N/A")</td>
                             <td>@Localizer["Meal"]</td>
                             <td>@meal.Quantity</td>
-                            <td>@meal.Price.ToString("C")</td>
+                            <td>@meal.Price.ToString("N2") €</td>
                         </tr>
                     }
                     @foreach (var drink in Model.OrderDrinks)
@@ -96,7 +96,7 @@
                             <td>@(drink.Drink?.Name ?? "N/A")</td>
                             <td>@Localizer["Drink"]</td>
                             <td>@drink.Quantity</td>
-                            <td>@drink.Price.ToString("C")</td>
+                            <td>@drink.Price.ToString("N2") €</td>
                         </tr>
                     }
 
@@ -109,7 +109,7 @@
                     }
                     <tr class="table-info">
                         <td colspan="3" class="text-end"><strong>@Localizer["Total"]:</strong></td>
-                        <td><strong>@total.ToString("C")</strong></td>
+                        <td><strong>@total.ToString("N2") €</strong></td>
                     </tr>
                 </tbody>
             </table>

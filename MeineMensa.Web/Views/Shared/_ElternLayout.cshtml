@@ -2,8 +2,13 @@
 @using System.Security.Claims
 @inject IViewLocalizer Localizer
 
+@{
+    var isRTL = System.Threading.Thread.CurrentThread.CurrentUICulture.TextInfo.IsRightToLeft;
+}
+
 <!DOCTYPE html>
-<html lang="de">
+<html lang="@System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName"
+      dir="@(isRTL ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,6 +19,12 @@
     <link href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
     <link href="~/css/general-dashboard.css" rel="stylesheet" />
     <link href="~/css/general-theme.css" rel="stylesheet" />
+
+    <!-- RTL CSS only if RTL -->
+    @if (isRTL)
+    {
+        <link href="~/css/general-rtl.css" rel="stylesheet" />
+    }
 
     @RenderSection("Styles", required: false)
 </head>
@@ -35,7 +46,6 @@
                    class="list-group-item list-group-item-action bg-success text-white">
                     <i class="bi bi-people me-2"></i> @Localizer["Children overview"]
                 </a>
-
                 <a asp-area="Eltern" asp-controller="TopUp" asp-action="Index"
                    class="list-group-item list-group-item-action bg-success text-white">
                     <i class="bi bi-cash-stack me-2"></i> @Localizer["Recharge credit"]
@@ -59,22 +69,31 @@
             </div>
         </div>
         <!-- /Sidebar -->
+
         <!-- Page Content -->
-        <div id="page-content-wrapper" class="flex-grow-1" style="margin-left:250px; transition: margin-left 0.3s ease;">
+        <div id="page-content-wrapper" class="flex-grow-1" 
+             style="@(isRTL ? "margin-right:250px;" : "margin-left:250px;") transition: margin 0.3s ease;">
 
             <!-- Top Navbar -->
             <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom shadow-sm">
-                <div class="container-fluid">
-                    <button class="btn btn-success me-2" id="sidebarToggle">
-                        <i class="bi bi-list"></i>
-                    </button>
+                <div class="container-fluid d-flex align-items-center justify-content-between">
 
-                    <div class="ms-auto d-flex align-items-center">
+                    <!-- Sidebar toggle button wrapper -->
+                    <div class="sidebar-toggle-wrapper @(isRTL ? "order-2" : "order-0")">
+                        <button class="btn btn-success" id="sidebarToggle">
+                            <i class="bi bi-list"></i>
+                        </button>
+                    </div>
+
+                    <!-- Navbar items container -->
+                    <div class="navbar-items d-flex align-items-center @(isRTL ? "me-auto" : "ms-auto")">
+
                         <!-- Language Selector -->
                         <div class="me-3">
                             @Html.Partial("_LanguageSelector")
                         </div>
 
+                        <!-- Authentication controls -->
                         @if (User.Identity.IsAuthenticated)
                         {
                             <span class="me-3 text-muted">@Localizer["Hello"], <strong>@User.Identity.Name</strong></span>
@@ -92,6 +111,7 @@
                             </a>
                         }
                     </div>
+
                 </div>
             </nav>
             <!-- /Top Navbar -->

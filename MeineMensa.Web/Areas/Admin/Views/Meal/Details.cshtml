@@ -30,7 +30,7 @@
 
 
     <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
-        <div class="badge-status badge-yes">@Localizer["Price"]: @Model.Price.ToString("C")</div>
+        <div class="badge-status badge-yes">@Localizer["Price"]: @Model.Price.ToString("N2") €</div>
         <div class="badge-status @(Model.IsAvailable ? "badge-yes" : "badge-no")">
             @Localizer["Available"]: @(Model.IsAvailable? Localizer["Yes"] : Localizer["No"])
         </div>
