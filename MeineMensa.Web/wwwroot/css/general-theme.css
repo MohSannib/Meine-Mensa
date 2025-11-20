@@ -434,7 +434,7 @@ body {
 /* ---------- Sidebar Hidden on Small Screens ---------- */
 @media (max-width: 768px) {
     .sidebar {
-        transform: translateX(-250px); 
+        transform: translateX(-250px);
         transition: transform 0.3s ease;
     }
 
@@ -443,11 +443,11 @@ body {
         }
 
     .content-wrapper {
-        margin-left: 0; 
+        margin-left: 0;
         transition: margin-left 0.3s ease;
     }
 
-    
+
     .overlay {
         display: none;
         position: fixed;
