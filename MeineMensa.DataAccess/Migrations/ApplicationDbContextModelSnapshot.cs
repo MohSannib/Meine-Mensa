@@ -17,7 +17,7 @@ namespace MeineMensa.DataAccess.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.20")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -43,7 +43,7 @@ namespace MeineMensa.DataAccess.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("Admins");
+                    b.ToTable("Admins", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.ApplicationUser", b =>
@@ -181,7 +181,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("BarcodeRecords");
+                    b.ToTable("BarcodeRecords", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.BlockedItem", b =>
@@ -209,7 +209,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("BlockedItems");
+                    b.ToTable("BlockedItems", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Drink", b =>
@@ -244,7 +244,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Drinks");
+                    b.ToTable("Drinks", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Guardian", b =>
@@ -264,7 +264,7 @@ namespace MeineMensa.DataAccess.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("Guardians");
+                    b.ToTable("Guardians", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.GuardianReport", b =>
@@ -311,7 +311,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("GuardianReports");
+                    b.ToTable("GuardianReports", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Inventory", b =>
@@ -350,7 +350,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("SupplierId");
 
-                    b.ToTable("Inventories");
+                    b.ToTable("Inventories", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.InventoryPurchase", b =>
@@ -382,7 +382,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("SupplierId");
 
-                    b.ToTable("InventoryPurchases");
+                    b.ToTable("InventoryPurchases", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.InventoryUsage", b =>
@@ -412,7 +412,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("InventoryId");
 
-                    b.ToTable("InventoryUsages");
+                    b.ToTable("InventoryUsages", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.KitchenStaff", b =>
@@ -440,7 +440,7 @@ namespace MeineMensa.DataAccess.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("KitchenStaffs");
+                    b.ToTable("KitchenStaffs", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.LoginHistory", b =>
@@ -466,7 +466,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("LoginHistories");
+                    b.ToTable("LoginHistories", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Meal", b =>
@@ -501,7 +501,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Meals");
+                    b.ToTable("Meals", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.MealIngredient", b =>
@@ -528,7 +528,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("MealId");
 
-                    b.ToTable("MealIngredients");
+                    b.ToTable("MealIngredients", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.MenuPlan", b =>
@@ -559,7 +559,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("MealId");
 
-                    b.ToTable("MenuPlans");
+                    b.ToTable("MenuPlans", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Mitarbeiter", b =>
@@ -583,7 +583,7 @@ namespace MeineMensa.DataAccess.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("Mitarbeiters");
+                    b.ToTable("Mitarbeiters", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Notification", b =>
@@ -612,7 +612,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Order", b =>
@@ -641,7 +641,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Orders", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.OrderDrink", b =>
@@ -671,7 +671,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderDrinks");
+                    b.ToTable("OrderDrinks", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.OrderMeal", b =>
@@ -701,7 +701,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderMeals");
+                    b.ToTable("OrderMeals", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.PaymentTransaction", b =>
@@ -733,7 +733,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("TopUpId");
 
-                    b.ToTable("PaymentTransactions");
+                    b.ToTable("PaymentTransactions", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Report", b =>
@@ -770,7 +770,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Reports");
+                    b.ToTable("Reports", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.School", b =>
@@ -795,7 +795,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Schools");
+                    b.ToTable("Schools", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Student", b =>
@@ -840,7 +840,7 @@ namespace MeineMensa.DataAccess.Migrations
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("Students");
+                    b.ToTable("Students", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.Supplier", b =>
@@ -865,7 +865,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Suppliers");
+                    b.ToTable("Suppliers", (string)null);
                 });
 
             modelBuilder.Entity("MeineMensa.Entities.Models.TopUp", b =>
@@ -895,7 +895,7 @@ namespace MeineMensa.DataAccess.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("TopUps");
+                    b.ToTable("TopUps", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
